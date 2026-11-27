@@ -1,8 +1,75 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { execFile } = require('node:child_process');
 const ROOT = __dirname;
+const rejectionFile = path.join(ROOT, '..', 'modules', 'guide-workbench', 'main-site-rejections.json');
+
+function saveGuideRejection(guideId) {
+  const tempFile = rejectionFile + '.tmp';
+  const fd = fs.openSync(tempFile, 'wx');
+  let replaced = false;
+  try {
+    try {
+      const records = JSON.parse(fs.readFileSync(rejectionFile, 'utf8').replace(/^\uFEFF/, ''));
+      if (!records || typeof records !== 'object' || Array.isArray(records)) throw new Error('过滤记录必须是 JSON 对象');
+      if (Object.hasOwn(records, guideId)) return;
+      records[guideId] = { submittedAt: new Date().toISOString() };
+      fs.writeFileSync(fd, JSON.stringify(records, null, 2) + '\n', 'utf8');
+      fs.fsyncSync(fd);
+    } finally {
+      fs.closeSync(fd);
+    }
+    fs.renameSync(tempFile, rejectionFile);
+    replaced = true;
+  } finally {
+    if (!replaced) fs.rmSync(tempFile, { force: true });
+  }
+}
+
+async function submitGuideRejection(req, res) {
+  function reply(status, message) {
+    res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify({ message }));
+  }
+  if (req.method !== 'POST') return reply(405, '请从攻略详情提交。');
+  const host = req.headers.host || '';
+  const local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
+  if (!local || !/^(localhost|127\.0\.0\.1|\[::1\]):\d+$/i.test(host) || req.headers.origin !== `http://${host}`) {
+    return reply(403, '请在本机用主站的 localhost 地址打开后提交。');
+  }
+  if (req.headers['content-type'] !== 'application/json') return reply(415, '提交格式不正确。');
+  let payload = '';
+  let bytes = 0;
+  for await (const chunk of req) {
+    bytes += chunk.length;
+    if (bytes <= 256) payload += chunk.toString('utf8');
+  }
+  if (bytes > 256) return reply(413, '提交内容过长。');
+  let guideId;
+  try { guideId = JSON.parse(payload)?.guideId; } catch { return reply(400, '提交格式不正确。'); }
+  if (typeof guideId !== 'string' || !/^\d{1,40}$/.test(guideId)) return reply(400, '攻略 ID 不正确。');
+
+  try {
+    const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    const snapshot = JSON.parse(html.match(/^const GUIDE_LIB = (.+);\r?$/m)[1]);
+    if (!snapshot.guides.some(guide => guide.i === guideId)) return reply(404, '当前主站没有这篇攻略。');
+    saveGuideRejection(guideId);
+    return reply(200, '已成功提交过滤记录。');
+  } catch (error) {
+    if (error.code === 'EEXIST') return reply(409, '过滤记录正在写入，请稍后再试。');
+    console.error('保存攻略过滤记录失败：', error.message);
+    return reply(500, '保存失败，请检查工作台记录文件后重试。');
+  }
+}
+
 const server = http.createServer((req, res) => {
+  if (req.url === '/api/guide-rejections') {
+    submitGuideRejection(req, res).catch(() => {
+      if (!res.destroyed && !res.headersSent) res.writeHead(500).end();
+    });
+    return;
+  }
   let p = decodeURIComponent(req.url.split('?')[0]);
   if (p === '/') p = '/index.html';
   const fp = path.join(ROOT, p);
@@ -17,6 +84,7 @@ const server = http.createServer((req, res) => {
       '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
       '.json': 'application/json; charset=utf-8',
       '.js': 'text/javascript; charset=utf-8',
+      '.css': 'text/css; charset=utf-8',
       '.md': 'text/markdown; charset=utf-8',
     };
     res.writeHead(200, { 'Content-Type': types[ext] || 'application/octet-stream', 'Cache-Control': 'no-store' });
@@ -34,7 +102,13 @@ server.on('error', error => {
   }
 });
 server.listen(port, () => {
+  const url = 'http://localhost:' + port + '/';
   console.log('网页目录:', ROOT);
-  console.log('服务器已启动: http://localhost:' + port);
+  console.log('服务器已启动:', url);
   console.log('请在浏览器中打开上面的地址，关闭此窗口会停止服务。');
+  if (process.argv.includes('--open-browser')) {
+    execFile('cmd.exe', ['/d', '/c', 'start', url], { windowsHide: true }, error => {
+      if (error) console.error('无法自动打开浏览器，请手动访问', url);
+    });
+  }
 });

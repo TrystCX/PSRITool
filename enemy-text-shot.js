@@ -1,33 +1,42 @@
 const ENEMY_TEXT_NAMES = ['特异', '飞行', '频次', '元素', '持续', '隐匿', '折射', '复苏', '致命'];
 let enemyTextTemplates;
 
+function enemyTextTemplate(name, source, minX = 0, forceWidth = 0) {
+  const canvas = document.createElement('canvas');
+  canvas.width = source.naturalWidth || source.width; canvas.height = source.naturalHeight || source.height;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  context.drawImage(source, 0, 0);
+  const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+  let left = canvas.width, top = canvas.height, right = 0, bottom = 0;
+  for (let y = 0; y < canvas.height; y++) for (let x = minX; x < canvas.width; x++) {
+    const index = (y * canvas.width + x) * 4;
+    if (pixels[index] > 170 && pixels[index + 1] > 170 && pixels[index + 2] > 170) {
+      left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y);
+    }
+  }
+  if (right <= left || bottom <= top) return null;
+  const width = forceWidth || Math.round((right - left + 1) * 20 / (bottom - top + 1));
+  const resized = document.createElement('canvas'); resized.width = width; resized.height = 20;
+  const resizedContext = resized.getContext('2d', { willReadFrequently: true });
+  resizedContext.drawImage(canvas, left, top, right - left + 1, bottom - top + 1, 0, 0, width, 20);
+  const data = resizedContext.getImageData(0, 0, width, 20).data;
+  const mask = Uint8Array.from({ length: width * 20 }, (_, index) => data[index * 4] > 150 ? 1 : 0);
+  return { name, width, mask, native: minX > 0 };
+}
+
 function loadEnemyTextTemplates() {
   if (!enemyTextTemplates) enemyTextTemplates = Promise.all(ENEMY_TEXT_NAMES.map(name => new Promise(resolve => {
-    if (!ENEMY_TEXT_IMAGES[name]) { resolve(null); return; }
+    if (!ENEMY_TEXT_IMAGES[name]) {
+      const canvas = document.createElement('canvas'); canvas.width = 600; canvas.height = 120;
+      const context = canvas.getContext('2d', { willReadFrequently: true });
+      context.font = '400 80px "Noto Sans SC", "SimHei", sans-serif';
+      context.fillStyle = '#fff'; context.textBaseline = 'top'; context.fillText('特训敌人·' + name, 8, 8);
+      resolve(enemyTextTemplate(name, canvas, 0, 141));
+      return;
+    }
     const image = new Image();
     image.onerror = () => resolve(null);
-    image.onload = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
-      const context = canvas.getContext('2d', { willReadFrequently: true });
-      context.drawImage(image, 0, 0);
-      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
-      let left = canvas.width, top = canvas.height, right = 0, bottom = 0;
-      for (let y = 0; y < canvas.height; y++) for (let x = Math.floor(canvas.width * .3); x < canvas.width; x++) {
-        const index = (y * canvas.width + x) * 4;
-        if (pixels[index] > 170 && pixels[index + 1] > 170 && pixels[index + 2] > 170) {
-          left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y);
-        }
-      }
-      if (right <= left || bottom <= top) { resolve(null); return; }
-      const width = Math.round((right - left + 1) * 20 / (bottom - top + 1));
-      const resized = document.createElement('canvas'); resized.width = width; resized.height = 20;
-      const resizedContext = resized.getContext('2d', { willReadFrequently: true });
-      resizedContext.drawImage(canvas, left, top, right - left + 1, bottom - top + 1, 0, 0, width, 20);
-      const data = resizedContext.getImageData(0, 0, width, 20).data;
-      const mask = Uint8Array.from({ length: width * 20 }, (_, index) => data[index * 4] > 150 ? 1 : 0);
-      resolve({ name, width, mask });
-    };
+    image.onload = () => resolve(enemyTextTemplate(name, image, Math.floor(image.naturalWidth * .3)));
     image.src = 'data:image/png;base64,' + ENEMY_TEXT_IMAGES[name];
   })));
   return enemyTextTemplates;
@@ -36,7 +45,7 @@ function loadEnemyTextTemplates() {
 async function detectEnemyText(image) {
   const templates = (await loadEnemyTextTemplates()).filter(Boolean);
   if (!templates.length) return { groups: [], complete: false };
-  const reference = templates[0];
+  const reference = templates.find(template => template.native) || templates[0];
   const prefixWidth = Math.round(reference.width * .66);
   const points = [];
   for (let y = 1; y < 19; y++) for (let x = 0; x < prefixWidth; x++) if (reference.mask[y * reference.width + x]) points.push([x, y]);

@@ -355,7 +355,7 @@ function banShotPick(file, applyImmediately = false) {
         let enemies = null;
         try {
           const textResult = await detectEnemyText(img);
-          enemies = textResult.groups.length ? textResult : await detectEnemyShot(img);
+          enemies = textResult.complete ? textResult : await detectEnemyShot(img);
         } catch (error) { try { enemies = await detectEnemyShot(img); } catch (fallbackError) {} }
         if (sequence !== banShotSequence) return;
         const bondsOK = result && count(result) >= 8;
@@ -422,6 +422,7 @@ document.getElementById('ban-overlay').addEventListener('click', event => {
 });
 document.addEventListener('paste', event => {
   if (event.target.closest('input, textarea, [contenteditable="true"]')) return;
+  if (currentTab() === 'enemy' && roomGroup === 'bounty' && !document.getElementById('ban-overlay').classList.contains('open')) return;
   const file = [...event.clipboardData.items].find(item => item.type.startsWith('image/'))?.getAsFile();
   if (file) { event.preventDefault(); banShotPick(file, true); }
 });
@@ -433,7 +434,7 @@ function applyBanShotResult() {
     saveBanState();
   }
   if (banShotResult.enemies) {
-    roomEnemies = new Set(banShotResult.enemies);
+    roomEnemies = normalizeRoomEnemies(banShotResult.enemies);
     saveRoomEnemies();
   }
   banShotResult = null;
