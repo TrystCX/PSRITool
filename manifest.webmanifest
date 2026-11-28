@@ -1,0 +1,11 @@
+{
+  "name": "卫戍协议：规程 数据库",
+  "short_name": "卫戍协议",
+  "description": "《明日方舟》卫戍协议「规程」玩法的攻略与查询站点",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#151d22",
+  "theme_color": "#151d22"
+}

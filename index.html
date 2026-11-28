@@ -2,7 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#151d22">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="卫戍协议">
 <link rel="icon" href="data:,">
 <title>卫戍协议：规程 数据库</title>
 <style>
@@ -42,6 +48,7 @@
     --line: rgba(195, 210, 207, 0.14);
     --radius-small: 5px;
     --radius-control: 8px;
+    --control-target: 40px;
     --radius-panel: 12px;
     --radius-modal: 16px;
     color-scheme: dark;
@@ -63,8 +70,18 @@
   *::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; border: 3px solid var(--bg-deep); }
   *::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
   *::-webkit-scrollbar-corner { background: var(--bg-deep); }
+  @font-face {
+    font-family: "Protocol Sans SC";
+    src: url("fonts/protocol-sans-sc.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  :root {
+    --font-ui: "Microsoft YaHei", "PingFang SC", sans-serif;
+    --font-readout: "Protocol Sans SC", var(--font-ui);
+  }
   body {
-    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-family: var(--font-ui);
     font-size: 21.75px;
     background: var(--bg);
     color: var(--text);
@@ -91,7 +108,7 @@
     position: relative;
     z-index: 2;
     text-align: center;
-    padding: 12px 30px 10.5px;
+    padding: calc(12px + env(safe-area-inset-top)) 30px 10.5px;
     background: var(--bg-card);
     border-bottom: 1.5px solid var(--line);
     flex-shrink: 0;
@@ -578,10 +595,10 @@
   .cov-head-main { flex: 1 1 auto; min-width: 0; }
   .cov-h2 { display: flex; align-items: center; gap: 18px; }
   /* 大盟约连接图右上角：仅属于该大盟约、无法接入小盟约连接图的干员 */
-  .cov-only-ops { flex: 0 1 auto; max-width: 58%; display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+  .cov-only-ops { flex: 1 1 auto; max-width: 100%; display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 6px 10px; }
   .cov-only-title { font-size: 0.7em; color: var(--text-mute); letter-spacing: 0.08em; white-space: nowrap; }
-  /* 右上角干员按阶分行：一行一阶，阶标对齐成列 */
-  .cov-only-rows { display: flex; flex-direction: column; gap: 4px; }
+  /* 其他干员改为行内横排：阶标+名称成组，按需要换行，避免竖排把标题行撑高 */
+  .cov-only-rows { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
   .cov-only-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; justify-content: flex-start; }
   .cov-only-row-tier { flex: 0 0 auto; width: 2.1em; text-align: right; font-size: 0.66em; color: var(--text-off); letter-spacing: 0.08em; }
   .cov-only-tag {
@@ -846,7 +863,7 @@
     cursor: pointer;
     transition: color 0.18s, border-color 0.18s, background 0.18s;
   }
-  .gf-op-btn:hover { color: var(--accent-glow); border-color: var(--accent-dim); }
+  .gf-op-btn:not(:disabled):hover { color: var(--accent-glow); border-color: var(--accent-dim); }
   .gf-op-btn:disabled { opacity: 0.38; cursor: default; }
   .gf-op-status { font-size: 0.7em; color: var(--text-mute); letter-spacing: 0.04em; }
   #guide-op-controls { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
@@ -1289,6 +1306,7 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
+    gap: 10px;
     margin-top: 12px;
   }
   .covenant-stats, .dp-guide-btn-label {
@@ -1302,9 +1320,7 @@
   .dp-guide-btn {
     display: inline-grid;
     place-items: center;
-    min-width: 144px;
     min-height: 51px;
-    margin-inline-end: -24px;
     padding: 0;
     border: 0;
     background: transparent;
@@ -1312,16 +1328,14 @@
     cursor: pointer;
   }
   .dp-guide-btn-label {
-    padding-inline: 18px;
-    background: rgba(18, 58, 49, 0.55);
     transition: background .14s, border-color .14s;
   }
   .dp-guide-btn:hover .dp-guide-btn-label {
-    background: rgba(18, 58, 49, 0.95);
+    background: rgba(18, 58, 49, .95);
     border-color: var(--accent);
   }
   @media (max-width: 768px) {
-    .dp-guide-btn { min-width: 113px; min-height: 42px; }
+    .dp-guide-btn { min-height: 42px; }
   }
   .op-card { cursor: pointer; }
   .op-card-class {
@@ -1618,8 +1632,8 @@
   /* 成员头像：仅图片 + 名字，无外框 */
   .enemy-mini-grid { display: flex; flex-wrap: wrap; gap: 12px 10.5px; }
   .enemy-mini { width: 60px; cursor: pointer; text-align: center; }
-  #enemy-view .enemy-mini-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
-  #enemy-view .enemy-mini { width: 100%; min-width: 0; }
+  :is(#enemy-view, #arch-enemy-view, #dp-body) .enemy-mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 90px), 1fr)); }
+  :is(#enemy-view, #arch-enemy-view, #dp-body) .enemy-mini { width: 100%; min-width: 0; }
   .enemy-mini-avatar {
     display: block;
     width: 100%;
@@ -1649,6 +1663,8 @@
   .enemy-mini.selected .enemy-mini-name { color: var(--accent-glow); }
   .enemy-mini-grid.large .enemy-mini { width: 78px; }
   .enemy-mini-grid.large .enemy-mini-name { font-size: 0.68em; }
+  :is(#enemy-view, #arch-enemy-view, #dp-body) .enemy-mini-name { white-space: normal; line-height: 1.4; text-wrap: balance; }
+  :is(#enemy-view, #arch-enemy-view, #dp-body) .enemy-mini-avatar { max-width: 68px; margin-inline: auto; }
   .enemy-train-badge {
     width: 100%;
     aspect-ratio: 1;
@@ -2280,10 +2296,10 @@
 
   /* 关系图（SVG 内嵌） */
   .relchart { margin-top: 12px; background: rgba(16, 19, 17, 0.72); border: 1.5px solid var(--border); border-left: 3px solid var(--accent-dim); border-radius: 0; padding: 15px 18px 18px; }
-  .relchart svg { display: block; width: 100%; max-width: 780px; height: auto; margin: 0 auto; }
-  .relchart-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+  .relchart svg { display: block; width: 82%; max-width: 660px; height: auto; margin: 0 auto; }
+  .relchart-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 9px; }
   .relchart-top .relchart-title { margin-bottom: 0; }
-  .relchart-title { font-size: 0.78em; color: var(--text-mute); margin-bottom: 9px; letter-spacing: 0.08em; display: flex; align-items: center; gap: 9px; }
+  .relchart-title { font-size: 0.78em; color: var(--text-mute); margin-bottom: 9px; letter-spacing: 0.08em; display: flex; align-items: center; gap: 9px; flex: 0 0 auto; white-space: nowrap; }
   .relchart-legend { font-size: 0.7em; color: var(--text-mute); margin-top: 12px; display: flex; gap: 27px; flex-wrap: wrap; }
   .rel-lg { display: inline-flex; align-items: center; gap: 10.5px; }
   .rel-lg i { display: inline-block; width: 30px; height: 3px; }
@@ -2340,8 +2356,8 @@
     .covenant-header.collapsed { padding: 9px 16px; }
     .covenant-header.collapsed .cov-h2 { display: flex; align-items: center; }
     .covenant-header.collapsed .cov-icon-lg { margin-right: 0; vertical-align: 0; }
-    .cov-only-ops { max-width: 100%; align-items: flex-start; }
-    .cov-only-rows { align-items: flex-start; }
+    .cov-only-ops { max-width: 100%; align-items: center; justify-content: flex-start; }
+    .cov-only-rows { align-items: center; }
     .cov-only-row { justify-content: flex-start; }
     .relchart-top { flex-direction: column; gap: 7px; }
     /* 攻略代理人筛选：窄屏 10 列铺开，末行空白继续承载「根据干员筛选」+「按 Ban 位过滤」 */
@@ -2658,9 +2674,10 @@
   .arch-subtab:hover { color: var(--text-dim); }
   .arch-subtab.active { color: var(--accent-glow); border-bottom-color: var(--accent); }
   /* 干员卡：仅方形头像 + 昵称 + 盟约 logo（无外框） */
-  .arch-op-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 13.5px 11px; }
+  .arch-op-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); gap: 13.5px 11px; }
   .arch-op-bubble { padding: 0; gap: 6px; }
   .arch-op-bubble .op-bubble-name { font-size: 0.82em; }
+  :is(#op-query-view, #arch-panel-op) .op-bubble-name { white-space: normal; line-height: 1.4; }
   .arch-op-empty { grid-column: 1 / -1; padding: 36px 0; text-align: center; color: var(--text-mute); font-size: 0.86em; letter-spacing: 0.06em; }
 
   /* ===== 局内信息弹窗：选择敌人（仅昵称小按钮） ===== */
@@ -2681,7 +2698,7 @@
     cursor: pointer;
     transition: border-color 0.16s, color 0.16s, background 0.16s;
   }
-  .room-enemy-chip:hover { border-color: var(--accent-dim); color: var(--text); }
+  .room-enemy-chip:not(:disabled):hover { border-color: var(--accent-dim); color: var(--text); }
   .room-enemy-chip.on { border-color: var(--accent); color: var(--accent-glow); background: rgba(0, 232, 184, 0.1); }
 
   .ban-shot-apply { padding: 6px 10px; color: var(--text-dim); border: 1px solid var(--border-strong); background: var(--bg-card); font: inherit; font-size: .76em; cursor: pointer; }
@@ -2804,16 +2821,16 @@
 
   .mobile-menu-btn, .mobile-nav, .mobile-scrim, .mobile-detail-handle, .mobile-detail-open { display: none; }
   @media (max-width: 768px) {
-    header { min-height: 58px; display: flex; align-items: center; justify-content: center; padding: 10px 56px; }
+    header { min-height: 58px; display: flex; align-items: center; justify-content: center; padding: calc(10px + env(safe-area-inset-top)) 56px 10px; }
     header h1 { font-size: 1.05em; letter-spacing: 1px; text-indent: 0; white-space: nowrap; }
     .mobile-menu-btn { display: grid; place-items: center; position: absolute; left: 12px; top: 8px; width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-panel); color: var(--accent-glow); font-size: 22px; cursor: pointer; }
-    .container { padding: 12px 12px calc(76px + env(safe-area-inset-bottom)); z-index: auto; }
+    .container { padding: 12px max(12px, env(safe-area-inset-right)) calc(76px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); z-index: auto; }
     .tabs { display: none; }
     .app-layout { display: block; overflow: hidden; }
     .app-main { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
     .mobile-scrim { display: block; position: fixed; inset: 0; z-index: 200; background: rgba(5, 12, 15, .68); opacity: 0; visibility: hidden; transition: opacity .22s, visibility .22s; }
     body.mobile-nav-open .mobile-scrim, body.mobile-detail-expanded .mobile-scrim { opacity: 1; visibility: visible; }
-    .mobile-nav { display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; z-index: 202; width: min(310px, 86vw); padding: calc(20px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom)); background: #19272c; border-right: 1px solid var(--border-strong); box-shadow: 12px 0 40px rgba(0,0,0,.3); transform: translateX(-105%); visibility: hidden; transition: transform .24s ease, visibility .24s; overflow-y: auto; }
+    .mobile-nav { display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; z-index: 202; width: min(310px, 86vw); padding: calc(20px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); background: #19272c; border-right: 1px solid var(--border-strong); box-shadow: 12px 0 40px rgba(0,0,0,.3); transform: translateX(-105%); visibility: hidden; transition: transform .24s ease, visibility .24s; overflow-y: auto; }
     body.mobile-nav-open .mobile-nav { transform: translateX(0); visibility: visible; }
     .mobile-nav-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 8px 18px; color: var(--text); font-weight: 700; letter-spacing: .08em; }
     .mobile-nav-close { border: 0; background: none; color: var(--text-mute); font-size: 25px; width: 38px; height: 38px; cursor: pointer; }
@@ -2897,7 +2914,7 @@
   /* 窄屏触摸优化：消除触摸设备残留的 hover / 焦点状态，保留选中与明确反馈动画 */
   @media (max-width: 768px) {
     button, [role="button"], a { -webkit-tap-highlight-color: transparent; }
-    button:focus, [role="button"]:focus { outline: none; }
+    /* 键盘焦点沿用全站焦点环。 */
 
     .room-enemy-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
     .room-enemy-chip { min-width: 0; min-height: 38px; padding: 4px 0; letter-spacing: 0; }
@@ -2951,7 +2968,6 @@
     .enemy-train-card-count { font-size: .7em; }
     .enemy-train-card-desc { font-size: .82em; line-height: 1.7; margin-bottom: 13px; }
     .enemy-train-card .enemy-mini-grid,
-    #enemy-view .enemy-mini-grid,
     .enemy-mini-grid.large {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -2962,6 +2978,8 @@
     .enemy-mini-grid.large .enemy-mini { width: 100%; min-width: 0; }
     .enemy-mini-avatar { border-radius: 8px; border-width: 1px; }
     .enemy-mini-name { margin-top: 4px; font-size: .7em; }
+    :is(#enemy-view, #arch-enemy-view, #dp-body) .enemy-mini-name { font-size: 13px; }
+    :is(#enemy-view, #arch-enemy-view, #dp-body) .enemy-mini-avatar { max-width: 56px; }
 
     /* 局内敌人回合预览：横向浏览回合，四列展示敌方单位 */
     .spawn-preview { padding: 2px 0 20px; }
@@ -3050,7 +3068,7 @@
     #op-query-view .tier-list-header { gap: 11px; margin-bottom: 16px; padding-top: 11px; }
     #op-query-view .tier-list-header .tier-badge { width: 40px !important; height: 40px !important; line-height: 40px !important; font-size: .9em !important; flex-shrink: 0; }
     #op-query-view .tier-list-header h3 { font-size: 1.05em; }
-    #op-query-view .tier-bubbles { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px 7px; }
+    #op-query-view .tier-bubbles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr)); gap: 10px 7px; }
     #op-query-view .op-bubble { min-width: 0; padding: 3px; gap: 5px; }
   }
   #tab-guide .lib-sort { gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg-deep); }
@@ -3060,7 +3078,7 @@
   #tab-guide .lib-fav-filter { min-height: 38px; padding: 5px 11px; border-radius: 8px; }
   #guide-op-controls .gf-cov-reset { padding: 2px 9px; font-size: .68em; line-height: 1.3; }
   @media (hover: hover) {
-    #tab-guide .lib-sort-btn:hover, #tab-guide .lib-sort-dir:hover { color: var(--accent-glow); background: var(--accent-soft); }
+    #tab-guide .lib-sort-btn:not(.on):hover, #tab-guide .lib-sort-dir:hover { color: var(--text); background: var(--bg-hover); }
   }
 
   @media (max-width: 768px) {
@@ -3071,7 +3089,8 @@
     #op-query-view .tier-list-header .tier-badge { width: 34px !important; height: 34px !important; line-height: 32px !important; font-size: .85em !important; flex-shrink: 0; }
     #op-query-view .tier-list-header h3 { min-width: 0; font-size: .95em; line-height: 1.5; }
     #op-query-view .tier-count-tip { display: inline-block; margin-left: 6px; }
-    #op-query-view .tier-bubbles { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 8px; align-items: start; }
+    #op-query-view .tier-bubbles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 104px), 1fr)); gap: 14px 8px; align-items: start; }
+    #op-query-view .op-bubble-name { font-size: 13px; }
     #op-query-view .tier-split { margin: 2px 0; }
     .dp-body .tier-section { margin-bottom: 20px; }
     .dp-body .tier-section-title { gap: 9px; margin-bottom: 10px; }
@@ -3082,8 +3101,9 @@
     #op-query-view .cb-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     #op-query-view .cb-chip { min-width: 0; font-size: .68em; }
     #op-query-view .cb-chip-icwrap { width: min(43px, 90%); height: auto; aspect-ratio: 1; }
-    #arch-panel-op .arch-op-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 13px 6px; }
-    #arch-panel-op .op-bubble-name { font-size: .7em; }
+    #arch-panel-op .arch-op-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 94px), 1fr)); gap: 13px 6px; }
+    #arch-panel-op .op-bubble-name { font-size: 13px; }
+    #arch-panel-op .search-box { min-width: min(300px, 100%); }
     #tab-guide .gf-cov-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 7px 3px; }
     #tab-guide .gf-cov-grid .cb-chip { font-size: .65em; }
     #tab-guide .gf-cov-grid .cb-chip-icwrap { width: min(40px, 90%); }
@@ -3112,8 +3132,9 @@
   #tab-guide .guide-search-row { flex-wrap: nowrap; }
   #tab-guide .lib-search, #tab-guide .gf-ban-btn { height: 40px; min-height: 40px; }
   #tab-guide .lib-search { appearance: none; margin: 0; min-width: 0; max-width: 240px; width: auto; flex: 1 1 224px; font-size: .95em; }
-  #tab-guide .lib-search:focus { border-color: var(--accent); outline: none; box-shadow: none; }
-  #tab-guide .gf-ban-btn { flex: 0 0 auto; }
+  #tab-guide .lib-search:focus { border-color: var(--accent); }
+  #tab-guide .gf-ban-btn { flex: 0 0 auto; font-family: inherit; }
+  .guide-article .article-masthead h2 { font-family: var(--font-readout); }
 
   .article-masthead { display: grid; gap: 10px; margin-bottom: 25px; }
   .article-masthead h2 { font-size: clamp(29px, 4.4vw, 49px); letter-spacing: -.025em; line-height: 1.16; text-wrap: balance; }
@@ -3205,6 +3226,35 @@
     .gf-op-toggle { min-height: 44px; }
     .gd-fav { min-height: 40px; }
   }
+  /* 主站基础操作；圆盘、阶位、地图开关保留各自的状态语义。 */
+  :is(.oq-reset, .ms-action, .gf-op-btn, .qf-chip, .room-enemy-chip),
+  #guide-op-confirm, #guide-op-clear, .oq-reset.gf-reset.gf-cov-reset {
+    min-height: var(--control-target);
+    border-radius: var(--radius-control);
+  }
+  :is(.oq-reset, .ms-action, .gf-op-btn) { background: var(--bg-card); }
+  #guide-op-confirm:not(:disabled) { color: var(--bg-deep); background: var(--accent); }
+  #guide-op-confirm:not(:disabled):hover { background: var(--accent-glow); }
+  #tab-guide .gf-ban-btn:hover { border-color: var(--red); }
+  .qf-chip.active, .room-enemy-chip.on { box-shadow: inset 0 -2px currentColor; }
+  :is(.cov-dir-name, .cb-list .cb-chip > span:last-child, .gf-cov-grid .cb-chip > span:last-child) {
+    white-space: normal;
+    text-wrap: balance;
+    overflow: visible;
+  }
+  .gf-op-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5em), 1fr)); font-size: .68em; }
+  .gf-op-item { font-size: inherit; }
+  .gf-op-item > span:last-child { white-space: normal; overflow-wrap: anywhere; }
+  #op-query-view > .tier-tabs { grid-template-columns: max-content repeat(6, minmax(0, 1fr)); }
+  #op-query-view > .tier-tabs .tier-tab { min-height: var(--control-target); padding-inline: 2px; }
+  #op-query-view > .tier-tabs [data-filter-jump] { padding-inline: 8px; }
+  .search-box, .filter-select, .ms-toggle { min-height: var(--control-target); min-width: 0; }
+  #cov-panel { width: 100%; }
+  .ms-wrap { flex: 0 1 225px; }
+  #cov-toggle { width: 100%; }
+  :is(.search-box, .lib-search, .ms-toggle, .filter-select):focus-visible {
+    outline: 2px solid var(--accent); outline-offset: -3px;
+  }
 </style>
 <link rel="stylesheet" href="tactical-maps.css">
 <link rel="stylesheet" href="bounties.css">
@@ -3269,9 +3319,9 @@
     </div>
     <div class="arch-panel" id="arch-panel-op">
       <div class="toolbar">
-        <input type="text" class="search-box" id="search-input" placeholder="搜索干员 / 盟约 / 技能 / 特质...">
+        <input type="text" class="search-box" id="search-input" aria-label="搜索干员、盟约、技能或特质" placeholder="搜索干员 / 盟约 / 技能 / 特质...">
         <div class="ms-wrap" id="cov-wrap">
-          <button class="ms-toggle" id="cov-toggle">全部盟约</button>
+          <button class="ms-toggle" id="cov-toggle" aria-expanded="false" aria-controls="cov-panel">全部盟约</button>
           <div class="ms-panel" id="cov-panel">
             <div id="cov-options"></div>
             <div class="ms-actions">
@@ -3300,7 +3350,7 @@
     <div class="arch-panel" id="arch-panel-strategy" hidden><div id="strategy-view"></div></div>
     <div class="arch-panel" id="arch-panel-gear" hidden>
       <div class="tier-tabs" id="gear-tabs"></div>
-      <input type="text" class="search-box" id="gear-search" placeholder="搜索装备名称 / 阵营 / 效果...">
+      <input type="text" class="search-box" id="gear-search" aria-label="搜索装备" placeholder="搜索装备名称 / 阵营 / 效果...">
       <div id="gear-list"></div>
     </div>
     <div class="arch-panel" id="arch-panel-mutation" hidden><div id="arch-mutation-view"></div></div>
@@ -8411,12 +8461,13 @@ function updateCovToggleLabel() {
 covToggle.addEventListener('click', (e) => {
   e.stopPropagation();
   covPanel.classList.toggle('open');
-  covToggle.classList.toggle('open');
+  covToggle.setAttribute('aria-expanded', String(covToggle.classList.toggle('open')));
 });
 covPanel.addEventListener('click', (e) => e.stopPropagation());
 document.addEventListener('click', () => {
   covPanel.classList.remove('open');
   covToggle.classList.remove('open');
+  covToggle.setAttribute('aria-expanded', 'false');
 });
 document.getElementById('cov-all').addEventListener('click', () => {
   document.querySelectorAll('.cov-cb').forEach(cb => cb.checked = true);
@@ -8851,6 +8902,7 @@ function syncSelection() {
   document.querySelectorAll('[data-seltype]').forEach(el => {
     const selected = selType !== null && el.dataset.seltype === selType && el.dataset.selkey === selKey;
     el.classList.toggle('selected', selected);
+    if (el.classList.contains('cov-dir-item')) el.setAttribute('aria-pressed', String(selected));
     if (el.dataset.seltype === 'map') {
       if (selected) el.setAttribute('aria-current', 'true');
       else el.removeAttribute('aria-current');
@@ -9481,7 +9533,7 @@ function coreOnlyOps(focus) {
 }
 // 大盟约：中心=大盟约，外圈=固定 11 个小盟约；蓝线=大盟约干员，灰线=同时拥有两个已连接小盟约的干员
 function buildCoreGraph(focus) {
-  const W = 560, H = 560, cx = 280, cy = 280, CENTER_R = 52, RING_R = 196, NODE_R = 27;
+  const W = 460, H = 460, cx = 230, cy = 230, CENTER_R = 52, RING_R = 196, NODE_R = 27;
   const ops = coreGraphOps();
   const focusOps = ops.filter(o => o.cs.includes(focus));
   const byCov = {}; // 小盟约 → 携带它的大盟约干员（蓝线）
@@ -9604,7 +9656,7 @@ function buildCovGraph(focus) {
 }
 // 小盟约：中心=该小盟约，外圈=与其共现的小盟约；灰线=同时拥有两端小盟约的干员
 function buildSmallGraph(focus) {
-  const W = 520, H = 520, cx = 260, cy = 254, CENTER_R = 46, RING_R = 182, NODE_R = 26;
+  const W = 430, H = 430, cx = 215, cy = 209, CENTER_R = 46, RING_R = 182, NODE_R = 26;
   const isSmall = c => !NATION_COV_SET.has(c);
   const ops = operators.map(op => ({
     name: op.干员, tier: op.阶, banned: isOpBanned(op),
@@ -9797,7 +9849,7 @@ function renderBanModal() {
   const opt = c => {
     const cnt = unbanCount(c);
     const banned = banCovs.has(c);
-    return `<button class="cb-chip ban-chip ${banned ? 'banned' : ''}" data-ban-cov="${c}" title="${c}${banned ? '（已禁用，点击解除）' : '（点击禁用）'} · 剩余 ${cnt} 名可用干员">
+    return `<button class="cb-chip ban-chip ${banned ? 'banned' : ''}" data-ban-cov="${c}" aria-pressed="${banned}" title="${c}${banned ? '（已禁用，点击解除）' : '（点击禁用）'} · 剩余 ${cnt} 名可用干员">
       <span class="cb-chip-icwrap">${covIconHtml(c, 'cb-chip-icon')}<span class="cb-chip-badge">${cnt}</span></span>
       <span>${c}</span>
     </button>`;
@@ -9995,6 +10047,7 @@ document.addEventListener('focusin', event => {
     saveBanState();
     renderBanModal();
     refreshBanViews();
+    overlay.querySelector(`[data-ban-cov="${CSS.escape(c)}"]`)?.focus({ preventScroll: true });
   });
   const rst = document.getElementById('ban-reset-btn');
   if (rst) rst.addEventListener('click', () => {
@@ -10107,7 +10160,7 @@ function renderOpQueryView() {
 
   const chip = c => {
     const cnt = unbanCount(c); // 常态显示：该盟约当前可用干员数（无 Ban 时即为其干员总数）
-    return `<button class="cb-chip ${opQueryCovs.has(c) ? 'active' : ''}${banCovs.has(c) ? ' banned' : ''}" data-cb="${c}" title="${banCovs.has(c) ? c + '（已被禁止）' : c}">
+    return `<button class="cb-chip ${opQueryCovs.has(c) ? 'active' : ''}${banCovs.has(c) ? ' banned' : ''}" data-cb="${c}" aria-pressed="${opQueryCovs.has(c)}" title="${banCovs.has(c) ? c + '（已被禁止）' : c}">
       <span class="cb-chip-icwrap">${covIconHtml(c, 'cb-chip-icon')}<span class="cb-chip-badge">${cnt}</span></span>
       <span>${c}</span>
     </button>`;
@@ -10116,7 +10169,7 @@ function renderOpQueryView() {
   const classCount = {};
   baseOps.forEach(op => { const k = opCardClass(op); classCount[k] = (classCount[k] || 0) + 1; });
   const qfChip = (label, cnt, active, attr, tip) =>
-    `<button class="qf-chip ${active ? 'active' : ''}" data-${attr}="${label}"${tip ? ` title="${tip}"` : ''}>${label}<span class="qf-count">${cnt}</span></button>`;
+    `<button class="qf-chip ${active ? 'active' : ''}" aria-pressed="${active}" data-${attr}="${label}"${tip ? ` title="${tip}"` : ''}>${label}<span class="qf-count">${cnt}</span></button>`;
   const OP_CLASS_TIP = { '叠层卡': '持续叠加 / 单次叠加', '战斗卡': '作战能力', '辅助卡': '整备能力（经济 / 辅助类）', '特异化': '特异化' };
   const classChips = OP_CLASS_ORDER.filter(k => classCount[k]).map(k => qfChip(k, classCount[k], opQueryClasses.has(k), 'oc', OP_CLASS_TIP[k])).join('');
   const triggerChips = OP_TRIGGER_ORDER.filter(t => triggerCount[t]).map(t => qfChip(t, triggerCount[t], opQueryTriggers.has(t), 'ot')).join('');
@@ -10136,7 +10189,7 @@ function renderOpQueryView() {
           <div class="oq-switches">
             <button type="button" class="qf-chip${showUnselected ? ' active' : ''}" data-oq-option="unselected" aria-pressed="${showUnselected}" title="在每一阶的筛选结果之后补列未被筛中的干员（蓝框）">显示未选择干员</button>
             <button type="button" class="qf-chip${banShowOps ? ' active' : ''}" data-oq-option="ban" aria-pressed="${banShowOps}" title="显示被 Ban 的干员（排在每阶蓝框干员之后）">显示 Ban 位干员</button>
-            <button type="button" class="qf-chip${opQueryRequireAllCovs ? ' active' : ''}" data-oq-option="match" title="${opQueryRequireAllCovs ? '干员必须同时具备全部已选盟约；点击切换为任意包含' : '干员具备任一已选盟约即可；点击切换为同时包含'}">${opQueryRequireAllCovs ? '同时包含' : '任意包含'}</button>
+            <button type="button" class="qf-chip${opQueryRequireAllCovs ? ' active' : ''}" data-oq-option="match" aria-pressed="${opQueryRequireAllCovs}" title="${opQueryRequireAllCovs ? '干员必须同时具备全部已选盟约；点击切换为任意包含' : '干员具备任一已选盟约即可；点击切换为同时包含'}">${opQueryRequireAllCovs ? '同时包含' : '任意包含'}</button>
           </div>
         </div>
       </div>
@@ -10180,7 +10233,10 @@ function renderOpQueryView() {
   if (shownCount === 0) {
     html += `<div class="guide-empty">所选筛选条件下暂无干员</div>`;
   }
+  const focusedFilter = view.contains(document.activeElement) && document.activeElement;
+  const key = ['data-cb', 'data-oc', 'data-ot', 'data-reset'].find(attr => focusedFilter && focusedFilter.hasAttribute(attr));
   view.innerHTML = html;
+  if (key) view.querySelector(`[${key}="${CSS.escape(focusedFilter.getAttribute(key))}"]`)?.focus({ preventScroll: true });
 
   view.querySelectorAll('.tier-tab').forEach(btn => {
     btn.addEventListener('click', event => {
@@ -10499,6 +10555,7 @@ function buildGuideFilters() {
     guideOpApplied = new Set(guideOpSel);
     opToggle.setAttribute('aria-expanded', 'false');
     opPanel.hidden = true;
+    opToggle.focus({ preventScroll: true });
     syncGuideFilters();
     refreshGuide();
   });
@@ -10506,6 +10563,7 @@ function buildGuideFilters() {
   document.getElementById('guide-op-clear').addEventListener('click', () => {
     guideOpSel.clear();
     guideOpApplied = new Set();
+    opToggle.focus({ preventScroll: true });
     syncGuideFilters();
     refreshGuide();
   });
@@ -10524,15 +10582,17 @@ buildGuideFilters();
 function syncGuideFilters() {
   document.querySelectorAll('[data-gcov]').forEach(b => {
     const c = b.dataset.gcov;
-    b.classList.toggle('active', guideCoreSel.has(c) || guideSmallSel.has(c));
+    const active = guideCoreSel.has(c) || guideSmallSel.has(c);
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-pressed', String(active));
     b.classList.toggle('banned', banCovs.has(c));
   });
   document.querySelectorAll('[data-gagent]').forEach(b => {
     const n = b.dataset.gagent;
-    b.classList.toggle('on', guideAgentSel.has(n));
+    updateGuideToggle(b, guideAgentSel.has(n));
     b.classList.toggle('banned', guideAgentBanned(n));
   });
-  document.querySelectorAll('[data-gop]').forEach(b => b.classList.toggle('on', guideOpSel.has(b.dataset.gop)));
+  document.querySelectorAll('[data-gop]').forEach(b => updateGuideToggle(b, guideOpSel.has(b.dataset.gop)));
   const banBtn = document.getElementById('guide-ban-filter');
   if (banBtn) banBtn.setAttribute('aria-pressed', String(guideBanFilter));
   const confirmBtn = document.getElementById('guide-op-confirm');
@@ -11176,10 +11236,9 @@ function renderRoomEnemyPicker() {
   const el = document.getElementById('room-enemy-list');
   if (!el) return;
   const focusedGroup = el.contains(document.activeElement) ? document.activeElement.dataset.roomEnemy : null;
-  el.innerHTML = EXTRA_DATA.enemies.training.map(g => {
-    const fixed = g.group === '特异';
-    const on = fixed || roomEnemies.has(g.group);
-    return `<button type="button" class="room-enemy-chip${on ? ' on' : ''}" data-room-enemy="${g.group}" title="${fixed ? '特异始终显示，不占手选名额' : g.group}"${fixed ? ' disabled' : ''}>${g.group}</button>`;
+  el.innerHTML = EXTRA_DATA.enemies.training.filter(g => g.group !== '特异').map(g => {
+    const on = roomEnemies.has(g.group);
+    return `<button type="button" class="room-enemy-chip${on ? ' on' : ''}" data-room-enemy="${g.group}" aria-pressed="${on}" title="${g.group}">${g.group}</button>`;
   }).join('');
   if (focusedGroup) el.querySelector(`[data-room-enemy="${CSS.escape(focusedGroup)}"]`)?.focus({ preventScroll: true });
   const hint = document.getElementById('room-enemy-hint');

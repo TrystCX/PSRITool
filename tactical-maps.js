@@ -1348,7 +1348,8 @@ const TacticalMaps = (() => {
       if (d.moduleHp) whiteParts.push('＋' + d.moduleHp);
       if (d.potentialHp) whiteParts.push('＋' + d.potentialHp);
       const whiteText = whiteParts.join('');
-      const parts = ['白值 ' + whiteText, '盟约 ' + d.covMult.toFixed(2) + '（' + res.layers + ' 层）', '练度 ' + d.trainingMult.toFixed(2)];
+      const factors = [['白值 ' + whiteParts[0], ...whiteParts.slice(1)],
+        ['× 盟约 ' + d.covMult.toFixed(2), '（' + res.layers + ' 层）'], ['× 练度 ' + d.trainingMult.toFixed(2)]];
       const covBits = [];
       if (d.talentPct) covBits.push(`幽灵鲨天赋一 ${d.talentPct}%（只作用于幽灵鲨）`);
       if (d.covOn) {
@@ -1361,7 +1362,7 @@ const TacticalMaps = (() => {
       const tipBits = ['白值 ' + whiteText + (d.moduleHp || d.potentialHp ? '（基础白值＋模组＋潜能固定值）' : '')];
       tipBits.push(`盟约 ${d.covMult.toFixed(2)}（${covBits.join('＋')}，各部分加算）`);
       tipBits.push(`练度 ${d.trainingMult.toFixed(2)}（${d.trainingLabel}）`);
-      return { formula: parts.join(' × '), tip: tipBits.join('；') };
+      return { factors, tip: tipBits.join('；') };
     }
 
     function renderOps() {
@@ -1375,9 +1376,9 @@ const TacticalMaps = (() => {
         const eat = cell.querySelector('[data-hp-eat]');
         eat.textContent = '×' + res.eat;
         eat.className = 'map-hp-op-eat ' + eatClass(res.eat);
-        const { formula, tip } = opFormula(op, res);
+        const { factors, tip } = opFormula(op, res);
         const formulaEl = cell.querySelector('[data-hp-formula]');
-        formulaEl.textContent = formula;
+        formulaEl.innerHTML = factors.map(parts => `<span>${parts.map(part => `<span>${text(part)}</span>`).join('<wbr>')}</span>`).join(' ');
         cell.setAttribute('aria-description', '点击切换普通／精锐；' + tip);
       }
     }
