@@ -1142,7 +1142,7 @@ const TacticalMaps = (() => {
     const mirrorButton = mirrorable ? `<button type="button" class="map-mirror" data-plan-mirror="${plan.id}" aria-pressed="${mirrored}">${mirrored ? '还原' : '镜像'}</button>` : '';
     return `<section class="map-plan" data-plan-id="${plan.id}">
       ${bosses || indexed || mirrorable ? `<div class="map-plan-head"><span>${bosses}</span><span class="map-plan-head-tools">${badge}${mirrorButton}</span></div>` : ''}
-      <h5>${text(plan.title)}</h5>${placements}
+      <h4>${text(plan.title)}</h4>${placements}
       ${mirrored ? '<p class="map-help">镜像视图：大型 Boss 左右完全镜像，站位与地图已同步翻转。</p>' : ''}
       ${plan.side === 'right' && !indexed && !mirrored ? '<p class="map-help">右侧方案的行列和朝向按原图读取。</p>' : ''}
       ${plan.note ? `<p>${text(plan.note)}</p>` : ''}
@@ -1537,14 +1537,16 @@ const TacticalMaps = (() => {
     };
     const sizeDrawer = (expand = false) => {
       if (view.hidden) return;
-      const wasExpanded = view.offsetHeight >= expandedHeight - 1;
       const readingArea = view.closest('.dp-body');
+      const filters = container.querySelector('.map-filters');
+      if (!readingArea || !filters) return;
+      const wasExpanded = view.offsetHeight >= expandedHeight - 1;
       const bodyStyle = getComputedStyle(viewBody);
       const contentHeight = view.querySelector('.map-hp-panel').offsetHeight +
         parseFloat(bodyStyle.paddingTop) + parseFloat(bodyStyle.paddingBottom);
       const readingBounds = readingArea.getBoundingClientRect();
       const available = Math.min(readingBounds.bottom, window.innerHeight) -
-        Math.max(readingBounds.top, container.querySelector('.map-filters').getBoundingClientRect().bottom) -
+        Math.max(readingBounds.top, filters.getBoundingClientRect().bottom) -
         parseFloat(drawerStyle.getPropertyValue('--hp-edge-gap'));
       expandedHeight = Math.max(drawerMinHeight(), Math.min(available,
         view.firstElementChild.offsetHeight + contentHeight +
@@ -1796,7 +1798,7 @@ const TacticalMaps = (() => {
     const centerMapChoice = active => {
       if (mapChoice.scrollWidth <= mapChoice.clientWidth) return;
       const target = active.offsetLeft - (mapChoice.clientWidth - active.offsetWidth) / 2;
-      mapChoice.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+      mapChoice.scrollTo({ left: Math.max(0, target), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
     const mapChoiceObserver = new ResizeObserver(positionMapThumb);
     mapChoiceObserver.observe(mapChoice, { box: 'border-box' });
@@ -1823,21 +1825,21 @@ const TacticalMaps = (() => {
         }
         if (!shown.length) notice = '还没有收录该阶段的站位。';
         count += shown.length;
-        return `<section class="map-stage" data-stage="${stage}"><h4>${title}</h4>${notice ? `<p class="map-help">${notice}</p>` : ''}${shown.map(plan => planCard(map, plan, mirroredPlans.has(plan.id))).join('')}</section>`;
+        return `<section class="map-stage" data-stage="${stage}"><h3>${title}</h3>${notice ? `<p class="map-help">${notice}</p>` : ''}${shown.map(plan => planCard(map, plan, mirroredPlans.has(plan.id))).join('')}</section>`;
       }).join('');
       let trailingHtml = '';
       if (map.id === 'palace-module') {
         const own = matches.filter(plan => plan.trailing);
         if (own.length) {
           count += own.length;
-          trailingHtml = `<section class="map-stage" data-stage="trailing"><h4>本图专用 · Boss 对策</h4><p class="map-help">这张图无法套用公式，以下为作者针对各 Boss 的专用摆法。</p>${own.map(plan => planCard(map, plan, mirroredPlans.has(plan.id))).join('')}</section>`;
+          trailingHtml = `<section class="map-stage" data-stage="trailing"><h3>本图专用 · Boss 对策</h3><p class="map-help">这张图无法套用公式，以下为作者针对各 Boss 的专用摆法。</p>${own.map(plan => planCard(map, plan, mirroredPlans.has(plan.id))).join('')}</section>`;
         }
       } else if (map.id !== 'formula') {
         const variants = plans.filter(plan => plan.mapId === 'formula' && plan.id !== 'formula-base');
         if (variants.length) {
           count += variants.length;
           const clones = variants.map(variant => ({ ...variant, id: variant.id + '@' + map.id }));
-          trailingHtml = `<section class="map-stage" data-stage="trailing"><h4>通用公式变体</h4><p class="map-help">基本公式中的 Boss 对策变体（空白格位示意），套用到本图时按地形与蓝门侧自行微调。</p>${clones.map(plan => planCard(map, plan, mirroredPlans.has(plan.id))).join('')}</section>`;
+          trailingHtml = `<section class="map-stage" data-stage="trailing"><h3>通用公式变体</h3><p class="map-help">基本公式中的 Boss 对策变体（空白格位示意），套用到本图时按地形与蓝门侧自行微调。</p>${clones.map(plan => planCard(map, plan, mirroredPlans.has(plan.id))).join('')}</section>`;
         }
       }
       results.innerHTML += trailingHtml;

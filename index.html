@@ -9,7 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="卫戍协议">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
 <title>卫戍协议：规程 数据库</title>
 <style>
   /* ===== 设计 Token：冷灰战术面板 ===== */
@@ -567,15 +568,17 @@
     border-bottom: 1px dashed var(--border-strong);
   }
   .cov-browse-tab {
-    padding: 4px 12px;
-    background: transparent; border: 0; border-bottom: 1.5px solid transparent;
-    border-radius: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 34px; padding: 5px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-control);
     font-family: inherit; font-size: .86em; letter-spacing: .08em;
-    color: var(--text-mute); cursor: pointer;
-    transition: color .15s, border-color .15s;
+    color: var(--text-dim); cursor: pointer;
+    transition: color .15s, border-color .15s, background .15s;
   }
-  .cov-browse-tab:hover { color: var(--text); }
-  .cov-browse-tab.on { color: var(--accent-glow); border-bottom-color: var(--accent); }
+  .cov-browse-tab:hover { color: var(--text); border-color: var(--accent-dim); background: var(--bg-hover); }
+  .cov-browse-tab.on { color: var(--accent-glow); border-color: var(--accent); background: var(--accent-soft); }
   .cov-guide-core {
     font-size: .9em; color: var(--text-dim); line-height: 1.7;
     background: linear-gradient(to right, rgba(0, 232, 184, .07), transparent 80%);
@@ -595,11 +598,12 @@
   .cov-head-main { flex: 1 1 auto; min-width: 0; }
   .cov-h2 { display: flex; align-items: center; gap: 18px; }
   /* 大盟约连接图右上角：仅属于该大盟约、无法接入小盟约连接图的干员 */
-  .cov-only-ops { flex: 1 1 auto; max-width: 100%; display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 6px 10px; }
+  .cov-only-ops { flex: 1 1 auto; max-width: 100%; display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 6px 10px; min-width: 0; }
   .cov-only-title { font-size: 0.7em; color: var(--text-mute); letter-spacing: 0.08em; white-space: nowrap; }
-  /* 其他干员改为行内横排：阶标+名称成组，按需要换行，避免竖排把标题行撑高 */
-  .cov-only-rows { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
-  .cov-only-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; justify-content: flex-start; }
+  /* 其他干员：三列两行对齐网格，阶标固定宽对齐，空阶级自动补位 */
+  .cov-only-rows { flex: 1 1 260px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 10px; min-width: 0; }
+  .cov-only-row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 5px; min-width: 0; }
+  .cov-only-names { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
   .cov-only-row-tier { flex: 0 0 auto; width: 2.1em; text-align: right; font-size: 0.66em; color: var(--text-off); letter-spacing: 0.08em; }
   .cov-only-tag {
     display: inline-flex; align-items: baseline; gap: 3px;
@@ -876,6 +880,9 @@
   .oq-reset.gf-reset.gf-cov-reset { min-height: 32px; padding: 5px 12px; border-radius: 6px; font-size: .72em; line-height: 1.2; white-space: nowrap; }
   #tab-guide .gf-ban-btn { min-height: 38px; padding: 5px 11px; border: 1px solid var(--border-strong); border-radius: 8px; background: none; color: var(--text-mute); font-size: .86em; letter-spacing: 0; white-space: nowrap; }
   #tab-guide .gf-ban-btn[aria-pressed="true"] { color: #ff8a80; border-color: rgba(239, 107, 98, .72); background: rgba(239, 107, 98, .1); }
+  /* 盟约筛选下方：按 Ban 位过滤 + 重置盟约 */
+  .gf-quick-row { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+  .gf-quick-row #guide-cov-reset { margin-left: auto; }
   /* 按 Ban 位过滤开关（开启时红色态） */
   .gf-ban-btn[aria-pressed="true"] { color: #ff8a80; border-color: rgba(239, 107, 98, 0.72); background: rgba(239, 107, 98, 0.1); }
   .gf-ban-btn[aria-pressed="true"]:hover { color: #ffb3a7; border-color: rgba(239, 107, 98, 0.92); }
@@ -1356,8 +1363,8 @@
   }
 
   /* ===== 职业图标 ===== */
-  .class-icon { width: 27px; height: 27px; object-fit: contain; vertical-align: middle; }
-  .class-icon-lg { width: 39px; height: 39px; object-fit: contain; vertical-align: middle; }
+  .class-icon { width: 27px; height: 27px; object-fit: contain; vertical-align: middle; mix-blend-mode: screen; }
+  .class-icon-lg { width: 39px; height: 39px; object-fit: contain; vertical-align: middle; mix-blend-mode: screen; }
 
   /* ===== 职业标签（详情面板） ===== */
   .op-class-tag {
@@ -1691,8 +1698,8 @@
   .enemy-stats-left { flex: 0 0 32%; max-width: 174px; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
   .enemy-dp-big-avatar { width: 100%; max-width: 177px; aspect-ratio: 1 / 1; height: auto; border-radius: 3px; object-fit: cover; border: 1.5px solid var(--border-strong); background: var(--bg-deep); }
   .enemy-weight { font-size: 0.8em; color: var(--text-mute); background: var(--bg-deep); border: 1.5px solid var(--border); border-radius: 3px; padding: 4.5px 18px; letter-spacing: 0.08em; }
-  .enemy-stats-right { flex: 7; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; align-content: center; }
-  .enemy-stat { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; padding: 9px 15px; background: var(--bg-deep); border: 1.5px solid var(--border); border-radius: 0; }
+  .enemy-stats-right { flex: 7; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; align-content: center; }
+  .enemy-stat { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; padding: 9px 15px; background: var(--bg-deep); border: 1.5px solid var(--border); border-radius: 0; flex-wrap: wrap; row-gap: 2px; }
   .enemy-stat-label { font-size: 0.76em; color: var(--text-mute); letter-spacing: 0.05em; white-space: nowrap; }
   .enemy-stat-val { font-weight: 800; color: var(--blue); font-size: 1.02em; letter-spacing: 0.05em; white-space: nowrap; }
   .enemy-stat-tail { display: flex; align-items: baseline; gap: 7.5px; min-width: 0; }
@@ -2099,7 +2106,6 @@
   .gear-bubble:hover .gear-bubble-icon {
     border-color: var(--accent-dim);
     background: rgba(18, 58, 49, 0.35);
-    transform: translateY(-3px);
   }
   .gear-bubble-name {
     font-size: 0.88em;
@@ -2130,14 +2136,12 @@
     flex-shrink: 0;
   }
   /* 装备列表：名称 + 价格球同行，价格球在名称左侧 */
-  .gear-bubble-name-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    margin-top: 9px;
-    max-width: 100%;
-  }
+  /* 装备价格并入图标角标（左下角贴边），名称独占整行 */
+  .gear-bubble-media { display: block; position: relative; width: 100%; line-height: 0; transition: transform 0.2s; }
+  .gear-bubble-media .gear-bubble-icon { display: block; }
+  .gear-bubble:hover .gear-bubble-media { transform: translateY(-3px); }
+  .gear-bubble-media .gear-coin { position: absolute; left: 0; bottom: 0; min-width: 26px; height: 26px; padding: 0 6px 0 5px; font-size: .8em; border: 0; border-radius: 0 10px 0 8px; z-index: 1; box-shadow: none; }
+  .gear-bubble > .gear-bubble-name { margin-top: 9px; }
   /* 装备详情：阶位/费用文字气泡 + 详情放大 */
   .gear-meta-pill {
     display: inline-flex;
@@ -2311,6 +2315,7 @@
   .relchart-node-cov:hover > circle:first-of-type { stroke: var(--gold); stroke-width: 2; }
   /* 连接图内的干员名框：整框可含多行，逐行独立悬停高亮 / 点击 */
   .graph-op-row { cursor: pointer; }
+  .graph-op-row:focus-visible .graph-op-row-bg { fill: rgba(0, 232, 184, 0.2); stroke: var(--accent); stroke-width: 1.5; }
   .graph-op-row-bg { transition: fill 0.15s; }
   .graph-op-row:hover .graph-op-row-bg { fill: rgba(0, 232, 184, 0.2); }
   .graph-op-row:hover text { fill: #eafff9; }
@@ -2428,7 +2433,7 @@
     border: 1.5px solid var(--border-strong);
     border-top: 3px solid var(--accent-dim);
     border-radius: var(--radius-modal);
-    padding: 27px 30px;
+    padding: 0 30px 27px;
     box-shadow: 0 27px 72px rgba(0, 0, 0, 0.65);
   }
   .ban-modal-head {
@@ -2436,6 +2441,11 @@
     align-items: center;
     justify-content: space-between;
     gap: 18px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--bg-card);
+    padding-top: 27px;
     margin-bottom: 6px;
   }
   .ban-modal-head h3 { margin: 0; font-size: 1.05em; color: var(--text); letter-spacing: 0.12em; }
@@ -2824,34 +2834,40 @@
     header { min-height: 58px; display: flex; align-items: center; justify-content: center; padding: calc(10px + env(safe-area-inset-top)) 56px 10px; }
     header h1 { font-size: 1.05em; letter-spacing: 1px; text-indent: 0; white-space: nowrap; }
     .mobile-menu-btn { display: grid; place-items: center; position: absolute; left: 12px; top: 8px; width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-panel); color: var(--accent-glow); font-size: 22px; cursor: pointer; }
-    .container { padding: 12px max(12px, env(safe-area-inset-right)) calc(76px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); z-index: auto; }
+    .container { padding: 12px max(12px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); z-index: auto; }
     .tabs { display: none; }
     .app-layout { display: block; overflow: hidden; }
-    .app-main { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+    .app-main { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding-bottom: calc(46px + env(safe-area-inset-bottom)); }
+    /* 窄屏表单控件保持可收缩；文本输入 16px 起，避免 iOS Safari 聚焦时自动放大页面 */
+    .search-box, .filter-select, .ms-toggle { min-width: 0; }
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), textarea { font-size: 16px; }
     .mobile-scrim { display: block; position: fixed; inset: 0; z-index: 200; background: rgba(5, 12, 15, .68); opacity: 0; visibility: hidden; transition: opacity .22s, visibility .22s; }
     body.mobile-nav-open .mobile-scrim, body.mobile-detail-expanded .mobile-scrim { opacity: 1; visibility: visible; }
     .mobile-nav { display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; z-index: 202; width: min(310px, 86vw); padding: calc(20px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); background: #19272c; border-right: 1px solid var(--border-strong); box-shadow: 12px 0 40px rgba(0,0,0,.3); transform: translateX(-105%); visibility: hidden; transition: transform .24s ease, visibility .24s; overflow-y: auto; }
     body.mobile-nav-open .mobile-nav { transform: translateX(0); visibility: visible; }
     .mobile-nav-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 8px 18px; color: var(--text); font-weight: 700; letter-spacing: .08em; }
-    .mobile-nav-close { border: 0; background: none; color: var(--text-mute); font-size: 25px; width: 38px; height: 38px; cursor: pointer; }
+    .mobile-nav-close { border: 0; background: none; color: var(--text-mute); font-size: 25px; width: 44px; height: 44px; cursor: pointer; }
     .mobile-nav-item, .mobile-nav-sub { width: 100%; text-align: left; font: inherit; cursor: pointer; border: 0; color: var(--text-dim); background: transparent; }
     .mobile-nav-item { padding: 12px 14px; border-radius: 9px; font-weight: 600; }
     .mobile-nav-item.active { color: var(--accent-glow); background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent); }
     .mobile-nav-subgroup { display: none; padding: 4px 0 8px 20px; }
     .mobile-nav-subgroup.active { display: block; }
-    .mobile-nav-sub { padding: 8px 14px; font-size: .92em; border-left: 1px solid var(--border); }
+    .mobile-nav-sub { padding: 8px 14px; min-height: 40px; font-size: .92em; border-left: 1px solid var(--border); }
     .mobile-nav-sub.active { color: var(--accent-glow); border-left: 2px solid var(--accent); }
     .mobile-detail-open { display: none; }
-    .detail-panel { position: fixed; z-index: 201; left: 0; right: 0; bottom: env(safe-area-inset-bottom); width: 100%; height: calc(100vh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); height: calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); max-height: none; border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.35); transform: translateY(calc(100% - 46px)); visibility: visible; transition: transform .25s ease; }
-    /* 收起时用把手底色填满 Home 指示条区域，避免露出详情内容；展开时交给遮罩 */
-    .detail-panel::after { content: ''; position: absolute; left: 0; right: 0; top: 46px; height: env(safe-area-inset-bottom); background: var(--bg-card); z-index: 3; pointer-events: none; }
-    body.mobile-detail-expanded .detail-panel::after { display: none; }
+    .detail-panel { position: fixed; z-index: 201; left: 0; right: 0; bottom: 0; width: 100%; height: calc(100vh - 12px - env(safe-area-inset-top)); height: calc(100dvh - 12px - env(safe-area-inset-top)); max-height: none; background: transparent; border-top-color: transparent; border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.35); transform: translateY(calc(100% - 46px - env(safe-area-inset-bottom))); visibility: visible; transition: transform .25s ease; }
+    /* 收起时把手半透明并模糊背后的页面，作为抽屉入口且不遮挡内容 */
+    body:not(.mobile-detail-expanded) .mobile-detail-handle { height: calc(46px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; background: rgba(28, 41, 46, .72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
     body.mobile-detail-expanded .detail-panel { transform: translateY(0); visibility: visible; }
-    .mobile-detail-handle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; flex-shrink: 0; height: 46px; border: 0; background: var(--bg-card); color: var(--text-dim); font: 600 11px inherit; cursor: grab; touch-action: none; }
-    .mobile-detail-handle::before { content: ''; width: 52px; height: 5px; border-radius: 5px; background: var(--accent-dim); }
+    .mobile-detail-handle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; flex-shrink: 0; height: 46px; border: 0; background: var(--bg-card); color: var(--text-dim); font-family: inherit; font-weight: 600; font-size: 11px; cursor: grab; touch-action: none; }
+    .mobile-detail-handle::before { display: none; }
+    /* 弹窗/菜单打开时隐藏收起态的抽屉把手，避免叠在遮罩之上 */
+    body.ban-open .mobile-detail-handle,
+    body.mobile-nav-open .mobile-detail-handle { visibility: hidden; }
+    .ban-close { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
 
     .dp-crumbs { padding: 9px 16px; }
-    .dp-body { padding: 15px 14px 22px; overscroll-behavior: contain; }
+    .dp-body { padding: 15px 14px calc(22px + env(safe-area-inset-bottom)); overscroll-behavior: contain; background: var(--bg-card); }
     .arch-subtabs, #tab-enemy > .enemy-toolbar { display: none; }
     .cov-dir-list { padding-left: 4px; padding-right: 4px; }
     .gear-grid { grid-template-columns: minmax(0, 1fr); }
@@ -2860,11 +2876,13 @@
     * { -webkit-tap-highlight-color: transparent; }
     :focus:not(:focus-visible) { outline: none; }
 
-    .ban-modal { width: calc(100vw - 20px); padding: 18px 15px 16px; border-radius: 18px; }
+    .ban-modal { width: calc(100vw - 20px); padding: 0 15px 16px; border-radius: 18px; }
+    .ban-modal-head { padding-top: 18px; }
     .ban-shot-desktop-label { display: none; }
     .ban-shot-mobile-label { display: inline; }
     .ban-modal-head h3 { font-size: 1em; letter-spacing: .06em; }
     .ban-shot { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .ban-shot-read, .ban-shot-apply { min-height: 40px; }
     .ban-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 5px; }
     .ban-list .cb-chip { width: 100%; min-width: 0; padding: 2px; font-size: .76em; }
     .ban-list .cb-chip-icwrap { width: min(52px, 100%); height: auto; aspect-ratio: 1; }
@@ -2921,7 +2939,7 @@
 
     .room-enemy-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
     .room-enemy-chip { min-width: 0; min-height: 38px; padding: 4px 0; letter-spacing: 0; }
-    .tab:hover, .mobile-menu-btn:hover, .mobile-nav-item:hover, .mobile-nav-sub:hover, .page-btn:hover, .enemy-filter-btn:hover, .enemy-group-link:hover, .room-enemy-chip:hover, .spawn-round:hover, .ban-shot-apply:not(:disabled):hover, .ban-shot-read:hover, .lib-sort-btn:hover, .lib-sort-dir:hover, .lib-fav-filter:hover, .gd-ptab:hover {
+    .tab:not(.active):hover, .mobile-menu-btn:hover, .mobile-nav-item:not(.active):hover, .mobile-nav-sub:not(.active):hover, .page-btn:not(.active):hover, .enemy-filter-btn:not(.active):hover, .enemy-group-link:hover, .room-enemy-chip:not(.on):hover, .spawn-round:not(.active):hover, .ban-shot-apply:not(:disabled):hover, .ban-shot-read:hover, .lib-sort-btn:not(.on):hover, .lib-sort-dir:hover, .lib-fav-filter:hover, .gd-ptab:not(.on):hover {
       color: inherit;
       background: inherit;
       border-color: inherit;
@@ -2997,7 +3015,7 @@
       margin: 0 0 16px;
     }
     .spawn-rounds::-webkit-scrollbar { display: none; }
-    .spawn-round { min-width: 0; min-height: 34px; padding: 6px 0; border-radius: 5px; font-size: .7em; }
+    .spawn-round { min-width: 0; min-height: 40px; padding: 6px 0; border-radius: 5px; font-size: .7em; }
     .spawn-group { border-radius: 10px; padding: 11px 10px 12px; }
     .spawn-group-title { gap: 6px; line-height: 1.45; }
     .spawn-group-title span { margin-left: auto; text-align: right; }
@@ -3010,8 +3028,9 @@
   @media (max-width: 768px) {
     .tier-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 0 -2px 14px; padding: 5px 2px 9px; scrollbar-width: none; }
     .tier-tabs::-webkit-scrollbar { display: none; }
-    .tier-tab { flex: 0 0 auto; min-width: 48px; padding: 7px 11px; border-radius: 8px; font-size: .78em; letter-spacing: .03em; }
+    .tier-tab { flex: 0 0 auto; min-width: 48px; min-height: 40px; padding: 7px 11px; border-radius: 8px; font-size: .78em; letter-spacing: .03em; }
     #gear-tabs .tier-tab { min-width: 42px; padding: 6px 9px; }
+    #arch-panel-gear .tier-tabs { margin-inline: 0; }
     .tier-section-title { padding: 9px 11px; font-size: .95em; }
     .tier-bubbles { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 7px; }
     .op-bubble { gap: 5px; padding: 0; }
@@ -3033,6 +3052,7 @@
     .gear-bubble .gear-bubble-icon { width: 100%; aspect-ratio: 1; padding: 5px; border-radius: 9px; border-width: 1px; }
     .gear-bubble-name { font-size: .7em; }
     .gear-coin { min-width: 22px; height: 22px; font-size: 13px; border-radius: 0 6px 0 7px; }
+    .gear-bubble-media .gear-coin { min-width: 22px; height: 22px; padding: 0 5px 0 4px; border-radius: 0 8px 0 9px; }
     .enemy-leader-avatar, .enemy-mini-avatar, .enemy-dp-big-avatar, .enemy-dp-avatar { border: 0; background: transparent; box-shadow: none; }
     .enemy-leader-card.selected .enemy-leader-avatar, .enemy-mini.selected .enemy-mini-avatar { outline: 2px solid var(--accent); outline-offset: -2px; }
     .mut-joint-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
@@ -3092,19 +3112,51 @@
     #op-query-view .tier-list-header .tier-badge { width: 34px !important; height: 34px !important; line-height: 32px !important; font-size: .85em !important; flex-shrink: 0; }
     #op-query-view .tier-list-header h3 { min-width: 0; font-size: .95em; line-height: 1.5; }
     #op-query-view .tier-count-tip { display: inline-block; margin-left: 6px; }
-    #op-query-view .tier-bubbles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 104px), 1fr)); gap: 14px 8px; align-items: start; }
+    #op-query-view .tier-bubbles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 7px; align-items: start; }
     #op-query-view .op-bubble-name { font-size: 13px; }
     #op-query-view .tier-split { margin: 2px 0; }
     .dp-body .tier-section { margin-bottom: 20px; }
     .dp-body .tier-section-title { gap: 9px; margin-bottom: 10px; }
-    .dp-body .op-cards { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-    .dp-body .op-card { min-width: 0; padding: 11px 12px; }
-    .dp-body .op-card-header { gap: 10px; }
+    .dp-body .op-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .dp-body .op-card { min-width: 0; padding: 10px; }
+    .dp-body .op-card-header { gap: 8px; align-items: flex-start; }
+    .dp-body .op-card .avatar-sm { width: 38px; height: 38px; }
+    .dp-body .op-card-name { font-size: .9em; margin-bottom: 0; min-width: 0; overflow-wrap: anywhere; }
+    .dp-body .op-card-class { font-size: .8em; gap: 4px; margin-top: 2px; flex-wrap: wrap; }
+    .dp-body .op-card-class .class-icon { width: 16px; height: 16px; }
+    .dp-body .op-card-skill { font-size: .8em; }
     .dp-body .op-card-covs { gap: 4px; }
+    .cov-browse .guide-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .cov-browse .guide-card { padding: 9px 10px; }
+    .cov-browse .guide-card-id { gap: 8px; }
+    .cov-browse .guide-card .avatar-md { width: 36px; height: 36px; }
+    .cov-browse .guide-card-name { font-size: .88em; }
+    .cov-browse .guide-card-meta { gap: 4px; margin-top: 2px; }
+    .cov-browse .guide-card-meta .class-icon { width: 16px; height: 16px; }
+    .cov-browse .guide-card-pos .pos-badge { font-size: .68em; padding: 1px 7px; }
+    .cov-browse .guide-card-covs { gap: 4px; }
+    .cov-browse .guide-card-covs .guide-cov-tag { font-size: .64em; padding: 1px 6px; }
+    .cov-browse-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .cov-browse-tab { min-height: 40px; padding-inline: 10px; }
+    /* 其他干员：手机端压缩阶标与标签，同一阶的两个名字保持一行 */
+    .cov-only-rows { column-gap: 8px; }
+    .cov-only-row-tier { width: 1.5em; font-size: .62em; }
+    .cov-only-names { gap: 3px; }
+    .cov-only-tag { padding: 2px 5px; font-size: .86em; }
+    @media (max-width: 359px) {
+      .cov-only-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-select { padding-inline: 10px; }
+    }
     #op-query-view .cb-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     #op-query-view .cb-chip { min-width: 0; font-size: .68em; }
     #op-query-view .cb-chip-icwrap { width: min(43px, 90%); height: auto; aspect-ratio: 1; }
-    #arch-panel-op .arch-op-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 94px), 1fr)); gap: 13px 6px; }
+    #arch-panel-op .arch-op-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px 6px; }
+    #gear-list .gear-bubble-name { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.3; }
+    #arch-panel-op .toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
+    #arch-panel-op .toolbar .search-box { grid-column: 1 / -1; min-width: 0; }
+    #arch-panel-op .toolbar .ms-wrap { grid-column: 1 / -1; }
+    #arch-panel-op .toolbar .ms-toggle { width: 100%; }
+    #arch-panel-op .toolbar .filter-select { width: 100%; }
     #arch-panel-op .op-bubble-name { font-size: 13px; }
     #arch-panel-op .search-box { min-width: min(300px, 100%); }
     #tab-guide .gf-cov-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 7px 3px; }
@@ -3130,11 +3182,17 @@
     .gd-pbody .lib-gear-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 8px; }
   }
   #tab-guide .lib-head { display: block; }
-  .guide-search-row, .lib-head-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  #tab-guide .guide-search-row, .lib-head-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
   .lib-head-meta { margin-top: 11px; }
   #tab-guide .guide-search-row { flex-wrap: nowrap; }
+  #tab-guide .guide-search-row .lib-fav-filter { flex: 0 0 auto; height: 40px; min-height: 40px; }
+  #tab-guide .lib-head-meta { margin-top: 8px; }
+  #tab-guide .lib-head-meta .lib-sort { margin-left: auto; }
+  #tab-guide .lib-sort-btn { min-width: 48px; }
+  #tab-guide .lib-sort-dir { min-width: 58px; }
   #tab-guide .lib-search, #tab-guide .gf-ban-btn { height: 40px; min-height: 40px; }
   #tab-guide .lib-search { appearance: none; margin: 0; min-width: 0; max-width: 240px; width: auto; flex: 1 1 224px; font-size: .95em; }
+  @media (max-width: 768px) { #tab-guide .lib-search { font-size: 16px; } }
   #tab-guide .lib-search:focus { border-color: var(--accent); }
   #tab-guide .gf-ban-btn { flex: 0 0 auto; font-family: inherit; }
   .guide-article .article-masthead h2 { font-family: var(--font-readout); }
@@ -3219,6 +3277,19 @@
   @media (min-width: 769px) and (max-width: 1024px) {
     .tabs .tab { padding-inline: 14px; white-space: nowrap; }
   }
+  /* 769–1100px：双栏变窄时压缩列表列数与详情头，避免标题逐字竖排、卡片不可读 */
+  @media (min-width: 769px) and (max-width: 1100px) {
+    .lib-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gd-hero { grid-template-columns: 80px minmax(0, 1fr); }
+    .gd-hero-ava, .gd-hero-fb { width: 80px; height: 80px; }
+    .gd-hero-side { grid-column: 1 / -1; text-align: left; white-space: normal; }
+  }
+  @media (min-width: 769px) and (max-width: 900px) {
+    .lib-list { grid-template-columns: minmax(0, 1fr); }
+    .tabs { gap: 0; }
+    .tabs .tab { padding-inline: 8px; font-size: 0.88em; letter-spacing: 0.5px; }
+    .ban-btn { flex-shrink: 0; white-space: nowrap; }
+  }
   /* 触控目标：窄屏下高频控件可点击区域 ≥ 44px（WCAG 2.5.5） */
   @media (max-width: 768px) {
     .page-btn { min-height: 44px; padding-block: 10px; }
@@ -3251,7 +3322,7 @@
   #op-query-view > .tier-tabs { grid-template-columns: max-content repeat(6, minmax(0, 1fr)); }
   #op-query-view > .tier-tabs .tier-tab { min-height: var(--control-target); padding-inline: 2px; }
   #op-query-view > .tier-tabs [data-filter-jump] { padding-inline: 8px; }
-  .search-box, .filter-select, .ms-toggle { min-height: var(--control-target); min-width: 0; }
+  .search-box, .filter-select, .ms-toggle { min-height: var(--control-target); }
   #cov-panel { width: 100%; }
   .ms-wrap { flex: 0 1 225px; }
   #cov-toggle { width: 100%; }
@@ -3296,7 +3367,7 @@
 
 <div class="container">
   <div class="tabs">
-    <button class="tab active" data-tab="covenant">盟约一览</button>
+    <button class="tab active" data-tab="covenant" aria-current="page">盟约一览</button>
     <button class="tab" data-tab="enemy">对局信息</button>
     <button class="tab" data-tab="op-query">干员查询</button>
     <button class="tab" data-tab="guide">森空岛攻略</button>
@@ -3308,12 +3379,12 @@
   </div>
 
   <div class="app-layout">
-    <div class="app-main">
+    <main class="app-main">
 
   <!-- Tab: 档案库（干员 / 敌人 / 机变阶段） -->
   <div class="tab-content" id="tab-all">
     <div class="arch-subtabs" id="arch-subtabs">
-      <button class="arch-subtab active" data-arch-group="op">干员</button>
+      <button class="arch-subtab active" data-arch-group="op" aria-current="true">干员</button>
       <button class="arch-subtab" data-arch-group="enemy">敌人</button>
       <button class="arch-subtab" data-arch-group="strategy">代理人图鉴</button>
       <button class="arch-subtab" data-arch-group="gear">装备图鉴</button>
@@ -3337,7 +3408,7 @@
           <option value="and">同时包含（且）</option>
           <option value="or">任一包含（或）</option>
         </select>
-        <select class="filter-select" id="filter-tier">
+        <select class="filter-select" id="filter-tier" aria-label="按阶级筛选">
           <option value="">全部阶级</option>
           <option value="1">Ⅰ 阶</option>
           <option value="2">Ⅱ 阶</option>
@@ -3379,6 +3450,10 @@
     <div class="guide-filters">
       <div class="gf-cov-grid" id="guide-cov-grid"></div>
       <div class="gf-cov-grid" id="guide-cov-sub-grid"></div>
+      <div class="gf-quick-row">
+        <button class="gf-ban-btn" id="guide-ban-filter" type="button" aria-pressed="false" title="隐藏核心盟约已被 Ban 的攻略">按 Ban 位过滤</button>
+        <button class="oq-reset gf-reset gf-cov-reset" id="guide-cov-reset" title="清空盟约筛选">重置盟约</button>
+      </div>
       <button type="button" class="gf-agent-toggle" id="guide-agent-toggle" aria-expanded="false" aria-controls="guide-agent-chips">代理人筛选 <span>▾</span></button>
       <div class="gf-agents" id="guide-agent-chips" hidden></div>
       <div class="gf-op-row" id="guide-op-controls"></div>
@@ -3388,15 +3463,14 @@
       <div class="lib-head">
         <div class="guide-search-row">
           <input id="guide-search-input" class="lib-search" type="search" spellcheck="false" aria-label="搜索攻略" placeholder="搜索标题 / 作者 / 盟约">
-          <button class="gf-ban-btn" id="guide-ban-filter" type="button" aria-pressed="false" title="隐藏核心盟约已被 Ban 的攻略">按 Ban 位过滤</button>
+          <button class="lib-fav-filter" type="button" aria-pressed="false">我的收藏</button>
         </div>
         <div class="lib-head-meta">
           <span class="lib-head-title"></span>
           <span class="lib-head-count" aria-live="polite"></span>
-          <button class="lib-fav-filter" type="button" aria-pressed="false">我的收藏</button>
           <div class="lib-sort" role="group" aria-label="攻略排序">
             <button class="lib-sort-btn" type="button" data-sort="time">时间</button>
-            <button class="lib-sort-btn" type="button" data-sort="like">赞</button>
+            <button class="lib-sort-btn" type="button" data-sort="like">点赞</button>
             <button class="lib-sort-btn" type="button" data-sort="fav">收藏</button>
             <button class="lib-sort-dir" type="button"></button>
           </div>
@@ -4145,19 +4219,19 @@
   <!-- Tab 5: 对局信息（局内敌人 / 敌人悬赏） -->
   <div class="tab-content" id="tab-enemy">
     <div class="enemy-toolbar sticky-bar">
-      <button class="enemy-filter-btn active" data-room-group="room">局内敌人</button>
-      <button class="enemy-filter-btn" data-room-group="bounty">敌人悬赏</button>
+      <button class="enemy-filter-btn active" data-room-group="room" aria-pressed="true">局内敌人</button>
+      <button class="enemy-filter-btn" data-room-group="bounty" aria-pressed="false">敌人悬赏</button>
     </div>
     <div id="enemy-view"></div>
   </div>
 
 
-    </div><!-- /app-main -->
+    </main><!-- /app-main -->
     <aside class="detail-panel" id="detail-panel" tabindex="-1">
       <button class="mobile-detail-handle" id="mobile-detail-close" type="button" aria-label="打开详情" aria-expanded="false"><span id="mobile-detail-label">查看详情</span></button>
       <div class="dp-crumbs" id="dp-crumbs"></div>
       <div class="dp-body" id="dp-body">
-        <div class="dp-empty">在左侧选择盟约 / 干员 / 装备<br>此处将显示详细信息。</div>
+        <div class="dp-empty">在列表中选择盟约 / 干员 / 装备<br>此处将显示详细信息。</div>
       </div>
     </aside>
   </div><!-- /app-layout -->
@@ -8525,9 +8599,11 @@ function switchTab(t, mode, opt) {
   const prev = currentTab();
   const o = opt || {};
   if (prev) saveTabDetailState(prev);
-  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(x => { x.classList.remove('active'); x.removeAttribute('aria-current'); });
   document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-  document.querySelector('.tab[data-tab="' + t + '"]').classList.add('active');
+  const activeTabButton = document.querySelector('.tab[data-tab="' + t + '"]');
+  activeTabButton.classList.add('active');
+  activeTabButton.setAttribute('aria-current', 'page');
   document.getElementById('tab-' + t).classList.add('active');
   if (mode !== 'preserve') {
     // 回到该栏目：优先恢复上次在该栏目打开的选中项与右侧详情页
@@ -8545,11 +8621,15 @@ function switchTab(t, mode, opt) {
   if (t === 'covenant') renderCovDir();
   if (t === 'op-query') renderOpQueryView();
   if (t === 'guide') renderGuideView();
-  if (t === 'articles' && t !== prev) document.querySelector('.app-main').scrollTop = 0;
+  if (t !== prev) document.querySelector('.app-main').scrollTop = 0;
   if (t === 'enemy') {
     if (prev !== 'enemy' && mode !== 'preserve') {
       roomGroup = 'room';
-      document.querySelectorAll('.enemy-filter-btn[data-room-group]').forEach(button => button.classList.toggle('active', button.dataset.roomGroup === roomGroup));
+      document.querySelectorAll('.enemy-filter-btn[data-room-group]').forEach(button => {
+        const on = button.dataset.roomGroup === roomGroup;
+        button.classList.toggle('active', on);
+        button.setAttribute('aria-pressed', String(on));
+      });
     }
     renderRoomEnemyView();
   }
@@ -8618,12 +8698,22 @@ function sortOps() {
 let archGroup = 'op';
 const ARCH_PANELS = { op: 'arch-panel-op', enemy: 'arch-panel-enemy', strategy: 'arch-panel-strategy', gear: 'arch-panel-gear', mutation: 'arch-panel-mutation', map: 'arch-panel-map' };
 function setArchGroup(g) {
+  const changed = g !== archGroup;
   archGroup = g;
-  document.querySelectorAll('.arch-subtab').forEach(b => b.classList.toggle('active', b.dataset.archGroup === g));
+  document.querySelectorAll('.arch-subtab').forEach(b => {
+    const on = b.dataset.archGroup === g;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'true');
+    else b.removeAttribute('aria-current');
+  });
   Object.keys(ARCH_PANELS).forEach(k => {
     const el = document.getElementById(ARCH_PANELS[k]);
     if (el) el.hidden = k !== g;
   });
+  if (changed) {
+    const scroller = document.querySelector('.app-main');
+    if (scroller) scroller.scrollTop = 0;
+  }
   if (g === 'op') renderTable();
   if (g === 'enemy') renderArchEnemy();
   if (g === 'strategy') renderStrategyView();
@@ -8822,12 +8912,12 @@ function renderDetailPanel() {
     body.innerHTML = currentTab() === 'all' && archGroup === 'map'
       ? '<div class="dp-empty">选择地图，查看常规和 Boss 场地。</div>'
       : currentTab() === 'articles'
-      ? '<div class="dp-empty">在左侧选择一篇攻略，即可阅读详情。</div>'
+      ? '<div class="dp-empty">在列表中选择一篇攻略，即可阅读详情。</div>'
       : currentTab() === 'enemy' && roomGroup === 'bounty'
       ? '<div class="dp-empty">选择一名悬赏敌人，即可查看数值、机制和打法备注。</div>'
       : currentTab() === 'guide'
-      ? `<div class="dp-empty">在左侧选择核心盟约 / 附属盟约 / 代理人<br>此处将显示对应盟约攻略与攻略详情。</div>`
-      : `<div class="dp-empty">在左侧选择盟约 / 干员 / 装备 / 敌人 / 策略<br>此处将显示详细信息。</div>`;
+      ? `<div class="dp-empty">在列表中选择核心盟约 / 附属盟约 / 代理人<br>此处将显示对应盟约攻略与攻略详情。</div>`
+      : `<div class="dp-empty">在列表中选择盟约 / 干员 / 装备 / 敌人 / 策略<br>此处将显示详细信息。</div>`;
     selType = null; selKey = null;
     syncSelection();
     return;
@@ -8905,17 +8995,32 @@ function syncSelection() {
   document.querySelectorAll('[data-seltype]').forEach(el => {
     const selected = selType !== null && el.dataset.seltype === selType && el.dataset.selkey === selKey;
     el.classList.toggle('selected', selected);
-    if (el.classList.contains('cov-dir-item')) el.setAttribute('aria-pressed', String(selected));
+    if (el.dataset.seltype !== 'map') el.setAttribute('aria-pressed', String(selected));
     if (el.dataset.seltype === 'map') {
       if (selected) el.setAttribute('aria-current', 'true');
       else el.removeAttribute('aria-current');
     }
+  });
+  // 列表卡片由 div / SVG 绘制：统一补键盘可达性（原生 button / a 不在此列）
+  document.querySelectorAll('.op-bubble, .lib-card, .enemy-mini, .mut-joint, .strategy-card, .gear-bubble, .guide-card, .op-card, .enemy-leader-card, .enemy-train-card-head, .graph-op-row').forEach(el => {
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
   });
   articleCards.forEach(card => {
     if (selType === 'article' && card.dataset.openArticle === selKey) card.setAttribute('aria-current', 'true');
     else card.removeAttribute('aria-current');
   });
 }
+// 卡片以 div / SVG 呈现：Enter / Space 与点击等价；事件委托避免逐卡绑定
+document.addEventListener('keydown', event => {
+  if ((event.key !== 'Enter' && event.key !== ' ') || event.repeat || event.defaultPrevented) return;
+  const el = event.target instanceof Element ? event.target : null;
+  if (!el || el.closest('button, a, input, select, textarea, summary')) return;
+  const card = el.closest('.op-bubble, .lib-card, .enemy-mini, .mut-joint, .strategy-card, .gear-bubble, .guide-card, .op-card, .enemy-leader-card, .enemy-train-card-head, .graph-op-row');
+  if (!card) return;
+  event.preventDefault();
+  card.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+});
 // 连接图 / 仅属于标签点击 → 跳转到「干员查询」，同时把干员追加到现有路径末尾
 function gotoOpQuery(name) {
   if (currentTab() !== 'op-query') switchTab('op-query', 'preserve');
@@ -8923,7 +9028,7 @@ function gotoOpQuery(name) {
   showDetail('op', name, true);
   syncSelection();
   const bubble = [...document.querySelectorAll('#op-query-view .op-bubble')].find(b => b.dataset.name === name);
-  if (bubble) bubble.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (bubble) bubble.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
 }
 
 // ===== 盟约目录（盟约一览 · 圆形图标网格，不显示干员计数） =====
@@ -8955,8 +9060,26 @@ function renderCovDir() {
 
 // ===== 盟约详情（面板） =====
 // 折叠状态 / 浏览模式：全局记录，切换盟约时保持一致
-let covHeadCollapsed = localStorage.getItem('wsxy_cov_head_collapsed') === '1';
-let covBrowseMode = localStorage.getItem('wsxy_cov_browse_mode') === 'guide' ? 'guide' : 'tier';
+// 浏览器存储可能被禁用或写入损坏值；读取失败时回退默认，避免整段主脚本中断
+function storageGet(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function storageGetJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw == null) return fallback;
+    const value = JSON.parse(raw);
+    return value == null ? fallback : value;
+  } catch (e) { return fallback; }
+}
+function storageSet(key, value) {
+  try { localStorage.setItem(key, value); return true; } catch (e) { return false; }
+}
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+let covHeadCollapsed = storageGet('wsxy_cov_head_collapsed') === '1';
+let covBrowseMode = storageGet('wsxy_cov_browse_mode') === 'guide' ? 'guide' : 'tier';
 
 function covenantGuideHtml(name) {
   const cat = GUIDE_DATA.categories.find(c => c.盟约 === name);
@@ -9015,8 +9138,8 @@ function covenantDetailHtml(name) {
     const rows = [1, 2, 3, 4, 5, 6].map(t => {
       const list = asideOps.filter(o => parseInt(o.tier, 10) === t);
       if (!list.length) return '';
-      return `<div class="cov-only-row"><span class="cov-only-row-tier">${tierRoman[t]}</span>${list.map(o =>
-        `<button class="cov-only-tag${o.banned ? ' banned' : ''}" data-op="${o.name}">${o.name}</button>`).join('')}</div>`;
+      return `<div class="cov-only-row"><span class="cov-only-row-tier">${tierRoman[t]}</span><span class="cov-only-names">${list.map(o =>
+        `<button class="cov-only-tag${o.banned ? ' banned' : ''}" data-op="${o.name}">${o.name}</button>`).join('')}</span></div>`;
     }).join('');
     graph.aside = `<div class="cov-only-ops">
         <div class="cov-only-title">${asideTitle}</div>
@@ -9076,7 +9199,7 @@ function traitTextHtml(name, mode) {
 function traitSectionHtml(name) {
   const t = OP_TRAIT[name];
   const hasElite = !!t && t.e !== t.n;
-  const mode = localStorage.getItem('wsxy_op_trait_mode') === 'e' ? 'e' : 'n';
+  const mode = storageGet('wsxy_op_trait_mode') === 'e' ? 'e' : 'n';
   const sw = hasElite
     ? `<span class="trait-switch" role="group" aria-label="特质等级"><button type="button" class="${mode === 'n' ? 'on' : ''}" data-mode="n">普通</button><button type="button" class="${mode === 'e' ? 'on' : ''}" data-mode="e">精锐</button></span>`
     : '';
@@ -9172,7 +9295,7 @@ function bindDetailEvents(body) {
     e.stopPropagation();
     switchTab('op-query', 'preserve');
     const list = document.querySelector('.tier-list[data-tlist="' + badge.dataset.tier + '"]');
-    if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (list) list.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   }));
   body.querySelectorAll('.relchart-node-cov').forEach(g => g.addEventListener('click', () => showDetail('cov', g.dataset.cov, true)));
   body.querySelectorAll('.graph-op-row').forEach(el => el.addEventListener('click', (e) => {
@@ -9183,14 +9306,15 @@ function bindDetailEvents(body) {
   // 盟约详情：右上角收起 / 展开（全局记忆，切换盟约保持）
   body.querySelectorAll('[data-cov-collapse]').forEach(btn => btn.addEventListener('click', () => {
     covHeadCollapsed = !covHeadCollapsed;
-    localStorage.setItem('wsxy_cov_head_collapsed', covHeadCollapsed ? '1' : '0');
+    storageSet('wsxy_cov_head_collapsed', covHeadCollapsed ? '1' : '0');
     renderDetailPanel();
+    document.querySelector('#dp-body [data-cov-collapse]')?.focus({ preventScroll: true });
   }));
   // 盟约详情：按阶级浏览 / 按攻略位置浏览
   body.querySelectorAll('[data-cov-browse]').forEach(btn => btn.addEventListener('click', () => {
     if (btn.classList.contains('on')) return;
     covBrowseMode = btn.dataset.covBrowse;
-    localStorage.setItem('wsxy_cov_browse_mode', covBrowseMode);
+    storageSet('wsxy_cov_browse_mode', covBrowseMode);
     renderDetailPanel();
   }));
   // 攻略排布里的干员卡 → 干员详情
@@ -9229,7 +9353,7 @@ function bindDetailEvents(body) {
     if (btn.classList.contains('on')) return;
     const sec = btn.closest('.dp-sec');
     const box = sec.querySelector('.trait-body');
-    localStorage.setItem('wsxy_op_trait_mode', btn.dataset.mode);
+    storageSet('wsxy_op_trait_mode', btn.dataset.mode);
     sec.querySelectorAll('.trait-switch button').forEach(b => b.classList.toggle('on', b === btn));
     box.classList.toggle('elite', btn.dataset.mode === 'e');
     box.innerHTML = traitTextHtml(box.dataset.traitOp, btn.dataset.mode);
@@ -9804,13 +9928,14 @@ function relchartBlock(g) {
 }
 
 // ===== Ban 位系统（档案库入口 · 弹窗多选盟约 · 干员查询过滤） =====
-let banCovs = new Set(JSON.parse(localStorage.getItem('wsxy_ban_covs') || '[]'));
-let banShowOps = localStorage.getItem('wsxy_ban_show') === '1';
+const storedBanCovs = storageGetJSON('wsxy_ban_covs', []);
+let banCovs = new Set((Array.isArray(storedBanCovs) ? storedBanCovs : []).map(String));
+let banShowOps = storageGet('wsxy_ban_show') === '1';
 // 干员查询：在筛选结果之后补列「未被筛中的一阶干员」（独立于 Ban 显示开关）
-let showUnselected = localStorage.getItem('wsxy_show_unselected') === '1';
+let showUnselected = storageGet('wsxy_show_unselected') === '1';
 function saveBanState() {
-  localStorage.setItem('wsxy_ban_covs', JSON.stringify([...banCovs]));
-  localStorage.setItem('wsxy_ban_show', banShowOps ? '1' : '0');
+  storageSet('wsxy_ban_covs', JSON.stringify([...banCovs]));
+  storageSet('wsxy_ban_show', banShowOps ? '1' : '0');
 }
 // 干员被 Ban：核心（第一）盟约被禁止，或全部盟约均被禁止
 function isOpBanned(op) {
@@ -9879,6 +10004,7 @@ function _topOverlay() {
 function _syncOverlayInert() {
   const { ban, nav, detail } = _overlayStates;
   const anyOpen = ban.open || nav.open || detail.open;
+  const mobileClosedDetail = window.matchMedia('(max-width: 768px)').matches && !detail.open;
   // 所有需求在此合并。只有最后一个需求解除时才恢复该元素原有的 inert。
   const requirements = [
     [document.querySelector('header'), anyOpen],
@@ -9886,7 +10012,9 @@ function _syncOverlayInert() {
     [document.querySelector('.container'), ban.open || nav.open],
     [nav.root, ban.open || (detail.open && !nav.open)],
     [document.querySelector('.app-main'), detail.open],
-    [document.querySelector('.tabs'), detail.open]
+    [document.querySelector('.tabs'), detail.open],
+    [document.querySelector('#detail-panel .dp-crumbs'), mobileClosedDetail],
+    [document.querySelector('#detail-panel .dp-body'), mobileClosedDetail]
   ];
   for (const [element, required] of requirements) {
     if (!element) continue;
@@ -9976,8 +10104,10 @@ function _setOverlay(name, open) {
   if (name === 'detail') {
     document.body.classList.toggle('mobile-detail-expanded', open);
     const handle = document.getElementById('mobile-detail-close');
+    const label = open ? '收起详情' : mobileDetailLabel();
     handle.setAttribute('aria-expanded', String(open));
-    handle.setAttribute('aria-label', open ? '收起详情' : '打开详情');
+    handle.setAttribute('aria-label', label);
+    document.getElementById('mobile-detail-label').textContent = label;
   }
   _syncOverlayInert();
   const top = _topOverlay();
@@ -9990,8 +10120,11 @@ function openBanModal() {
   if (_overlayStates.ban.open) return;
   renderBanModal();
   _setOverlay('ban', true);
+  document.body.classList.add('ban-open');
+  const modal = document.querySelector('.ban-modal');
+  if (modal) modal.scrollTop = 0;
 }
-function closeBanModal() { _setOverlay('ban', false); }
+function closeBanModal() { _setOverlay('ban', false); document.body.classList.remove('ban-open'); }
 document.addEventListener('keydown', event => {
   const top = _topOverlay();
   if (event.key !== 'Tab' || !top || _foregroundDialogOpen()) return;
@@ -10306,7 +10439,7 @@ function renderOpQueryView() {
       } else {
         if (option === 'unselected') {
           showUnselected = !showUnselected;
-          localStorage.setItem('wsxy_show_unselected', showUnselected ? '1' : '0');
+          storageSet('wsxy_show_unselected', showUnselected ? '1' : '0');
         } else {
           opQueryRequireAllCovs = !opQueryRequireAllCovs;
         }
@@ -10372,7 +10505,7 @@ const guidePhaseSel = {};            // 详情页每个攻略当前选中的阵�
 // 攻略收藏（以 guideId 为稳定标识，刷新攻略数据后依然保留）
 const guideFavs = (() => {
   try {
-    const arr = JSON.parse(localStorage.getItem('wsxy_fav_guides') || '[]');
+    const arr = storageGetJSON('wsxy_fav_guides', []);
     return new Set((Array.isArray(arr) ? arr : []).map(String));
   } catch (e) { return new Set(); }
 })();
@@ -10380,7 +10513,7 @@ function guideIsFav(id) { return guideFavs.has(String(id)); }
 function guideFavToggle(id) {
   id = String(id);
   if (guideFavs.has(id)) guideFavs.delete(id); else guideFavs.add(id);
-  localStorage.setItem('wsxy_fav_guides', JSON.stringify([...guideFavs]));
+  storageSet('wsxy_fav_guides', JSON.stringify([...guideFavs]));
 }
 
 // 选中集合 + 点击顺序同时维护，便于取「最后一次选择」
@@ -10499,13 +10632,7 @@ function buildGuideFilters() {
     `<button class="gf-agent" data-gagent="${escapeTxt(n)}" title="${escapeTxt(n)}"><img src="avatars/${encodeURIComponent('卫戍_' + n.replace(/[“”"]/g, '') + '.png')}" alt="${escapeTxt(n)}" loading="lazy" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('span'),{className:'gf-agent-fb',textContent:this.alt.slice(0,1)}))"></button>`).join('');
   document.getElementById('guide-op-controls').innerHTML = `
       <button class="gf-op-toggle" id="guide-op-toggle" aria-expanded="false" aria-controls="guide-op-panel">根据干员筛选<span class="gf-caret">▾</span></button>
-      <button class="oq-reset gf-reset gf-cov-reset" id="guide-cov-reset" title="清空盟约筛选">重置盟约</button>
     `;
-  const covActions = document.createElement('div');
-  covActions.className = 'gf-cov-actions';
-  covActions.id = 'guide-cov-actions';
-  subGrid.appendChild(covActions);
-  placeGuideCovActions();
 
   const opWrap = document.getElementById('guide-op-list');
   opWrap.innerHTML = guideOpNames().map(n =>
@@ -10572,14 +10699,6 @@ function buildGuideFilters() {
   });
   syncGuideFilters();
 }
-function placeGuideCovActions() {
-  const target = document.getElementById(window.matchMedia('(min-width: 769px)').matches ? 'guide-cov-actions' : 'guide-op-controls');
-  ['guide-cov-reset'].forEach(id => {
-    const button = document.getElementById(id);
-    if (target && button) target.appendChild(button);
-  });
-}
-window.matchMedia('(min-width: 769px)').addEventListener('change', placeGuideCovActions);
 buildGuideFilters();
 
 function syncGuideFilters() {
@@ -10863,8 +10982,10 @@ function renderGuideView() {
   });
   view.querySelectorAll('.lib-page-btn').forEach(btn => btn.addEventListener('click', () => {
     if (btn.disabled) return;
-    guidePage = +btn.dataset.gp;
+    const targetPage = +btn.dataset.gp;
+    guidePage = targetPage;
     renderGuideView();
+    document.querySelector('.lib-page-btn[data-gp="' + targetPage + '"]')?.focus({ preventScroll: true });
     view.scrollIntoView({ block: 'start' });
   }));
   syncSelection();
@@ -11215,13 +11336,13 @@ function normalizeRoomEnemies(groups) {
     .filter(g => g !== '特异' && EXTRA_DATA.enemies.training.some(x => x.group === g))
     .slice(0, 3));
 }
-let roomEnemies = normalizeRoomEnemies(JSON.parse(localStorage.getItem('wsxy_room_enemies') || '[]'));
+let roomEnemies = normalizeRoomEnemies(storageGetJSON('wsxy_room_enemies', []));
 function roomEnemyGroups() {
   return EXTRA_DATA.enemies.training.filter(g => g.group === '特异' || roomEnemies.has(g.group));
 }
 function saveRoomEnemies() {
   roomEnemies = normalizeRoomEnemies([...roomEnemies]);
-  localStorage.setItem('wsxy_room_enemies', JSON.stringify([...roomEnemies]));
+  storageSet('wsxy_room_enemies', JSON.stringify([...roomEnemies]));
 }
 // 敌方分组卡（档案库「敌人」与「对局信息 · 局内敌人」共用同一套样式）
 function enemyTrainCardHtml(g) {
@@ -11278,41 +11399,6 @@ function renderRoomEnemyView() {
   });
   syncSelection();
 }
-  (function () {
-    const body = document.getElementById('dp-body');
-    if (!body) return;
-    let pan = null;
-    body.addEventListener('pointerdown', event => {
-      if (event.button !== 0) return;
-      if (event.target.closest('button, a, input, select, textarea, summary, label, .map-switch, .map-switch-bar, .map-hp-view, dialog')) return;
-      pan = { x: event.clientX, y: event.clientY, sl: body.scrollLeft, st: body.scrollTop, moved: false };
-    });
-    body.addEventListener('pointermove', event => {
-      if (!pan) return;
-      const dx = event.clientX - pan.x;
-      const dy = event.clientY - pan.y;
-      if (!pan.moved && Math.abs(dx) + Math.abs(dy) > 6) {
-        pan.moved = true;
-        body.classList.add('dp-panning');
-      }
-      if (pan.moved) {
-        body.scrollLeft = pan.sl - dx;
-        body.scrollTop = pan.st - dy;
-      }
-    });
-    const endPan = () => {
-      if (!pan) return;
-      if (pan.moved) {
-        const suppress = ev => { ev.stopPropagation(); ev.preventDefault(); };
-        document.addEventListener('click', suppress, { capture: true, once: true });
-        setTimeout(() => document.removeEventListener('click', suppress, { capture: true }), 0);
-      }
-      body.classList.remove('dp-panning');
-      pan = null;
-    };
-    body.addEventListener('pointerup', endPan);
-    body.addEventListener('pointercancel', endPan);
-  })();
 
   document.getElementById('dp-body').addEventListener('click', event => {
   const enemy = event.target.closest('[data-spawn-enemy]');
@@ -11324,13 +11410,22 @@ function renderRoomEnemyView() {
 });
 document.querySelectorAll('.enemy-filter-btn[data-room-group]').forEach(ch => {
   ch.addEventListener('click', () => {
+    const changed = roomGroup !== ch.dataset.roomGroup;
     roomGroup = ch.dataset.roomGroup;
-    document.querySelectorAll('.enemy-filter-btn[data-room-group]').forEach(c => c.classList.toggle('active', c.dataset.roomGroup === roomGroup));
+    document.querySelectorAll('.enemy-filter-btn[data-room-group]').forEach(c => {
+      const on = c.dataset.roomGroup === roomGroup;
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', String(on));
+    });
     resetCrumbForCurrentTab();
     selType = null; selKey = null;
     renderRoomEnemyView();
     renderDetailPanel();
     syncMobileNav();
+    if (changed) {
+      const scroller = document.querySelector('.app-main');
+      if (scroller) scroller.scrollTop = 0;
+    }
   });
 });
 
@@ -11545,7 +11640,7 @@ function renderGearView() {
         if (!scroller) return;
         // Ⅰ 阶的起点算上搜索框：直接回到列表顶部（搜索框就在吸顶按钮条下方）
         if (btn.dataset.tt === '1') {
-          scroller.scrollTo({ top: 0, behavior: 'smooth' });
+          scroller.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
           return;
         }
         const group = document.querySelector('#gear-list .guide-group[data-ggroup="' + btn.dataset.tt + '"]');
@@ -11553,7 +11648,7 @@ function renderGearView() {
         // 扣掉吸顶按钮条高度，避免标题被压在按钮条下面
         const top = group.getBoundingClientRect().top - scroller.getBoundingClientRect().top
           + scroller.scrollTop - tabsEl.offsetHeight;
-        scroller.scrollTo({ top, behavior: 'smooth' });
+        scroller.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
       });
     });
   }
@@ -11572,11 +11667,11 @@ function renderGearView() {
       <div class="gear-bubbles">
         ${tierGears.map(g => `
           <div class="gear-bubble" data-name="${g.name}" data-seltype="gear" data-selkey="${g.name}">
-            <img class="gear-bubble-icon" src="gear-icons/${encodeURIComponent(g.icon)}" alt="${g.name}" loading="lazy" onerror="this.style.display='none'">
-            <div class="gear-bubble-name-row">
+            <div class="gear-bubble-media">
+              <img class="gear-bubble-icon" src="gear-icons/${encodeURIComponent(g.icon)}" alt="${g.name}" loading="lazy" onerror="this.style.display='none'">
               <span class="gear-coin">${g.price}</span>
-              <div class="gear-bubble-name">${g.name}</div>
             </div>
+            <div class="gear-bubble-name">${g.name}</div>
           </div>
         `).join('')}
       </div>
@@ -11623,15 +11718,35 @@ function setMobileDetail(open) {
 function setMobileNav(open) {
   _setOverlay('nav', open);
 }
+function mobileDetailLabel() {
+  return currentTab() === 'enemy' ? ({ room: '回合出怪预览', bounty: '悬赏详情' })[roomGroup] || '查看详情' : '查看详情';
+}
 function syncMobileNav() {
   const tab = currentTab();
-  document.querySelectorAll('[data-mobile-tab]').forEach(button => button.classList.toggle('active', button.dataset.mobileTab === tab));
+  document.querySelectorAll('[data-mobile-tab]').forEach(button => {
+    const on = button.dataset.mobileTab === tab;
+    button.classList.toggle('active', on);
+    if (on) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
   document.querySelectorAll('[data-mobile-group]').forEach(group => group.classList.toggle('active', group.dataset.mobileGroup === tab));
-  document.querySelectorAll('[data-mobile-arch]').forEach(button => button.classList.toggle('active', !!document.querySelector('.arch-subtab.active[data-arch-group="' + button.dataset.mobileArch + '"]')));
-  document.querySelectorAll('[data-mobile-room]').forEach(button => button.classList.toggle('active', button.dataset.mobileRoom === roomGroup));
-  const detailLabel = tab === 'enemy' ? ({ room: '回合出怪预览', bounty: '悬赏详情' })[roomGroup] : '查看详情';
+  document.querySelectorAll('[data-mobile-arch]').forEach(button => {
+    const on = !!document.querySelector('.arch-subtab.active[data-arch-group="' + button.dataset.mobileArch + '"]');
+    button.classList.toggle('active', on);
+    if (on) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('[data-mobile-room]').forEach(button => {
+    const on = button.dataset.mobileRoom === roomGroup;
+    button.classList.toggle('active', on);
+    button.setAttribute('aria-pressed', String(on));
+  });
+  const detailLabel = mobileDetailLabel();
   document.querySelector('#mobile-detail-open span').textContent = detailLabel;
-  document.getElementById('mobile-detail-label').textContent = detailLabel;
+  if (!document.body.classList.contains('mobile-detail-expanded')) {
+    document.getElementById('mobile-detail-label').textContent = detailLabel;
+    document.getElementById('mobile-detail-close').setAttribute('aria-label', detailLabel);
+  }
 }
 document.getElementById('mobile-menu-open').addEventListener('click', () => { syncMobileNav(); setMobileNav(true); });
 document.getElementById('mobile-menu-close').addEventListener('click', () => setMobileNav(false));
@@ -11728,6 +11843,7 @@ document.addEventListener('keydown', event => {
   if (!next) return;
   event.preventDefault();
   next.click();
+  next.focus({ preventScroll: true });
 });
 let mobileTouchStart = null;
 document.addEventListener('touchstart', event => {
@@ -11746,6 +11862,7 @@ document.addEventListener('touchend', event => {
 }, { passive: true });
 window.matchMedia('(max-width: 768px)').addEventListener('change', event => {
   if (!event.matches) { setMobileNav(false); setMobileDetail(false); }
+  _syncOverlayInert();
 });
 syncMobileNav();
 
@@ -11815,6 +11932,7 @@ for (const button of document.querySelectorAll('[data-open-article]')) {
 applyFilters();
 renderCovDir();
 renderDetailPanel();
+_syncOverlayInert();
 
 let savedTab = null;
 try { savedTab = localStorage.getItem('wsxy_active_tab'); } catch { /* 沿用默认栏目 */ }

@@ -36,9 +36,16 @@
   .bounty-tabs .tier-tab { padding-block: 8px; }
   .bounty-list { scroll-margin-top: 52px; }
   .bounty-list .tier-list-header h3 { font-size: .95em; }
-  .bounty-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 17px 8px; }
+  .bounty-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px 8px; }
   .bounty-grid .bounty-card { padding: 0; }
 }
 @media (max-width: 360px) {
+  .bounty-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* 桌面双栏变窄时减少悬赏列数，避免头像与名称被压到不可读 */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .bounty-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 769px) and (max-width: 900px) {
   .bounty-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
