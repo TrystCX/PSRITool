@@ -2842,13 +2842,16 @@
     .mobile-nav-sub { padding: 8px 14px; font-size: .92em; border-left: 1px solid var(--border); }
     .mobile-nav-sub.active { color: var(--accent-glow); border-left: 2px solid var(--accent); }
     .mobile-detail-open { display: none; }
-    .detail-panel { position: fixed; z-index: 201; left: 0; right: 0; bottom: 0; width: 100%; height: min(84dvh, 820px); max-height: 84dvh; border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.35); transform: translateY(calc(100% - 46px)); visibility: visible; transition: transform .25s ease; }
+    .detail-panel { position: fixed; z-index: 201; left: 0; right: 0; bottom: env(safe-area-inset-bottom); width: 100%; height: calc(100vh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); height: calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); max-height: none; border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.35); transform: translateY(calc(100% - 46px)); visibility: visible; transition: transform .25s ease; }
+    /* 收起时用把手底色填满 Home 指示条区域，避免露出详情内容；展开时交给遮罩 */
+    .detail-panel::after { content: ''; position: absolute; left: 0; right: 0; top: 46px; height: env(safe-area-inset-bottom); background: var(--bg-card); z-index: 3; pointer-events: none; }
+    body.mobile-detail-expanded .detail-panel::after { display: none; }
     body.mobile-detail-expanded .detail-panel { transform: translateY(0); visibility: visible; }
     .mobile-detail-handle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; flex-shrink: 0; height: 46px; border: 0; background: var(--bg-card); color: var(--text-dim); font: 600 11px inherit; cursor: grab; touch-action: none; }
     .mobile-detail-handle::before { content: ''; width: 52px; height: 5px; border-radius: 5px; background: var(--accent-dim); }
 
     .dp-crumbs { padding: 9px 16px; }
-    .dp-body { padding: 15px 14px calc(22px + env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+    .dp-body { padding: 15px 14px 22px; overscroll-behavior: contain; }
     .arch-subtabs, #tab-enemy > .enemy-toolbar { display: none; }
     .cov-dir-list { padding-left: 4px; padding-right: 4px; }
     .gear-grid { grid-template-columns: minmax(0, 1fr); }
