@@ -60,67 +60,45 @@ const TacticalMaps = (() => {
 ,      gates: [[91,153], [373,66], [438,67], [395,153], [468,153]]
 ,    }
 ,  };
-  const stages = { early: '道中前期', late: '道中后期', large: '大型 Boss', small: '小型 Boss' };
+  const stages = { early: '道中前期', late: '道中后期', large: '大型 BOSS', small: '小型 BOSS' };
   const facing = { up: '上', right: '右', down: '下', left: '左' };
   const primaryVideo = 'https://www.bilibili.com/video/BV1F9s36AEUe/';
   const pithVideo = 'https://www.bilibili.com/video/BV1EusT62EpD/';
-  const bossRouteVideo = 'https://www.bilibili.com/video/BV1U7sG61EVc/';
-  const bossFormulaSource = 'https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153';
   const SUMMON_TITLE = '浊心斯卡蒂的召唤物';
-  const mapShortNames = {
-    'desert-swamp': '荒漠沼泽', 'desert-open': '荒漠开阔', 'desert-originium': '活性源石'
-,    'desert-platform': '射击台', 'desert-tutorial': '荒漠新手', 'city-vents': '都市气流'
-,    'snow-open': '雪原开阔', 'snow-stealth': '雪原隐匿', 'palace-cannon': '盐坨子炮', 'palace-module': '优化模块', 'formula': '基本公式'
+  const mobileSwitchNames = {
+    formula: '公式', 'desert-swamp': '沼泽', 'desert-open': '荒漠', 'desert-originium': '源石',
+    'desert-platform': '长廊', 'city-vents': '气流', 'snow-open': '雪原',
+    'snow-stealth': '隐匿', 'palace-cannon': '盐炮', 'palace-module': '加速',
+    'desert-tutorial': '新手',
+  };
+  const mapNames = {
+    'desert-swamp': '荒漠沼泽', 'desert-open': '荒漠开阔', 'desert-originium': '原石地板'
+,    'desert-platform': '荒漠长廊', 'city-vents': '都市气流'
+,    'snow-open': '雪原开阔', 'snow-stealth': '雪原隐匿', 'palace-cannon': '盐坨子炮', 'palace-module': '加速地板'
 ,  };
   const SUMMON_EMBLEM = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#f4f2ec"/><path d="M26 8c-5-2-11 0-13 5-2 4-1 9 3 11l2-3c-3-1-4-4-3-7 1-3 5-5 8-3 3 1 4 4 3 7l3 2c2-5 1-9-3-12z" fill="#39434d"/><path d="M14 28c3 2 8 2 11-1l-2-3c-2 2-6 3-8 1z" fill="#39434d"/></svg>';
   const pithPositions = {
     17: [[2,4,'华法琳','down'],[3,3,'Pith'],[3,4,'水月','up'],[3,5,'乌尔比安','left'],[4,2,'幽灵鲨','right'],[4,3,'归溟幽灵鲨','right'],[4,4,'斯卡蒂','right'],[4,5,'歌蕾蒂娅','up']]
 ,    24: [[3,2,'浊心斯卡蒂','down'],[3,3,'Pith','down'],[3,4,'华法琳','right'],[3,5,'水月','left'],[4,2,'深巡'],[4,3,'安哲拉'],[4,4,'归溟幽灵鲨','right'],[4,5,'斯卡蒂','up'],[4,6,'乌尔比安']]
-,    37: [[1,4,'华法琳','right'],[1,5,'浊心斯卡蒂','right'],[1,6,'克莱门莎','right'],[1,7,'归溟幽灵鲨','down'],[2,4,'安哲拉','up'],[2,5,'斯卡蒂','left'],[2,6,'水月','left'],[2,7,'乌尔比安','left']]
-,    49: [[1,3,'华法琳','right'],[1,4,'浊心斯卡蒂','right'],[1,5,'克莱门莎','right'],[1,6,'深巡','down'],[2,3,'安哲拉','up'],[2,4,'斯卡蒂','left'],[2,5,'水月','left'],[2,6,'乌尔比安','left']]
-,    62: [[1,5,'深巡','down'],[1,6,'克莱门莎','left'],[1,7,'浊心斯卡蒂','left'],[1,8,'华法琳','left'],[2,5,'水月','right'],[2,6,'乌尔比安','right'],[2,7,'安哲拉','right'],[2,8,'斯卡蒂','up']]
-,    73: [[3,3,'Pith','right'],[3,4,'歌蕾蒂娅','down'],[3,6,'水月','right'],[3,7,'华法琳','left'],[4,3,'幽灵鲨','right'],[4,4,'归溟幽灵鲨','right'],[4,5,'斯卡蒂','right'],[4,6,'乌尔比安','up']]
+,                73: [[3,3,'Pith','right'],[3,4,'歌蕾蒂娅','down'],[3,6,'水月','right'],[3,7,'华法琳','left'],[4,3,'幽灵鲨','right'],[4,4,'归溟幽灵鲨','right'],[4,5,'斯卡蒂','right'],[4,6,'乌尔比安','up']]
 ,    76: [[3,3,'Pith','right'],[3,4,'浊心斯卡蒂','down'],[3,6,'水月','right'],[3,7,'华法琳','left'],[4,3,'克莱门莎','right'],[4,4,'归溟幽灵鲨','right'],[4,5,'乌尔比安','right'],[4,6,'斯卡蒂','up']]
-,    88: [[1,5,'浊心斯卡蒂','right'],[1,6,'克莱门莎','right'],[1,7,'归溟幽灵鲨','right'],[2,5,'华法琳','up'],[2,7,'安哲拉','down'],[2,8,'歌蕾蒂娅'],[3,5,'斯卡蒂','left'],[3,6,'水月','left'],[3,7,'乌尔比安','left']]
-,    91: [[1,4,'浊心斯卡蒂','right'],[1,5,'克莱门莎','right'],[1,6,'深巡','down'],[2,5,'水月','down'],[2,6,'安哲拉','left'],[3,5,'乌尔比安','right'],[3,6,'斯卡蒂'],[3,7,'华法琳','up']]
-,    97: [[3,4,'水月','right'],[3,5,'斯卡蒂','right'],[3,6,'乌尔比安','right'],[3,7,'安哲拉','down'],[4,4,'深巡','up'],[4,5,'克莱门莎','left'],[4,6,'浊心斯卡蒂','left'],[4,7,'华法琳','left']]
-,    103: [[2,3,'华法琳','right'],[2,4,'水月','left'],[2,5,'安哲拉','down'],[3,2,'Pith','right'],[3,3,'归溟幽灵鲨'],[3,4,'斯卡蒂','right'],[3,5,'乌尔比安','up'],[4,3,'幽灵鲨']]
+,                103: [[2,3,'华法琳','right'],[2,4,'水月','left'],[2,5,'安哲拉','down'],[3,2,'Pith','right'],[3,3,'归溟幽灵鲨'],[3,4,'斯卡蒂','right'],[3,5,'乌尔比安','up'],[4,3,'幽灵鲨']]
 ,    114: [[2,3,'浊心斯卡蒂','down'],[2,4,'华法琳','right'],[2,5,'水月','left'],[3,2,'Pith','right'],[3,3,'克莱门莎'],[3,4,'归溟幽灵鲨','right'],[3,5,'乌尔比安','up'],[4,3,'幽灵鲨']]
-,    127: [[2,4,'华法琳','right'],[2,5,'浊心斯卡蒂','right'],[2,6,'克莱门莎','right'],[2,7,'归溟幽灵鲨','down'],[3,4,'安哲拉','up'],[3,5,'斯卡蒂','left'],[3,6,'水月','left'],[3,7,'乌尔比安','left']]
-,    134: [[2,4,'华法琳','right'],[2,5,'浊心斯卡蒂','right'],[2,6,'克莱门莎','right'],[2,7,'深巡','down'],[3,4,'安哲拉','up'],[3,5,'斯卡蒂','left'],[3,6,'乌尔比安','left'],[3,7,'水月','left']]
-,    137: [[2,4,'水月','right'],[2,5,'乌尔比安','right'],[2,6,'斯卡蒂','right'],[2,7,'安哲拉','down'],[3,4,'深巡','up'],[3,5,'克莱门莎','left'],[3,6,'浊心斯卡蒂','left'],[3,7,'华法琳','left']]
-,    144: [[1,4,'归溟幽灵鲨','down'],[2,3,'Pith','right'],[2,4,'幽灵鲨','down'],[3,3,'华法琳','right'],[3,4,'水月','down'],[4,2,'安哲拉','up'],[4,3,'斯卡蒂','left'],[4,4,'乌尔比安','left']]
+,                144: [[1,4,'归溟幽灵鲨','down'],[2,3,'Pith','right'],[2,4,'幽灵鲨','down'],[3,3,'华法琳','right'],[3,4,'水月','down'],[4,2,'安哲拉','up'],[4,3,'斯卡蒂','left'],[4,4,'乌尔比安','left']]
 ,    153: [[1,4,'歌蕾蒂娅','right'],[1,5,'乌尔比安','right'],[1,6,'水月','down'],[2,3,'Pith','right'],[2,4,'幽灵鲨'],[2,6,'华法琳','up'],[3,3,'浊心斯卡蒂','right'],[3,4,'归溟幽灵鲨','down'],[4,4,'克莱门莎']]
 ,    165: [[3,3,'Pith','right'],[3,4,'歌蕾蒂娅','down'],[3,7,'华法琳','down'],[4,3,'幽灵鲨','right'],[4,4,'归溟幽灵鲨','right'],[4,5,'乌尔比安','right'],[4,6,'斯卡蒂','right'],[4,7,'水月','up']]
 ,    171: [[3,3,'浊心斯卡蒂','right'],[3,4,'歌蕾蒂娅','down'],[3,5,'华法琳','right'],[3,6,'水月','left'],[4,3,'克莱门莎','right'],[4,4,'归溟幽灵鲨','right'],[4,5,'幽灵鲨','right'],[4,6,'乌尔比安','up']]
-,    175: [[2,4,'华法琳','right'],[2,5,'克莱门莎','right'],[2,6,'浊心斯卡蒂','right'],[2,7,'归溟幽灵鲨','down'],[3,4,'安哲拉','up'],[3,5,'斯卡蒂','left'],[3,6,'水月','left'],[3,7,'乌尔比安','left']]
-,    176: [[3,4,'安哲拉','down'],[3,5,'乌尔比安','left'],[3,6,'水月','left'],[3,7,'深巡','left'],[4,4,'斯卡蒂','right'],[4,5,'华法琳','right'],[4,6,'浊心斯卡蒂','right'],[4,7,'克莱门莎','up']]
-,    178: [[3,4,'乌尔比安','right'],[3,5,'水月','right'],[3,6,'斯卡蒂','right'],[3,7,'安哲拉','down'],[4,4,'深巡','up'],[4,5,'克莱门莎','left'],[4,6,'浊心斯卡蒂','left'],[4,7,'华法琳','left']]
-,    184: [[1,4,'斯卡蒂','down'],[1,5,'华法琳','right'],[1,6,'水月','left'],[2,3,'Pith','right'],[2,4,'归溟幽灵鲨'],[2,5,'乌尔比安','right'],[2,6,'安哲拉','up'],[3,4,'幽灵鲨']]
+,                184: [[1,4,'斯卡蒂','down'],[1,5,'华法琳','right'],[1,6,'水月','left'],[2,3,'Pith','right'],[2,4,'归溟幽灵鲨'],[2,5,'乌尔比安','right'],[2,6,'安哲拉','up'],[3,4,'幽灵鲨']]
 ,    190: [[2,3,'Pith','right'],[2,4,'归溟幽灵鲨','right'],[2,5,'乌尔比安','right'],[3,5,'水月','up'],[3,6,'华法琳','left'],[4,2,'幽灵鲨','right'],[4,3,'浊心斯卡蒂','right'],[4,4,'克莱门莎','up']]
-,    201: [[1,3,'华法琳','right'],[1,4,'浊心斯卡蒂','right'],[1,5,'克莱门莎','right'],[1,6,'归溟幽灵鲨','down'],[2,3,'安哲拉','up'],[2,4,'斯卡蒂','left'],[2,5,'乌尔比安','left'],[2,6,'水月','left']]
-,    205: [[1,3,'华法琳','right'],[1,4,'浊心斯卡蒂','right'],[1,5,'克莱门莎','right'],[1,6,'深巡','down'],[2,3,'安哲拉','up'],[2,4,'斯卡蒂','left'],[2,5,'乌尔比安','left'],[2,6,'水月','left']]
-,    210: [[1,2,'华法琳','down'],[2,2,'水月','up'],[2,3,'安哲拉','left'],[2,4,'乌尔比安','left'],[3,2,'幽灵鲨','right'],[3,3,'归溟幽灵鲨','right'],[3,4,'斯卡蒂','up'],[4,3,'Pith','up']]
+,            210: [[1,2,'华法琳','down'],[2,2,'水月','up'],[2,3,'安哲拉','left'],[2,4,'乌尔比安','left'],[3,2,'幽灵鲨','right'],[3,3,'归溟幽灵鲨','right'],[3,4,'斯卡蒂','up'],[4,3,'Pith','up']]
 ,    215: [[1,3,'华法琳','down'],[2,3,'水月','up'],[2,4,'斯卡蒂','left'],[3,2,'克莱门莎','right'],[3,3,'归溟幽灵鲨','right'],[3,4,'乌尔比安','up'],[4,2,'幽灵鲨','up'],[4,3,'浊心斯卡蒂']]
-,    222: [[1,6,'浊心斯卡蒂','down'],[2,6,'水月','down'],[2,7,'克莱门莎'],[3,4,'华法琳','right'],[3,6,'安哲拉','down'],[4,4,'幽灵鲨','up'],[4,5,'乌尔比安','left'],[4,6,'斯卡蒂','left']]
-,    229: [[1,6,'浊心斯卡蒂','right'],[1,7,'克莱门莎','right'],[1,8,'水月','down'],[2,8,'安哲拉','down'],[3,8,'斯卡蒂','down'],[4,6,'华法琳','up'],[4,7,'幽灵鲨','left'],[4,8,'乌尔比安','left']]
-,    232: [[1,2,'浊心斯卡蒂','right'],[1,3,'克莱门莎','right'],[1,4,'深巡','down'],[2,2,'安哲拉','down'],[2,3,'乌尔比安','left'],[2,4,'水月','left'],[3,2,'斯卡蒂','right'],[3,3,'华法琳','up']]
-,    236: [[1,4,'安哲拉','right'],[1,5,'乌尔比安','right'],[1,6,'华法琳','down'],[2,4,'斯卡蒂','up'],[3,4,'水月','up'],[4,4,'深巡','up'],[4,5,'克莱门莎','left'],[4,6,'浊心斯卡蒂','left']]
-,    238: [[3,2,'Pith','right'],[3,3,'歌蕾蒂娅','down'],[3,4,'华法琳','right'],[3,5,'水月','left'],[4,2,'幽灵鲨','right'],[4,3,'归溟幽灵鲨','right'],[4,4,'斯卡蒂','right'],[4,5,'乌尔比安','up']]
+,                    238: [[3,2,'Pith','right'],[3,3,'歌蕾蒂娅','down'],[3,4,'华法琳','right'],[3,5,'水月','left'],[4,2,'幽灵鲨','right'],[4,3,'归溟幽灵鲨','right'],[4,4,'斯卡蒂','right'],[4,5,'乌尔比安','up']]
 ,    244: [[3,2,'Pith','right'],[3,3,'浊心斯卡蒂','down'],[3,4,'华法琳','right'],[3,5,'水月','left'],[4,2,'克莱门莎','right'],[4,3,'归溟幽灵鲨','right'],[4,4,'幽灵鲨','right'],[4,5,'乌尔比安','up']]
-,    247: [[1,4,'华法琳','right'],[1,5,'浊心斯卡蒂','right'],[1,6,'克莱门莎','right'],[1,7,'归溟幽灵鲨','down'],[2,4,'安哲拉','up'],[2,5,'斯卡蒂','left'],[2,6,'水月','left'],[2,7,'乌尔比安','left']]
-,    248: [[1,4,'华法琳','right'],[1,5,'浊心斯卡蒂','right'],[1,6,'克莱门莎','right'],[1,7,'深巡','down'],[2,4,'安哲拉','up'],[2,5,'斯卡蒂','left'],[2,6,'水月','left'],[2,7,'乌尔比安','left']]
-,    256: [[2,4,'深巡','down'],[2,5,'克莱门莎','left'],[2,6,'浊心斯卡蒂','left'],[2,7,'华法琳','left'],[3,4,'水月','right'],[3,5,'乌尔比安','right'],[3,6,'斯卡蒂','right'],[3,7,'安哲拉','up']]
-,    264: [[3,3,'Pith','down'],[3,5,'华法琳','right'],[3,6,'水月','left'],[4,2,'幽灵鲨','right'],[4,3,'归溟幽灵鲨','right'],[4,4,'斯卡蒂','right'],[4,5,'乌尔比安','right'],[4,6,'安哲拉','up']]
+,                264: [[3,3,'Pith','down'],[3,5,'华法琳','right'],[3,6,'水月','left'],[4,2,'幽灵鲨','right'],[4,3,'归溟幽灵鲨','right'],[4,4,'斯卡蒂','right'],[4,5,'乌尔比安','right'],[4,6,'安哲拉','up']]
 ,    273: [[3,2,'浊心斯卡蒂','down'],[3,3,'Pith','down'],[3,6,'华法琳','down'],[4,2,'幽灵鲨','right'],[4,3,'克莱门莎','right'],[4,4,'归溟幽灵鲨','right'],[4,5,'乌尔比安','right'],[4,6,'水月','up']]
-,    282: [[1,4,'华法琳','right'],[1,5,'浊心斯卡蒂','right'],[1,6,'克莱门莎','right'],[1,7,'归溟幽灵鲨','down'],[2,4,'安哲拉','up'],[2,5,'斯卡蒂','left'],[2,6,'水月','left'],[2,7,'乌尔比安','left']]
-,    284: [[1,4,'华法琳','right'],[1,5,'浊心斯卡蒂','right'],[1,6,'克莱门莎','right'],[1,7,'深巡','down'],[2,4,'安哲拉','up'],[2,5,'斯卡蒂','left'],[2,6,'水月','left'],[2,7,'乌尔比安','left']]
-,    296: [[2,4,'浊心斯卡蒂','down'],[3,4,'深巡','down'],[3,5,'克莱门莎','left'],[3,7,'华法琳','left'],[4,4,'水月','right'],[4,5,'乌尔比安','right'],[4,6,'斯卡蒂','right'],[4,7,'安哲拉','up']]
-,    354: [[1,3,'安哲拉','right'],[1,4,'乌尔比安','right'],[1,5,'斯卡蒂','down'],[2,3,'水月','up'],[2,4,'浊心斯卡蒂','down'],[2,5,'华法琳','left'],[3,3,'深巡','up'],[3,4,'克莱门莎','left']]
-,    368: [[1,4,'华法琳','right'],[1,5,'浊心斯卡蒂','right'],[1,6,'克莱门莎','right'],[1,7,'深巡','down'],[2,4,'安哲拉','up'],[2,5,'斯卡蒂','left'],[2,6,'水月','left'],[2,7,'乌尔比安','left']]
-,  };
+,                      };
   const plans = [
-    { id: 'opus-11', mapId: 'palace-cannon', stage: 'early', title: '传送炮 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/5e9f3fe05b0d1007ed3cd7605432280f3632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 56
+    { id: 'opus-11', mapId: 'palace-cannon', stage: 'early', title: '盐炮 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/5e9f3fe05b0d1007ed3cd7605432280f3632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 56
 ,      placements: [
         { row: 3, col: 2, operator: '华法琳', facing: 'right' }
 ,        { row: 3, col: 3, operator: '水月', facing: 'down' }
@@ -132,7 +110,7 @@ const TacticalMaps = (() => {
 ,        { row: 4, col: 5, operator: '安哲拉', facing: 'up' }
 ,      ]
 ,    }
-,    { id: 'opus-12', mapId: 'palace-cannon', stage: 'late', title: '传送炮 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/45709a12b9c5c886f9a74cca668783303632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 58
+,    { id: 'opus-12', mapId: 'palace-cannon', stage: 'late', title: '盐炮 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/45709a12b9c5c886f9a74cca668783303632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 58
 ,      placements: [
         { row: 3, col: 2, operator: '华法琳', facing: 'right' }
 ,        { row: 3, col: 3, operator: '水月', facing: 'right' }
@@ -144,43 +122,7 @@ const TacticalMaps = (() => {
 ,        { row: 4, col: 5, operator: '归溟幽灵鲨', facing: 'up' }
 ,      ]
 ,    }
-,    { id: 'opus-13', mapId: 'palace-cannon', stage: 'large', title: '传送炮 · 大型 Boss', source: 'https://i0.hdslb.com/bfs/new_dyn/f42ff039ff9d8add0d90b8cfd6585f333632314179390191.jpg', sourceLabel: '看图文合集原图'
-,      placements: [
-        { row: 1, col: 6, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 7, operator: '浊心斯卡蒂', facing: 'down' }
-,        { row: 2, col: 5, operator: '歌蕾蒂娅', facing: 'right' }
-,        { row: 2, col: 6, operator: '华法琳', facing: 'down' }
-,        { row: 2, col: 7, operator: '归溟幽灵鲨', facing: 'down' }
-,        { row: 3, col: 5, operator: '斯卡蒂', facing: 'up' }
-,        { row: 3, col: 6, operator: '水月', facing: 'left' }
-,        { row: 3, col: 7, operator: '乌尔比安', facing: 'left' }
-,      ]
-,    }
-,    { id: 'opus-14', mapId: 'palace-cannon', stage: 'small', title: '传送炮 · 小型 Boss · 左上', source: 'https://i0.hdslb.com/bfs/new_dyn/778146107b54a7bbca2b23697fcce70a3632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 61
-,      placements: [
-        { row: 1, col: 5, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 6, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 1, col: 7, operator: '归溟幽灵鲨', facing: 'down' }
-,        { row: 2, col: 5, operator: '歌蕾蒂娅', facing: 'down' }
-,        { row: 2, col: 6, operator: '水月', facing: 'left' }
-,        { row: 2, col: 7, operator: '乌尔比安', facing: 'left' }
-,        { row: 3, col: 5, operator: '斯卡蒂', facing: 'right' }
-,        { row: 3, col: 6, operator: '华法琳', facing: 'up' }
-,      ]
-,    }
-,    { id: 'opus-15', mapId: 'palace-cannon', stage: 'small', title: '传送炮 · 小型 Boss · 右下', side: 'right', source: 'https://i0.hdslb.com/bfs/new_dyn/a114f0e5e3bea6c1e5428a72ea8287503632314179390191.jpg', sourceLabel: '看图文合集原图'
-,      placements: [
-        { row: 1, col: 3, operator: '乌尔比安', facing: 'right' }
-,        { row: 1, col: 4, operator: '斯卡蒂', facing: 'right' }
-,        { row: 2, col: 3, operator: '归溟幽灵鲨', facing: 'up' }
-,        { row: 2, col: 4, operator: '浊心斯卡蒂', facing: 'down' }
-,        { row: 2, col: 5, operator: '克莱门莎', facing: 'left' }
-,        { row: 3, col: 3, operator: '歌蕾蒂娅', facing: 'up' }
-,        { row: 3, col: 4, operator: '水月', facing: 'left' }
-,        { row: 3, col: 5, operator: '华法琳', facing: 'left' }
-,      ]
-,    }
-,    { id: 'opus-18', mapId: 'palace-module', stage: 'early', title: '加速地板 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/d60160affc72bc8aed91826b77e2ff553632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 64
+,                { id: 'opus-18', mapId: 'palace-module', stage: 'early', title: '加速 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/d60160affc72bc8aed91826b77e2ff553632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 64
 ,      placements: [
         { row: 1, col: 2, operator: '华法琳', facing: 'down' }
 ,        { row: 2, col: 2, operator: '水月', facing: 'right' }
@@ -192,7 +134,7 @@ const TacticalMaps = (() => {
 ,        { row: 4, col: 3, operator: '夜莺', facing: 'up' }
 ,      ]
 ,    }
-,    { id: 'opus-19', mapId: 'palace-module', stage: 'late', title: '加速地板 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/711612e35456842d385024600e1991923632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 66
+,    { id: 'opus-19', mapId: 'palace-module', stage: 'late', title: '加速 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/711612e35456842d385024600e1991923632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 66
 ,      placements: [
         { row: 1, col: 3, operator: '华法琳', facing: 'down' }
 ,        { row: 2, col: 2, operator: '浊心斯卡蒂', facing: 'down' }
@@ -204,43 +146,7 @@ const TacticalMaps = (() => {
 ,        { row: 4, col: 4, operator: '斯卡蒂', facing: 'right' }
 ,      ]
 ,    }
-,    { id: 'opus-20', mapId: 'palace-module', stage: 'large', title: '加速地板 · 大型 Boss', source: 'https://i0.hdslb.com/bfs/new_dyn/be76fe375540d99ebb0548c46c13ac9f3632314179390191.jpg', sourceLabel: '看图文合集原图'
-,      placements: [
-        { row: 1, col: 5, operator: '华法琳', facing: 'right' }
-,        { row: 1, col: 6, operator: '水月', facing: 'down' }
-,        { row: 2, col: 6, operator: '浊心斯卡蒂', facing: 'down' }
-,        { row: 2, col: 7, operator: '克莱门莎', facing: 'left' }
-,        { row: 3, col: 6, operator: '归溟幽灵鲨', facing: 'down' }
-,        { row: 4, col: 6, operator: '乌尔比安', facing: 'right' }
-,        { row: 4, col: 7, operator: '歌蕾蒂娅', facing: 'right' }
-,        { row: 4, col: 8, operator: '斯卡蒂', facing: 'up' }
-,      ]
-,    }
-,    { id: 'opus-21', mapId: 'palace-module', stage: 'small', title: '加速地板 · 小型 Boss · 左上', source: 'https://i0.hdslb.com/bfs/new_dyn/d2597e11ccb9794ea7ea155a4728befc3632314179390191.jpg', sourceLabel: '看图文合集原图'
-,      placements: [
-        { row: 1, col: 3, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 4, operator: '浊心斯卡蒂', facing: 'down' }
-,        { row: 2, col: 2, operator: '歌蕾蒂娅', facing: 'right' }
-,        { row: 2, col: 3, operator: '华法琳', facing: 'right' }
-,        { row: 2, col: 4, operator: '水月', facing: 'down' }
-,        { row: 3, col: 2, operator: '斯卡蒂', facing: 'up' }
-,        { row: 3, col: 3, operator: '乌尔比安', facing: 'left' }
-,        { row: 3, col: 4, operator: '归溟幽灵鲨', facing: 'left' }
-,      ]
-,    }
-,    { id: 'opus-22', mapId: 'palace-module', stage: 'small', title: '加速地板 · 小型 Boss · 右下', side: 'right', source: 'https://i0.hdslb.com/bfs/new_dyn/653f086873f102cf30f75292fbc688e43632314179390191.jpg', sourceLabel: '看图文合集原图'
-,      placements: [
-        { row: 2, col: 6, operator: '乌尔比安', facing: 'right' }
-,        { row: 2, col: 7, operator: '歌蕾蒂娅', facing: 'right' }
-,        { row: 2, col: 8, operator: '斯卡蒂', facing: 'down' }
-,        { row: 3, col: 6, operator: '水月', facing: 'up' }
-,        { row: 3, col: 7, operator: '华法琳', facing: 'left' }
-,        { row: 4, col: 6, operator: '归溟幽灵鲨', facing: 'up' }
-,        { row: 4, col: 7, operator: '克莱门莎', facing: 'left' }
-,        { row: 4, col: 8, operator: '浊心斯卡蒂', facing: 'left' }
-,      ]
-,    }
-,    { id: 'opus-25', mapId: 'snow-open', stage: 'early', title: '雪原基础图 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/1b172d7e7b036e6c67d6b11c329bfd083632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 16
+,                { id: 'opus-25', mapId: 'snow-open', stage: 'early', title: '雪原 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/1b172d7e7b036e6c67d6b11c329bfd083632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 16
 ,      placements: [
         { row: 2, col: 4, operator: '华法琳', facing: 'right' }
 ,        { row: 2, col: 5, operator: '水月', facing: 'down' }
@@ -252,7 +158,7 @@ const TacticalMaps = (() => {
 ,        { row: 4, col: 5, operator: '幽灵鲨', facing: 'up' }
 ,      ]
 ,    }
-,    { id: 'opus-26', mapId: 'snow-open', stage: 'late', title: '雪原基础图 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/22df92b3dfa3be595527670756eca6033632314179390191.jpg', sourceLabel: '看图文合集原图'
+,    { id: 'opus-26', mapId: 'snow-open', stage: 'late', title: '雪原 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/22df92b3dfa3be595527670756eca6033632314179390191.jpg', sourceLabel: '看图文合集原图'
 ,      placements: [
         { row: 3, col: 2, operator: '水月', facing: 'down' }
 ,        { row: 3, col: 3, operator: '华法琳', facing: 'left' }
@@ -264,43 +170,7 @@ const TacticalMaps = (() => {
 ,        { row: 4, col: 5, operator: '归溟幽灵鲨', facing: 'up' }
 ,      ]
 ,    }
-,    { id: 'opus-27', mapId: 'snow-open', stage: 'large', title: '雪原基础图 · 大型 Boss', source: 'https://i0.hdslb.com/bfs/new_dyn/142c5f8c287b1dc17aef6a81b0077a353632314179390191.jpg', sourceLabel: '看图文合集原图'
-,      placements: [
-        { row: 1, col: 6, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 7, operator: '浊心斯卡蒂', facing: 'down' }
-,        { row: 2, col: 5, operator: '歌蕾蒂娅', facing: 'right' }
-,        { row: 2, col: 6, operator: '华法琳', facing: 'down' }
-,        { row: 2, col: 7, operator: '归溟幽灵鲨', facing: 'down' }
-,        { row: 3, col: 5, operator: '斯卡蒂', facing: 'up' }
-,        { row: 3, col: 6, operator: '水月', facing: 'left' }
-,        { row: 3, col: 7, operator: '乌尔比安', facing: 'left' }
-,      ]
-,    }
-,    { id: 'opus-28', mapId: 'snow-open', stage: 'small', title: '雪原基础图 · 小型 Boss · 左上', source: 'https://i0.hdslb.com/bfs/new_dyn/d7559ad4a107929f357acd1bd510f73c3632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 21
-,      placements: [
-        { row: 1, col: 5, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 6, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 1, col: 7, operator: '归溟幽灵鲨', facing: 'down' }
-,        { row: 2, col: 6, operator: '华法琳', facing: 'right' }
-,        { row: 2, col: 7, operator: '水月', facing: 'down' }
-,        { row: 3, col: 5, operator: '斯卡蒂', facing: 'up' }
-,        { row: 3, col: 6, operator: '歌蕾蒂娅', facing: 'left' }
-,        { row: 3, col: 7, operator: '乌尔比安', facing: 'left' }
-,      ]
-,    }
-,    { id: 'opus-29', mapId: 'snow-open', stage: 'small', title: '雪原基础图 · 小型 Boss · 右下', side: 'right', source: 'https://i0.hdslb.com/bfs/new_dyn/5871c01b7cad2558ca1ed83cc659f07d3632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 23
-,      placements: [
-        { row: 1, col: 3, operator: '乌尔比安', facing: 'right' }
-,        { row: 1, col: 4, operator: '歌蕾蒂娅', facing: 'right' }
-,        { row: 1, col: 5, operator: '斯卡蒂', facing: 'down' }
-,        { row: 2, col: 3, operator: '水月', facing: 'up' }
-,        { row: 2, col: 4, operator: '华法琳', facing: 'left' }
-,        { row: 3, col: 3, operator: '归溟幽灵鲨', facing: 'up' }
-,        { row: 3, col: 4, operator: '浊心斯卡蒂', facing: 'left' }
-,        { row: 3, col: 5, operator: '克莱门莎', facing: 'left' }
-,      ]
-,    }
-,    { id: 'opus-32', mapId: 'snow-stealth', stage: 'early', title: '隐匿地板 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/f11b5444c5e7ee7c0c7790f963445fc93632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 25
+,                { id: 'opus-32', mapId: 'snow-stealth', stage: 'early', title: '隐匿 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/f11b5444c5e7ee7c0c7790f963445fc93632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 25
 ,      placements: [
         { row: 1, col: 3, operator: '华法琳', facing: 'right' }
 ,        { row: 1, col: 4, operator: '水月', facing: 'down' }
@@ -312,7 +182,7 @@ const TacticalMaps = (() => {
 ,        { row: 3, col: 4, operator: '幽灵鲨', facing: 'up' }
 ,      ]
 ,    }
-,    { id: 'opus-33', mapId: 'snow-stealth', stage: 'late', title: '隐匿地板 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/8dba95cfda1935789cf1f810306b22543632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 26
+,    { id: 'opus-33', mapId: 'snow-stealth', stage: 'late', title: '隐匿 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/8dba95cfda1935789cf1f810306b22543632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 26
 ,      placements: [
         { row: 1, col: 3, operator: '华法琳', facing: 'right' }
 ,        { row: 1, col: 4, operator: '水月', facing: 'right' }
@@ -324,31 +194,7 @@ const TacticalMaps = (() => {
 ,        { row: 2, col: 6, operator: '归溟幽灵鲨', facing: 'up' }
 ,      ]
 ,    }
-,    { id: 'opus-34', mapId: 'snow-stealth', stage: 'large', title: '隐匿地板 · 大型 Boss', source: 'https://i0.hdslb.com/bfs/new_dyn/d866f545a930f2c2918b9eb8f29ddb6f3632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 28
-,      placements: [
-        { row: 1, col: 5, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 6, operator: '浊心斯卡蒂', facing: 'down' }
-,        { row: 2, col: 5, operator: '华法琳', facing: 'right' }
-,        { row: 2, col: 6, operator: '水月', facing: 'down' }
-,        { row: 3, col: 6, operator: '乌尔比安', facing: 'down' }
-,        { row: 4, col: 6, operator: '歌蕾蒂娅', facing: 'right' }
-,        { row: 4, col: 7, operator: '归溟幽灵鲨', facing: 'right' }
-,        { row: 4, col: 8, operator: '斯卡蒂', facing: 'up' }
-,      ]
-,    }
-,    { id: 'opus-35', mapId: 'snow-stealth', stage: 'small', title: '隐匿地板 · 小型 Boss · 两侧共用', source: 'https://i0.hdslb.com/bfs/new_dyn/9563d10ac2e978970b5c91db67eaac6e3632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 30
-,      placements: [
-        { row: 1, col: 4, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 5, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 1, col: 6, operator: '归溟幽灵鲨', facing: 'down' }
-,        { row: 2, col: 4, operator: '歌蕾蒂娅', facing: 'down' }
-,        { row: 2, col: 5, operator: '水月', facing: 'left' }
-,        { row: 2, col: 6, operator: '乌尔比安', facing: 'left' }
-,        { row: 3, col: 4, operator: '斯卡蒂', facing: 'right' }
-,        { row: 3, col: 5, operator: '华法琳', facing: 'up' }
-,      ]
-,    }
-,    { id: 'opus-40', mapId: 'desert-originium', stage: 'early', title: '源石 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/0b3b42d59400545eedc952f55b1ed9743632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 32
+,            { id: 'opus-40', mapId: 'desert-originium', stage: 'early', title: '原石地板 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/0b3b42d59400545eedc952f55b1ed9743632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 32
 ,      placements: [
         { row: 2, col: 2, operator: '华法琳', facing: 'right' }
 ,        { row: 2, col: 3, operator: '水月', facing: 'right' }
@@ -360,7 +206,7 @@ const TacticalMaps = (() => {
 ,        { row: 4, col: 3, operator: '幽灵鲨', facing: 'up' }
 ,      ]
 ,    }
-,    { id: 'opus-41', mapId: 'desert-originium', stage: 'late', title: '源石 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/9c548b3651edb878fb875e6ec59266873632314179390191.jpg', sourceLabel: '看图文合集原图'
+,    { id: 'opus-41', mapId: 'desert-originium', stage: 'late', title: '原石地板 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/9c548b3651edb878fb875e6ec59266873632314179390191.jpg', sourceLabel: '看图文合集原图'
 ,      placements: [
         { row: 2, col: 4, operator: '华法琳', facing: 'right' }
 ,        { row: 2, col: 5, operator: '水月', facing: 'right' }
@@ -372,43 +218,7 @@ const TacticalMaps = (() => {
 ,        { row: 3, col: 7, operator: '归溟幽灵鲨', facing: 'up' }
 ,      ]
 ,    }
-,    { id: 'opus-42', mapId: 'desert-originium', stage: 'large', title: '源石 · 大型 Boss', source: 'https://i0.hdslb.com/bfs/new_dyn/f02f0588ca76e8f0be0683516a3980f43632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 35
-,      placements: [
-        { row: 2, col: 4, operator: '斯卡蒂', facing: 'down' }
-,        { row: 2, col: 5, operator: '歌蕾蒂娅', facing: 'left' }
-,        { row: 2, col: 6, operator: '乌尔比安', facing: 'left' }
-,        { row: 2, col: 7, operator: '归溟幽灵鲨', facing: 'left' }
-,        { row: 3, col: 5, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 3, col: 6, operator: '克莱门莎', facing: 'right' }
-,        { row: 3, col: 7, operator: '水月', facing: 'up' }
-,        { row: 4, col: 7, operator: '华法琳', facing: 'up' }
-,      ]
-,    }
-,    { id: 'opus-43', mapId: 'desert-originium', stage: 'small', title: '源石 · 小型 Boss · 左上', source: 'https://i0.hdslb.com/bfs/new_dyn/1e4ad1c3dbf6aae92a1a353dc8e2fd4c3632314179390191.jpg', sourceLabel: '看图文合集原图'
-,      placements: [
-        { row: 2, col: 4, operator: '华法琳', facing: 'right' }
-,        { row: 2, col: 5, operator: '克莱门莎', facing: 'right' }
-,        { row: 2, col: 6, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 2, col: 7, operator: '归溟幽灵鲨', facing: 'down' }
-,        { row: 3, col: 4, operator: '斯卡蒂', facing: 'up' }
-,        { row: 3, col: 5, operator: '歌蕾蒂娅', facing: 'left' }
-,        { row: 3, col: 6, operator: '乌尔比安', facing: 'left' }
-,        { row: 3, col: 7, operator: '水月', facing: 'left' }
-,      ]
-,    }
-,    { id: 'opus-44', mapId: 'desert-originium', stage: 'small', title: '源石 · 小型 Boss · 右下', side: 'right', source: 'https://i0.hdslb.com/bfs/new_dyn/fdf25cdf8f40a490e58b91c3ccbdd9e43632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 38
-,      placements: [
-        { row: 2, col: 3, operator: '水月', facing: 'right' }
-,        { row: 2, col: 4, operator: '乌尔比安', facing: 'right' }
-,        { row: 2, col: 5, operator: '歌蕾蒂娅', facing: 'right' }
-,        { row: 2, col: 6, operator: '斯卡蒂', facing: 'down' }
-,        { row: 3, col: 3, operator: '归溟幽灵鲨', facing: 'up' }
-,        { row: 3, col: 4, operator: '浊心斯卡蒂', facing: 'left' }
-,        { row: 3, col: 5, operator: '克莱门莎', facing: 'left' }
-,        { row: 3, col: 6, operator: '华法琳', facing: 'left' }
-,      ]
-,    }
-,    { id: 'opus-47', mapId: 'desert-swamp', stage: 'early', title: '沼泽 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/eb80a893d8e1eb7253ed8aea6a82af933632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 40
+,                { id: 'opus-47', mapId: 'desert-swamp', stage: 'early', title: '荒漠沼泽 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/eb80a893d8e1eb7253ed8aea6a82af933632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 40
 ,      placements: [
         { row: 3, col: 3, operator: '夜莺', facing: 'right' }
 ,        { row: 3, col: 4, operator: '华法琳', facing: 'down' }
@@ -420,7 +230,7 @@ const TacticalMaps = (() => {
 ,        { row: 4, col: 7, operator: '安哲拉', facing: 'up' }
 ,      ]
 ,    }
-,    { id: 'opus-48', mapId: 'desert-swamp', stage: 'late', title: '沼泽 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/e3c1752a5d3f299f81db39fa200f285e3632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 41
+,    { id: 'opus-48', mapId: 'desert-swamp', stage: 'late', title: '荒漠沼泽 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/e3c1752a5d3f299f81db39fa200f285e3632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 41
 ,      placements: [
         { row: 3, col: 3, operator: '浊心斯卡蒂', facing: 'down' }
 ,        { row: 3, col: 4, operator: '华法琳', facing: 'down' }
@@ -432,55 +242,7 @@ const TacticalMaps = (() => {
 ,        { row: 4, col: 5, operator: '乌尔比安', facing: 'up' }
 ,      ]
 ,    }
-,    { id: 'opus-49', mapId: 'desert-swamp', stage: 'large', title: '沼泽 · 大型 Boss · 狙击镜', source: 'https://i0.hdslb.com/bfs/new_dyn/306232dc978941ee3570d0ac195dfaaa3632314179390191.jpg', sourceLabel: '看图文合集原图'
-,      placements: [
-        { row: 1, col: 5, operator: '华法琳', facing: 'right' }
-,        { row: 1, col: 6, operator: '水月', facing: 'right' }
-,        { row: 1, col: 7, operator: '归溟幽灵鲨', facing: 'down' }
-,        { row: 2, col: 5, operator: '克莱门莎', facing: 'right' }
-,        { row: 2, col: 6, operator: '浊心斯卡蒂', facing: 'up' }
-,        { row: 2, col: 7, operator: '歌蕾蒂娅', facing: 'down' }
-,        { row: 3, col: 6, operator: '斯卡蒂', facing: 'left' }
-,        { row: 3, col: 7, operator: '乌尔比安', facing: 'left' }
-,      ]
-,    }
-,    { id: 'opus-50', mapId: 'desert-swamp', stage: 'large', title: '沼泽 · 大型 Boss · 常规摆法', source: 'https://i0.hdslb.com/bfs/new_dyn/d348fe570b611bb662944b07c9920dce3632314179390191.jpg', sourceLabel: '看图文合集原图'
-,      placements: [
-        { row: 1, col: 6, operator: '斯卡蒂', facing: 'right' }
-,        { row: 1, col: 7, operator: '归溟幽灵鲨', facing: 'right' }
-,        { row: 2, col: 5, operator: '华法琳', facing: 'right' }
-,        { row: 2, col: 6, operator: '水月', facing: 'up' }
-,        { row: 2, col: 7, operator: '乌尔比安', facing: 'left' }
-,        { row: 3, col: 5, operator: '歌蕾蒂娅', facing: 'right' }
-,        { row: 3, col: 6, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 3, col: 7, operator: '克莱门莎', facing: 'up' }
-,      ]
-,    }
-,    { id: 'opus-51', mapId: 'desert-swamp', stage: 'small', title: '沼泽 · 小型 Boss · 左上', source: 'https://i0.hdslb.com/bfs/new_dyn/7d5cdd167ae0c90aa8068886a81071253632314179390191.jpg', sourceLabel: '看图文合集原图'
-,      placements: [
-        { row: 3, col: 4, operator: '华法琳', facing: 'right' }
-,        { row: 3, col: 5, operator: '水月', facing: 'down' }
-,        { row: 3, col: 6, operator: '浊心斯卡蒂', facing: 'left' }
-,        { row: 4, col: 2, operator: '斯卡蒂', facing: 'left' }
-,        { row: 4, col: 3, operator: '乌尔比安', facing: 'left' }
-,        { row: 4, col: 4, operator: '歌蕾蒂娅', facing: 'left' }
-,        { row: 4, col: 5, operator: '归溟幽灵鲨', facing: 'left' }
-,        { row: 4, col: 6, operator: '克莱门莎', facing: 'up' }
-,      ]
-,    }
-,    { id: 'opus-52', mapId: 'desert-swamp', stage: 'small', title: '沼泽 · 小型 Boss · 右下', side: 'right', source: 'https://i0.hdslb.com/bfs/new_dyn/550aaaddaa07d519595bc810d85b48453632314179390191.jpg', sourceLabel: '看图文合集原图'
-,      placements: [
-        { row: 2, col: 5, operator: '华法琳', facing: 'down' }
-,        { row: 3, col: 4, operator: '归溟幽灵鲨', facing: 'right' }
-,        { row: 3, col: 5, operator: '水月', facing: 'right' }
-,        { row: 3, col: 6, operator: '斯卡蒂', facing: 'right' }
-,        { row: 3, col: 7, operator: '歌蕾蒂娅', facing: 'down' }
-,        { row: 4, col: 4, operator: '乌尔比安', facing: 'up' }
-,        { row: 4, col: 5, operator: '克莱门莎', facing: 'left' }
-,        { row: 4, col: 6, operator: '浊心斯卡蒂', facing: 'left' }
-,      ]
-,    }
-,    { id: 'opus-54', mapId: 'desert-platform', stage: 'early', title: '装置 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/cb69d8300a0171c1fb718624ee42739e3632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 48
+,                    { id: 'opus-54', mapId: 'desert-platform', stage: 'early', title: '长廊 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/cb69d8300a0171c1fb718624ee42739e3632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 48
 ,      placements: [
         { row: 3, col: 2, operator: '夜莺', facing: 'right' }
 ,        { row: 3, col: 3, operator: '华法琳', facing: 'right' }
@@ -492,7 +254,7 @@ const TacticalMaps = (() => {
 ,        { row: 4, col: 5, operator: '斯卡蒂', facing: 'right' }
 ,      ]
 ,    }
-,    { id: 'opus-55', mapId: 'desert-platform', stage: 'late', title: '装置 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/eef50f50a303913960c7b9014a8005733632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 50
+,    { id: 'opus-55', mapId: 'desert-platform', stage: 'late', title: '长廊 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/eef50f50a303913960c7b9014a8005733632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 50
 ,      placements: [
         { row: 3, col: 2, operator: '浊心斯卡蒂', facing: 'down' }
 ,        { row: 3, col: 3, operator: '华法琳', facing: 'right' }
@@ -504,43 +266,7 @@ const TacticalMaps = (() => {
 ,        { row: 4, col: 5, operator: '斯卡蒂', facing: 'right' }
 ,      ]
 ,    }
-,    { id: 'opus-56', mapId: 'desert-platform', stage: 'large', title: '装置 · 大型 Boss', source: 'https://i0.hdslb.com/bfs/new_dyn/fe90d1e463ce84e5dbef6c9c1e1212c43632314179390191.jpg', sourceLabel: '看图文合集原图'
-,      placements: [
-        { row: 1, col: 6, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 7, operator: '归溟幽灵鲨', facing: 'down' }
-,        { row: 2, col: 5, operator: '斯卡蒂', facing: 'right' }
-,        { row: 2, col: 6, operator: '华法琳', facing: 'down' }
-,        { row: 2, col: 7, operator: '浊心斯卡蒂', facing: 'down' }
-,        { row: 3, col: 5, operator: '歌蕾蒂娅', facing: 'up' }
-,        { row: 3, col: 6, operator: '水月', facing: 'left' }
-,        { row: 3, col: 7, operator: '乌尔比安', facing: 'left' }
-,      ]
-,    }
-,    { id: 'opus-57', mapId: 'desert-platform', stage: 'small', title: '装置 · 小型 Boss · 左上', source: 'https://i0.hdslb.com/bfs/new_dyn/0a0368e9752750affa01737ccffd0eaa3632314179390191.jpg', sourceLabel: '看图文合集原图'
-,      placements: [
-        { row: 1, col: 5, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 1, col: 6, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 7, operator: '归溟幽灵鲨', facing: 'down' }
-,        { row: 2, col: 6, operator: '华法琳', facing: 'down' }
-,        { row: 2, col: 7, operator: '歌蕾蒂娅', facing: 'down' }
-,        { row: 3, col: 5, operator: '乌尔比安', facing: 'up' }
-,        { row: 3, col: 6, operator: '水月', facing: 'left' }
-,        { row: 3, col: 7, operator: '斯卡蒂', facing: 'left' }
-,      ]
-,    }
-,    { id: 'opus-58', mapId: 'desert-platform', stage: 'small', title: '装置 · 小型 Boss · 右下', side: 'right', source: 'https://i0.hdslb.com/bfs/new_dyn/a0d234429d07f269fef3933a55dd59ad3632314179390191.jpg', sourceLabel: '看图文合集原图'
-,      placements: [
-        { row: 2, col: 5, operator: '华法琳', facing: 'down' }
-,        { row: 3, col: 4, operator: '归溟幽灵鲨', facing: 'right' }
-,        { row: 3, col: 5, operator: '水月', facing: 'right' }
-,        { row: 3, col: 6, operator: '斯卡蒂', facing: 'right' }
-,        { row: 3, col: 7, operator: '歌蕾蒂娅', facing: 'down' }
-,        { row: 4, col: 4, operator: '乌尔比安', facing: 'up' }
-,        { row: 4, col: 5, operator: '克莱门莎', facing: 'left' }
-,        { row: 4, col: 6, operator: '浊心斯卡蒂', facing: 'left' }
-,      ]
-,    }
-,    { id: 'opus-61', mapId: 'desert-open', stage: 'early', title: '栏杆 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/91e1c2d79782f9c00ebb7b948b59cf4b3632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 2
+,                { id: 'opus-61', mapId: 'desert-open', stage: 'early', title: '荒漠开阔 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/91e1c2d79782f9c00ebb7b948b59cf4b3632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 2
 ,      placements: [
         { row: 1, col: 4, operator: '华法琳', facing: 'right' }
 ,        { row: 1, col: 5, operator: '水月', facing: 'right' }
@@ -552,7 +278,7 @@ const TacticalMaps = (() => {
 ,        { row: 2, col: 7, operator: '斯卡蒂', facing: 'up' }
 ,      ]
 ,    }
-,    { id: 'opus-62', mapId: 'desert-open', stage: 'late', title: '栏杆 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/984c711abc60a1c60827354617b123ea3632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 3
+,    { id: 'opus-62', mapId: 'desert-open', stage: 'late', title: '荒漠开阔 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/984c711abc60a1c60827354617b123ea3632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 3
 ,      placements: [
         { row: 1, col: 4, operator: '华法琳', facing: 'right' }
 ,        { row: 1, col: 5, operator: '水月', facing: 'right' }
@@ -564,257 +290,6379 @@ const TacticalMaps = (() => {
 ,        { row: 2, col: 7, operator: '斯卡蒂', facing: 'right' }
 ,      ]
 ,    }
-,    { id: 'opus-63', mapId: 'desert-open', stage: 'large', title: '栏杆 · 大型 Boss · 贪灵巧', source: 'https://i0.hdslb.com/bfs/new_dyn/24afc7a5f17776bf9777fd6006bc84513632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 5
-,      placements: [
-        { row: 1, col: 4, operator: '华法琳', facing: 'right' }
-,        { row: 1, col: 5, operator: '水月', facing: 'right' }
-,        { row: 1, col: 6, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 7, operator: '浊心斯卡蒂', facing: 'down' }
-,        { row: 2, col: 4, operator: '斯卡蒂', facing: 'left' }
-,        { row: 2, col: 5, operator: '歌蕾蒂娅', facing: 'left' }
-,        { row: 2, col: 6, operator: '乌尔比安', facing: 'left' }
-,        { row: 2, col: 7, operator: '归溟幽灵鲨', facing: 'left' }
-,      ]
-,    }
-,    { id: 'opus-64', mapId: 'desert-open', stage: 'large', title: '栏杆 · 大型 Boss · 常规摆法', source: 'https://i0.hdslb.com/bfs/new_dyn/aac23124d83d9f12d0f587fab00536a43632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 6
-,      placements: [
-        { row: 1, col: 4, operator: '斯卡蒂', facing: 'down' }
-,        { row: 1, col: 5, operator: '歌蕾蒂娅', facing: 'left' }
-,        { row: 1, col: 6, operator: '水月', facing: 'left' }
-,        { row: 1, col: 7, operator: '归溟幽灵鲨', facing: 'left' }
-,        { row: 2, col: 4, operator: '华法琳', facing: 'right' }
-,        { row: 2, col: 5, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 2, col: 6, operator: '克莱门莎', facing: 'right' }
-,        { row: 2, col: 7, operator: '乌尔比安', facing: 'up' }
-,      ]
-,    }
-,    { id: 'opus-65', mapId: 'desert-open', stage: 'small', title: '栏杆 · 小型 Boss · 左上', source: 'https://i0.hdslb.com/bfs/new_dyn/3b89ea61f488a8c90fd3a461c959e2263632314179390191.jpg', sourceLabel: '看图文合集原图'
-,      placements: [
-        { row: 1, col: 4, operator: '华法琳', facing: 'right' }
-,        { row: 1, col: 5, operator: '水月', facing: 'right' }
-,        { row: 1, col: 6, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 7, operator: '浊心斯卡蒂', facing: 'down' }
-,        { row: 2, col: 4, operator: '斯卡蒂', facing: 'left' }
-,        { row: 2, col: 5, operator: '歌蕾蒂娅', facing: 'left' }
-,        { row: 2, col: 6, operator: '乌尔比安', facing: 'left' }
-,        { row: 2, col: 7, operator: '归溟幽灵鲨', facing: 'left' }
-,      ]
-,    }
-,    { id: 'opus-66', mapId: 'desert-open', stage: 'small', title: '栏杆 · 小型 Boss · 右下', side: 'right', source: 'https://i0.hdslb.com/bfs/new_dyn/f7cee13bb781d61e9f21f372de5dc68a3632314179390191.jpg', sourceLabel: '看图文合集原图'
-,      placements: [
-        { row: 1, col: 3, operator: '归溟幽灵鲨', facing: 'right' }
-,        { row: 1, col: 4, operator: '水月', facing: 'right' }
-,        { row: 1, col: 5, operator: '歌蕾蒂娅', facing: 'right' }
-,        { row: 1, col: 6, operator: '斯卡蒂', facing: 'down' }
-,        { row: 2, col: 3, operator: '乌尔比安', facing: 'up' }
-,        { row: 2, col: 4, operator: '克莱门莎', facing: 'left' }
-,        { row: 2, col: 5, operator: '浊心斯卡蒂', facing: 'left' }
-,        { row: 2, col: 6, operator: '华法琳', facing: 'left' }
-,      ]
-,    }
-,    { id: 'formula-base', mapId: 'formula', stage: 'early', title: '基础公式', formulaBoard: true
-,      bosses: ['假想敌：械', '萨米的意志', '阿利斯泰尔，帝国余晖'], source: bossFormulaSource, sourceLabel: '看作者评论第 3 张长图'
-,      note: '遇到械、萨米的意志、阿利斯泰尔，帝国余晖就用这套基础公式；遇到胄换成胄对策，遇到茧换成茧对策，管与昆图斯同理。公式能够完美带入各种地图，请自行带入；灵巧位在蓝门一侧，随地图调整。胄、茧、管与昆图斯的替换摆法见下方的 Boss 对策公式。'
-,      markers: [{ row: 3, col: 4, label: '灵巧' }]
-,      placements: [
-        { row: 2, col: 4, operator: '克莱门莎', facing: 'right' }
-,        { row: 2, col: 5, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 2, col: 6, operator: '幽灵鲨', facing: 'right' }
-,        { row: 2, col: 7, operator: '斯卡蒂', facing: 'down' }
-,        { row: 3, col: 5, operator: '水月', facing: 'left' }
-,        { row: 3, col: 6, operator: '安哲拉', facing: 'left' }
-,        { row: 3, col: 7, operator: '乌尔比安', facing: 'left' }
-,      ]
-,    }
-,    { id: 'boss-formula-swamp', mapId: 'desert-swamp', stage: 'large', title: '沼泽 · 大型 Boss · 基础公式', bosses: ["假想敌：械","萨米的意志","阿利斯泰尔，帝国余晖"], source: bossFormulaSource, sourceLabel: '看作者评论第 3 张长图（第 2 小图）', note: '遇到械、萨米的意志、阿利斯泰尔，帝国余晖用这套基础公式；遇到胄换成胄对策，遇到茧换成茧对策；地图能够完美带入各种公式，请自行带入。灵巧位在蓝门一侧，随地图微调。', markers: [{ row: 4, col: 4, label: '灵巧' }]
-,      placements: [
-        { row: 3, col: 4, operator: '克莱门莎', facing: 'right' }
-,        { row: 3, col: 5, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 3, col: 6, operator: '幽灵鲨', facing: 'right' }
-,        { row: 3, col: 7, operator: '斯卡蒂', facing: 'down' }
-,        { row: 4, col: 5, operator: '水月', facing: 'left' }
-,        { row: 4, col: 6, operator: '安哲拉', facing: 'left' }
-,        { row: 4, col: 7, operator: '乌尔比安', facing: 'left' }
-,      ]
-,    }
-,    { id: 'boss-palace-module-standard', mapId: 'palace-module', stage: 'large', trailing: true, title: '加速地板 · 大型 Boss · 狙击镜摆法'
-,      bosses: ["假想敌：械","萨米的意志","阿利斯泰尔，帝国余晖"], source: bossFormulaSource, sourceLabel: '看作者评论第 1 张长图（第 1 小图）'
-,      note: '这张图完全无法套用公式，这里是针对械、萨米的意志、阿利斯泰尔，帝国余晖的摆法。Boss 的判定格是红圈中的那一格，所以能触发狙击镜的增伤。'
-,      markers: [{ row: 4, col: 5, label: '灵巧' }]
-,      placements: [
-        { row: 1, col: 4, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 5, operator: '水月', facing: 'right' }
-,        { row: 1, col: 6, operator: '幽灵鲨', facing: 'down' }
-,        { row: 2, col: 4, operator: '浊心斯卡蒂', facing: 'up' }
-,        { row: 2, col: 6, operator: '斯卡蒂', facing: 'down' }
-,        { row: 3, col: 6, operator: '乌尔比安', facing: 'down' }
-,        { row: 4, col: 6, operator: '安哲拉', facing: 'left' }
-,      ]
-,    }
-,    { id: 'boss-palace-module-pipe', mapId: 'palace-module', stage: 'large', trailing: true, title: '加速地板 · 大型 Boss · 管与昆图斯', note: '这张图完全无法套入公式，这里是针对管和昆图斯的摆法。'
-,      bosses: ["假想敌：管","盐风主教昆图斯"], source: bossFormulaSource, sourceLabel: '看作者评论第 1 张长图（第 2 小图）'
-,      markers: [{ row: 2, col: 7, label: '灵巧' }, { row: 4, col: 6, label: '聚合' }]
-,      placements: [
-        { row: 1, col: 4, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 5, operator: '水月', facing: 'right' }
-,        { row: 1, col: 6, operator: '幽灵鲨', facing: 'down' }
-,        { row: 2, col: 4, operator: '浊心斯卡蒂', facing: 'up' }
-,        { row: 2, col: 6, operator: '安哲拉', facing: 'down' }
-,        { row: 3, col: 6, operator: '乌尔比安', facing: 'down' }
-,      ]
-,    }
-,    { id: 'boss-palace-module-armor', mapId: 'palace-module', stage: 'large', trailing: true, title: '加速地板 · 大型 Boss · 胄', note: '这张图完全无法套入公式，这里是针对胄的摆法。饼干（胄）的位置可以略作改变，但要保证：胄的九宫格内没有克莱门莎、有归溟幽灵鲨。'
-,      bosses: ["假想敌：胄"], source: bossFormulaSource, sourceLabel: '看作者评论第 1 张长图（第 3 小图）'
-,      markers: [{ row: 4, col: 5, label: '灵巧' }]
-,      placements: [
-        { row: 1, col: 4, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 5, operator: '水月', facing: 'right' }
-,        { row: 1, col: 6, operator: '幽灵鲨', facing: 'down' }
-,        { row: 2, col: 4, operator: '浊心斯卡蒂', facing: 'up' }
-,        { row: 2, col: 6, operator: '乌尔比安', facing: 'down' }
-,        { row: 3, col: 6, operator: '归溟幽灵鲨', facing: 'down' }
-,        { row: 4, col: 6, operator: '安哲拉', facing: 'left' }
-,      ]
-,    }
-,    { id: 'boss-palace-module-cocoon', mapId: 'palace-module', stage: 'large', trailing: true, title: '加速地板 · 大型 Boss · 茧', note: '这张图无法让克莱门莎吃到灵巧，也无法让浊心斯卡蒂范围内有三个生命值比克莱门莎高的干员，所以大大方方吃控制吧。这里是针对茧的摆法。'
-,      bosses: ["假想敌：茧"], source: bossFormulaSource, sourceLabel: '看作者评论第 1 张长图（第 4 小图）'
-,      markers: [{ row: 2, col: 4, label: '灵巧' }]
-,      placements: [
-        { row: 1, col: 4, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 5, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 1, col: 6, operator: '水月', facing: 'down' }
-,        { row: 2, col: 6, operator: '乌尔比安', facing: 'down' }
-,        { row: 3, col: 6, operator: '斯卡蒂', facing: 'down' }
-,        { row: 4, col: 5, operator: '安哲拉', facing: 'left' }
-,        { row: 4, col: 6, operator: '归溟幽灵鲨', facing: 'left' }
-,      ]
-,    }
-,    { id: 'boss-snow-stealth-standard', mapId: 'formula', stage: 'large', title: '基础公式变体', formulaBoard: true
-,      bosses: ['假想敌：械','萨米的意志','阿利斯泰尔，帝国余晖'], source: bossFormulaSource, sourceLabel: '看作者评论第 2 张长图（第 1 小图）'
-,      note: '可以把水月和幽灵鲨的位置互换，这样摆是方便帕拉斯叠层。这里是针对械、萨米的意志、阿利斯泰尔，帝国余晖的摆法。'
-,      markers: [{ row: 2, col: 4, label: '灵巧' }]
-,      placements: [
-        { row: 2, col: 5, operator: '克莱门莎', facing: 'right' }
-,        { row: 2, col: 6, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 2, col: 7, operator: '幽灵鲨', facing: 'down' }
-,        { row: 3, col: 4, operator: '水月', facing: 'up' }
-,        { row: 3, col: 5, operator: '安哲拉', facing: 'left' }
-,        { row: 3, col: 6, operator: '乌尔比安', facing: 'left' }
-,        { row: 3, col: 7, operator: '斯卡蒂', facing: 'left' }
-,      ]
-,    }
-,    { id: 'boss-snow-stealth-pipe', mapId: 'formula', stage: 'large', title: '管与昆图斯对策', formulaBoard: true
-,      bosses: ['假想敌：管','盐风主教昆图斯'], source: bossFormulaSource, sourceLabel: '看作者评论第 2 张长图（第 2 小图）'
-,      note: '可以把水月和幽灵鲨的位置互换，这样摆是方便帕拉斯叠层。这里是针对管和昆图斯的摆法。'
-,      markers: [{ row: 3, col: 4, label: '聚合' }, { row: 4, col: 5, label: '灵巧' }]
-,      placements: [
-        { row: 2, col: 5, operator: '克莱门莎', facing: 'right' }
-,        { row: 2, col: 6, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 2, col: 7, operator: '幽灵鲨', facing: 'down' }
-,        { row: 3, col: 5, operator: '水月', facing: 'left' }
-,        { row: 3, col: 6, operator: '安哲拉', facing: 'left' }
-,        { row: 3, col: 7, operator: '乌尔比安', facing: 'left' }
-,      ]
-,    }
-,    { id: 'boss-snow-stealth-armor', mapId: 'formula', stage: 'large', title: '胄对策', formulaBoard: true
-,      bosses: ['假想敌：胄'], source: bossFormulaSource, sourceLabel: '看作者评论第 2 张长图（第 3 小图）'
-,      note: '饼干（胄）的位置可以略作改变，但这样能让饼干和克莱门莎同时吃到归溟幽灵鲨的技力。这里是针对胄的摆法。'
-,      markers: [{ row: 2, col: 4, label: '灵巧' }]
-,      placements: [
-        { row: 2, col: 5, operator: '克莱门莎', facing: 'right' }
-,        { row: 2, col: 6, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 2, col: 7, operator: '斯卡蒂', facing: 'down' }
-,        { row: 3, col: 4, operator: '水月', facing: 'up' }
-,        { row: 3, col: 5, operator: '安哲拉', facing: 'left' }
-,        { row: 3, col: 6, operator: '归溟幽灵鲨', facing: 'left' }
-,        { row: 3, col: 7, operator: '乌尔比安', facing: 'left' }
-,      ]
-,    }
-,    { id: 'boss-snow-stealth-cocoon', mapId: 'formula', stage: 'large', title: '茧对策', formulaBoard: true
-,      bosses: ['假想敌：茧'], source: bossFormulaSource, sourceLabel: '看作者评论第 2 张长图（第 4 小图）'
-,      note: '①②③④的位置上至少要有三个最大生命值高于克莱门莎的干员，不能确定的话就多上新斯卡蒂和乌尔比安，或者精锐的深巡。这里是针对茧的摆法。'
-,      markers: [{ row: 2, col: 4, label: '灵巧' }]
-,      placements: [
-        { row: 2, col: 5, operator: '克莱门莎', facing: 'right' }
-,        { row: 2, col: 6, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 2, col: 7, operator: '斯卡蒂', facing: 'down' }
-,        { row: 3, col: 4, operator: '水月', facing: 'up' }
-,        { row: 3, col: 5, operator: '深巡', facing: 'left' }
-,        { row: 3, col: 6, operator: '归溟幽灵鲨', facing: 'left' }
-,        { row: 3, col: 7, operator: '乌尔比安', facing: 'left' }
-,      ]
-,    }
-,    { id: 'boss-formula-city-vents', mapId: 'city-vents', stage: 'large', title: '喷气 · 大型 Boss · 基础公式'
-,      bosses: ['假想敌：械', '萨米的意志', '阿利斯泰尔，帝国余晖'], source: bossFormulaSource, sourceLabel: '看作者评论第 3 张长图（第 1 小图）', note: '遇到械、萨米的意志、阿利斯泰尔，帝国余晖用这套基础公式；遇到胄换成胄对策，遇到茧换成茧对策；地图能够完美带入各种公式，请自行带入。灵巧位在蓝门一侧，随地图微调。'
-,      markers: [{ row: 2, col: 4, label: '灵巧' }]
-,      placements: [
-        { row: 1, col: 4, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 5, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 1, col: 6, operator: '幽灵鲨', facing: 'right' }
-,        { row: 1, col: 7, operator: '斯卡蒂', facing: 'down' }
-,        { row: 2, col: 5, operator: '水月', facing: 'left' }
-,        { row: 2, col: 6, operator: '安哲拉', facing: 'left' }
-,        { row: 2, col: 7, operator: '乌尔比安', facing: 'left' }
-,      ]
-,    }
-,    { id: 'boss-formula-snow-open', mapId: 'snow-open', stage: 'large', title: '雪原基础图 · 大型 Boss · 基础公式'
-,      bosses: ['假想敌：械', '萨米的意志', '阿利斯泰尔，帝国余晖'], source: bossFormulaSource, sourceLabel: '看作者评论第 3 张长图（第 3 小图）', note: '遇到械、萨米的意志、阿利斯泰尔，帝国余晖用这套基础公式；遇到胄换成胄对策，遇到茧换成茧对策；地图能够完美带入各种公式，请自行带入。灵巧位在蓝门一侧，随地图微调。'
-,      markers: [{ row: 2, col: 4, label: '灵巧' }]
-,      placements: [
-        { row: 1, col: 4, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 5, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 1, col: 6, operator: '幽灵鲨', facing: 'right' }
-,        { row: 1, col: 7, operator: '斯卡蒂', facing: 'down' }
-,        { row: 2, col: 5, operator: '水月', facing: 'left' }
-,        { row: 2, col: 6, operator: '安哲拉', facing: 'left' }
-,        { row: 2, col: 7, operator: '乌尔比安', facing: 'left' }
-,      ]
-,    }
-,    { id: 'boss-formula-palace-cannon', mapId: 'palace-cannon', stage: 'large', title: '传送炮 · 大型 Boss · 基础公式'
-,      bosses: ['假想敌：械', '萨米的意志', '阿利斯泰尔，帝国余晖'], source: bossFormulaSource, sourceLabel: '看作者评论第 3 张长图（第 4 小图）', note: '遇到械、萨米的意志、阿利斯泰尔，帝国余晖用这套基础公式；遇到胄换成胄对策，遇到茧换成茧对策；地图能够完美带入各种公式，请自行带入。灵巧位在蓝门一侧，随地图微调。'
-,      markers: [{ row: 2, col: 4, label: '灵巧' }]
-,      placements: [
-        { row: 1, col: 4, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 5, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 1, col: 6, operator: '幽灵鲨', facing: 'right' }
-,        { row: 1, col: 7, operator: '斯卡蒂', facing: 'down' }
-,        { row: 2, col: 5, operator: '水月', facing: 'left' }
-,        { row: 2, col: 6, operator: '安哲拉', facing: 'left' }
-,        { row: 2, col: 7, operator: '乌尔比安', facing: 'left' }
-,      ]
-,    }
-,    { id: 'boss-formula-desert-open', mapId: 'desert-open', stage: 'large', title: '栏杆 · 大型 Boss · 基础公式'
-,      bosses: ['假想敌：械', '萨米的意志', '阿利斯泰尔，帝国余晖'], source: bossFormulaSource, sourceLabel: '看作者评论第 3 张长图（第 5 小图）', note: '遇到械、萨米的意志、阿利斯泰尔，帝国余晖用这套基础公式；遇到胄换成胄对策，遇到茧换成茧对策；地图能够完美带入各种公式，请自行带入。灵巧位在蓝门一侧，随地图微调。'
-,      markers: [{ row: 2, col: 4, label: '灵巧' }]
-,      placements: [
-        { row: 1, col: 4, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 5, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 1, col: 6, operator: '幽灵鲨', facing: 'right' }
-,        { row: 1, col: 7, operator: '斯卡蒂', facing: 'down' }
-,        { row: 2, col: 5, operator: '水月', facing: 'left' }
-,        { row: 2, col: 6, operator: '安哲拉', facing: 'left' }
-,        { row: 2, col: 7, operator: '乌尔比安', facing: 'left' }
-,      ]
-,    }
-,    { id: 'boss-formula-desert-platform', mapId: 'desert-platform', stage: 'large', title: '装置 · 大型 Boss · 基础公式'
-,      bosses: ['假想敌：械', '萨米的意志', '阿利斯泰尔，帝国余晖'], source: bossFormulaSource, sourceLabel: '看作者评论第 3 张长图（第 6 小图）', note: '遇到械、萨米的意志、阿利斯泰尔，帝国余晖用这套基础公式；遇到胄换成胄对策，遇到茧换成茧对策；地图能够完美带入各种公式，请自行带入。灵巧位在蓝门一侧，随地图微调。'
-,      markers: [{ row: 4, col: 4, label: '灵巧' }]
-,      placements: [
-        { row: 3, col: 4, operator: '克莱门莎', facing: 'right' }
-,        { row: 3, col: 5, operator: '浊心斯卡蒂', facing: 'right' }
-,        { row: 3, col: 6, operator: '幽灵鲨', facing: 'right' }
-,        { row: 3, col: 7, operator: '斯卡蒂', facing: 'down' }
-,        { row: 4, col: 5, operator: '水月', facing: 'left' }
-,        { row: 4, col: 6, operator: '安哲拉', facing: 'left' }
-,        { row: 4, col: 7, operator: '乌尔比安', facing: 'left' }
-,      ]
-,    }
-,    { id: 'boss-snow-stealth-fallback', mapId: 'formula', stage: 'large', title: '幽灵鲨替补', formulaBoard: true
-,      source: bossFormulaSource, sourceLabel: '看作者评论第 2 张长图（第 5 小图）'
-,      note: '没有克莱门莎就用幽灵鲨，朝左，后面随便放；此时已经失去了抢播报的资本，好好吸引火力吧。'
-,      placements: [{ row: 2, col: 8, operator: '幽灵鲨', facing: 'left' }]
-,    }
-,    { id: 'city-vents-early', mapId: 'city-vents', stage: 'early', title: '都市气流 · 道中前期'
+,                    {
+      "id": "formula-base",
+      "mapId": "formula",
+      "stage": "large",
+      "formulaBoard": true,
+      "bosses": [
+        "假想敌：械",
+        "萨米的意志",
+        "阿利斯泰尔，帝国余晖"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "④",
+          "operator": "斯卡蒂",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "安哲拉",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 3,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "大体型 Boss 基础公式 · 械／萨米／帝国余晖",
+      "reference": "boss-basic-standard.webp",
+      "referenceLabel": "通用公式原图 · 反物质象姆",
+      "notes": [
+        "②浊心斯卡蒂（红蒂）可视情况换魔王；两者都没有时用阿戈尔干员。管／昆图斯分支需要红蒂，不能换魔王。",
+        "原图的红色区域表示 Boss 体型范围，对应④⑤所在列。",
+        "③至⑥原则上可替换为其他阿戈尔干员，③尽量保留幽灵鲨；具体 Boss 的血量与技力条件优先。",
+        "没开灵巧时，⑧可换为阿戈尔干员，多吃一条鱼。",
+        "有狙击镜时，克莱门莎无需用普攻打到 Boss，站在远处吃狙击镜增伤即可。",
+        "歌蕾蒂娅策略换人时：⑦替换不影响克莱门莎吃灵巧；③尽量用幽灵鲨；④⑤⑥按条件替换。",
+        "部分地图需要改变站位；加速与隐匿请看各自的大体型 Boss 摆法。",
+        "没找到克莱门莎时，可用幽灵鲨替代：幽灵鲨朝左，后排按情况补充，主要承担吸引火力。后续地图不再单列这类摆法。"
+      ]
+    },
+    {
+      "id": "generic-pipe",
+      "mapId": "formula",
+      "stage": "large",
+      "formulaBoard": true,
+      "bosses": [
+        "假想敌：管",
+        "盐风主教昆图斯"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "④",
+          "operator": "斯卡蒂",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 3,
+          "col": 5,
+          "slot": "⑦",
+          "label": "聚合",
+          "role": "任意聚合干员"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "管／昆图斯对策",
+      "reference": "boss-basic-pipe.webp",
+      "referenceLabel": "通用公式原图 · 反物质象姆",
+      "notes": [
+        "对管与昆图斯使用聚合分支，主要用来防元素损伤。",
+        "红蒂不能换魔王。",
+        "灵巧达到40层时，⑦聚合干员与⑧灵巧干员可以互换位置。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "generic-armor",
+      "mapId": "formula",
+      "stage": "large",
+      "formulaBoard": true,
+      "bosses": [
+        "假想敌：胄"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "④",
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 3,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "胄对策",
+      "reference": "boss-basic-armor.webp",
+      "referenceLabel": "通用公式原图 · 反物质象姆",
+      "notes": [
+        "胄的3×3眩晕导弹优先锁定攻击最高的单位。乌尔比安开技能后攻击超过克莱门莎，开局应尽快开出技能。",
+        "④优先乌尔比安，⑤优先归溟幽灵鲨；归溟幽灵鲨位于乌尔比安周围八格，开局吞噬后为其补充技力，避免导弹锁到克莱门莎。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "generic-armor-2",
+      "mapId": "formula",
+      "stage": "large",
+      "formulaBoard": true,
+      "bosses": [
+        "假想敌：胄"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "④",
+          "operator": "水月",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 3,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "胄（回技力变体）对策",
+      "reference": "boss-basic-armor-alt.webp",
+      "referenceLabel": "通用公式原图 · 反物质象姆",
+      "notes": [
+        "这个摆法让克莱门莎也能吃到归溟幽灵鲨的回技力效果；使用前要确保乌尔比安不会被吞噬伤害吃死。",
+        "⑥乌尔比安仍需尽快开技能；⑦归溟幽灵鲨在其周围八格内补充技力。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "generic-cocoon",
+      "mapId": "formula",
+      "stage": "large",
+      "formulaBoard": true,
+      "bosses": [
+        "假想敌：茧"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "③",
+          "operator": "深巡",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "④",
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 3,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "茧对策",
+      "reference": "boss-basic-cocoon.webp",
+      "referenceLabel": "通用公式原图 · 反物质象姆",
+      "notes": [
+        "③④⑥的最大生命值必须严格高于克莱门莎；⑤归溟幽灵鲨可换为其他阿戈尔干员。",
+        "茧分别控制双方各自当前生命值最高的三名干员。红蒂维持血量，因此摆放前要核对实际生命值。",
+        "对照精锐克莱门莎的血量，可选精锐深巡，以及精锐或非精锐的斯卡蒂、乌尔比安。",
+        "这里使用通用公式的③④⑥编号；隐匿图有独立的①②③④编号与条件。"
+      ]
+    },
+    {
+      "id": "large-palace-module-standard",
+      "mapId": "palace-module",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：械",
+        "萨米的意志",
+        "阿利斯泰尔，帝国余晖"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "水月",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "幽灵鲨",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "斯卡蒂",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 5,
+          "label": "灵巧"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "加速 · 械／萨米／帝国余晖基础摆法",
+      "reference": "boss-palace-module-standard.webp",
+      "referenceLabel": "地图实景原图 · 反物质象姆",
+      "notes": [
+        "加速无法直接套用通用公式；这一摆法针对械、萨米的意志与帝国余晖。",
+        "原图红圈标出 Boss 的判定格；这套站位可让克莱门莎触发狙击镜增伤。"
+      ]
+    },
+    {
+      "id": "large-palace-module-pipe",
+      "mapId": "palace-module",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：管",
+        "盐风主教昆图斯"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "水月",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "幽灵鲨",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "down"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 7,
+          "label": "灵巧"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "label": "聚合"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "videoTime": 255,
+      "videoSource": "https://www.bilibili.com/video/BV1haWq6JEPZ/",
+      "title": "加速 · 管／昆图斯对策",
+      "reference": "boss-palace-module-pipe.webp",
+      "referenceLabel": "地图实景原图 · 反物质象姆",
+      "notes": [
+        "加速的管／昆图斯专用摆法，使用聚合防元素损伤。",
+        "红蒂不能换魔王。"
+      ]
+    },
+    {
+      "id": "large-palace-module-armor",
+      "mapId": "palace-module",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：胄"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "水月",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "幽灵鲨",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "down"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 5,
+          "label": "灵巧"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "加速 · 胄对策",
+      "reference": "boss-palace-module-armor.webp",
+      "referenceLabel": "地图实景原图 · 反物质象姆",
+      "notes": [
+        "乌尔比安的位置可略作调整，但其周围九宫格内不能有克莱门莎，并且要有归溟幽灵鲨。",
+        "开局尽快让乌尔比安开技能，归溟幽灵鲨为其补充技力。"
+      ]
+    },
+    {
+      "id": "large-palace-module-cocoon",
+      "mapId": "palace-module",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：茧"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "水月",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "斯卡蒂",
+          "facing": "down"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "operator": "安哲拉",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "label": "灵巧"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "videoTime": 265,
+      "videoSource": "https://www.bilibili.com/video/BV1haWq6JEPZ/",
+      "title": "加速 · 茧对策",
+      "reference": "boss-palace-module-cocoon.webp",
+      "referenceLabel": "地图实景原图 · 反物质象姆",
+      "notes": [
+        "这套摆法无法同时满足“克莱门莎吃到灵巧”和“红蒂范围内有三名生命值高于克莱门莎的干员”，因此接受控制。"
+      ]
+    },
+    {
+      "id": "large-snow-stealth-standard",
+      "mapId": "snow-stealth",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：械",
+        "萨米的意志",
+        "阿利斯泰尔，帝国余晖"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "幽灵鲨",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "operator": "水月",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "安哲拉",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "斯卡蒂",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "隐匿 · 械／萨米／帝国余晖基础摆法",
+      "reference": "boss-snow-stealth-standard.webp",
+      "referenceLabel": "地图实景原图 · 反物质象姆",
+      "notes": [
+        "隐匿可以套用公式，但实际落点略有变化；这套针对械、萨米的意志与帝国余晖。",
+        "水月与幽灵鲨可交换位置；图中位置便于帕拉斯叠层。"
+      ]
+    },
+    {
+      "id": "large-snow-stealth-pipe",
+      "mapId": "snow-stealth",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：管",
+        "盐风主教昆图斯"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "幽灵鲨",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "水月",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "安哲拉",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 3,
+          "label": "聚合"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "label": "灵巧"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "videoTime": 235,
+      "videoSource": "https://www.bilibili.com/video/BV1haWq6JEPZ/",
+      "title": "隐匿 · 管／昆图斯对策",
+      "reference": "boss-snow-stealth-pipe.webp",
+      "referenceLabel": "地图实景原图 · 反物质象姆",
+      "notes": [
+        "隐匿的管／昆图斯摆法，使用聚合防元素损伤；红蒂不能换魔王。",
+        "水月与幽灵鲨可交换位置；图中位置便于帕拉斯叠层。"
+      ]
+    },
+    {
+      "id": "large-snow-stealth-armor",
+      "mapId": "snow-stealth",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：胄"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "斯卡蒂",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "operator": "水月",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "安哲拉",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "隐匿 · 胄对策",
+      "reference": "boss-snow-stealth-armor.webp",
+      "referenceLabel": "地图实景原图 · 反物质象姆",
+      "notes": [
+        "乌尔比安位置可略作调整；图中摆法能让乌尔比安与克莱门莎同时吃到归溟幽灵鲨的回技力效果。",
+        "开局尽快让乌尔比安开出技能，以接住胄锁定最高攻击单位的眩晕导弹。"
+      ]
+    },
+    {
+      "id": "large-snow-stealth-cocoon",
+      "mapId": "snow-stealth",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：茧"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "斯卡蒂",
+          "facing": "down",
+          "slot": "①",
+          "slotMeaning": "本实景图血量检查编号"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "operator": "水月",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "深巡",
+          "facing": "left",
+          "slot": "④",
+          "slotMeaning": "本实景图血量检查编号"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "归溟幽灵鲨",
+          "facing": "left",
+          "slot": "③",
+          "slotMeaning": "本实景图血量检查编号"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "left",
+          "slot": "②",
+          "slotMeaning": "本实景图血量检查编号"
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "videoTime": 245,
+      "videoSource": "https://www.bilibili.com/video/BV1haWq6JEPZ/",
+      "title": "隐匿 · 茧对策",
+      "reference": "boss-snow-stealth-cocoon.webp",
+      "referenceLabel": "地图实景原图 · 反物质象姆",
+      "notes": [
+        "①②③④中至少三人的最大生命值要高于克莱门莎。不能确定时，多上斯卡蒂、乌尔比安或精锐深巡，并在战前核对血量。",
+        "这四个编号对应本图标出的四个位置，和通用公式的③④⑥不同。"
+      ]
+    },
+    {
+      "id": "large-city-vents-base",
+      "mapId": "city-vents",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：械",
+        "萨米的意志",
+        "阿利斯泰尔，帝国余晖"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "克莱门莎",
+          "facing": "right",
+          "slot": "①",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "right",
+          "slot": "②",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "幽灵鲨",
+          "facing": "right",
+          "slot": "③",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "operator": "斯卡蒂",
+          "facing": "down",
+          "slot": "④",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left",
+          "slot": "⑦",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "left",
+          "slot": "⑥",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "operator": "乌尔比安",
+          "facing": "left",
+          "slot": "⑤",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "label": "灵巧",
+          "slot": "⑧",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "videoTime": 225,
+      "videoSource": "https://www.bilibili.com/video/BV1haWq6JEPZ/",
+      "title": "气流 · 械／萨米／帝国余晖基础摆法",
+      "reference": "boss-formula-city-vents.webp",
+      "referenceLabel": "地图实景原图 · 反物质象姆",
+      "notes": [
+        "械、萨米的意志与帝国余晖使用这一基础摆法；胄与茧分别改用对应对策。",
+        "本地图可套用其他通用公式，对策见本栏后续条目。"
+      ]
+    },
+    {
+      "id": "large-desert-swamp-base",
+      "mapId": "desert-swamp",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：械",
+        "萨米的意志",
+        "阿利斯泰尔，帝国余晖"
+      ],
+      "placements": [
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "克莱门莎",
+          "facing": "right",
+          "slot": "①",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "right",
+          "slot": "②",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "幽灵鲨",
+          "facing": "right",
+          "slot": "③",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "operator": "斯卡蒂",
+          "facing": "down",
+          "slot": "④",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left",
+          "slot": "⑦",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "left",
+          "slot": "⑥",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "operator": "乌尔比安",
+          "facing": "left",
+          "slot": "⑤",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 4,
+          "label": "灵巧",
+          "slot": "⑧",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "videoTime": 205,
+      "videoSource": "https://www.bilibili.com/video/BV1haWq6JEPZ/",
+      "title": "荒漠沼泽 · 械／萨米／帝国余晖基础摆法",
+      "reference": "boss-formula-swamp.webp",
+      "referenceLabel": "地图实景原图 · 反物质象姆",
+      "notes": [
+        "械、萨米的意志与帝国余晖使用这一基础摆法；胄与茧分别改用对应对策。",
+        "本地图可套用其他通用公式，对策见本栏后续条目。",
+        "Boss不是茧时，克莱门莎与红蒂可以交换位置。"
+      ]
+    },
+    {
+      "id": "large-snow-open-base",
+      "mapId": "snow-open",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：械",
+        "萨米的意志",
+        "阿利斯泰尔，帝国余晖"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "克莱门莎",
+          "facing": "right",
+          "slot": "①",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "right",
+          "slot": "②",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "幽灵鲨",
+          "facing": "right",
+          "slot": "③",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "operator": "斯卡蒂",
+          "facing": "down",
+          "slot": "④",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left",
+          "slot": "⑦",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "left",
+          "slot": "⑥",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "operator": "乌尔比安",
+          "facing": "left",
+          "slot": "⑤",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "label": "灵巧",
+          "slot": "⑧",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "雪原 · 械／萨米／帝国余晖基础摆法",
+      "reference": "boss-formula-snow-open.webp",
+      "referenceLabel": "地图实景原图 · 反物质象姆",
+      "notes": [
+        "械、萨米的意志与帝国余晖使用这一基础摆法；胄与茧分别改用对应对策。",
+        "本地图可套用其他通用公式，对策见本栏后续条目。"
+      ]
+    },
+    {
+      "id": "large-palace-cannon-base",
+      "mapId": "palace-cannon",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：械",
+        "萨米的意志",
+        "阿利斯泰尔，帝国余晖"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "克莱门莎",
+          "facing": "right",
+          "slot": "①",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "right",
+          "slot": "②",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "幽灵鲨",
+          "facing": "right",
+          "slot": "③",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "operator": "斯卡蒂",
+          "facing": "down",
+          "slot": "④",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left",
+          "slot": "⑦",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "left",
+          "slot": "⑥",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "operator": "乌尔比安",
+          "facing": "left",
+          "slot": "⑤",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "label": "灵巧",
+          "slot": "⑧",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "盐炮 · 械／萨米／帝国余晖基础摆法",
+      "reference": "boss-formula-palace-cannon.webp",
+      "referenceLabel": "地图实景原图 · 反物质象姆",
+      "notes": [
+        "械、萨米的意志与帝国余晖使用这一基础摆法；胄与茧分别改用对应对策。",
+        "本地图可套用其他通用公式，对策见本栏后续条目。"
+      ]
+    },
+    {
+      "id": "large-desert-open-base",
+      "mapId": "desert-open",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：械",
+        "萨米的意志",
+        "阿利斯泰尔，帝国余晖"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "克莱门莎",
+          "facing": "right",
+          "slot": "①",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "right",
+          "slot": "②",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "幽灵鲨",
+          "facing": "right",
+          "slot": "③",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "operator": "斯卡蒂",
+          "facing": "down",
+          "slot": "④",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left",
+          "slot": "⑦",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "left",
+          "slot": "⑥",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "operator": "乌尔比安",
+          "facing": "left",
+          "slot": "⑤",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "label": "灵巧",
+          "slot": "⑧",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "videoTime": 215,
+      "videoSource": "https://www.bilibili.com/video/BV1haWq6JEPZ/",
+      "title": "荒漠开阔 · 械／萨米／帝国余晖基础摆法",
+      "reference": "boss-formula-desert-open.webp",
+      "referenceLabel": "地图实景原图 · 反物质象姆",
+      "notes": [
+        "械、萨米的意志与帝国余晖使用这一基础摆法；胄与茧分别改用对应对策。",
+        "本地图可套用其他通用公式，对策见本栏后续条目。"
+      ]
+    },
+    {
+      "id": "large-desert-platform-base",
+      "mapId": "desert-platform",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：械",
+        "萨米的意志",
+        "阿利斯泰尔，帝国余晖"
+      ],
+      "placements": [
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "克莱门莎",
+          "facing": "right",
+          "slot": "①",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "right",
+          "slot": "②",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "幽灵鲨",
+          "facing": "right",
+          "slot": "③",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "operator": "斯卡蒂",
+          "facing": "down",
+          "slot": "④",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left",
+          "slot": "⑦",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "left",
+          "slot": "⑥",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "operator": "乌尔比安",
+          "facing": "left",
+          "slot": "⑤",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 4,
+          "label": "灵巧",
+          "slot": "⑧",
+          "slotEvidence": "与第四张通用公式拓扑对应；本实景原图没有印编号"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "videoTime": 201,
+      "videoSource": "https://www.bilibili.com/video/BV1haWq6JEPZ/",
+      "title": "长廊 · 械／萨米／帝国余晖基础摆法",
+      "reference": "boss-formula-desert-platform.webp",
+      "referenceLabel": "地图实景原图 · 反物质象姆",
+      "notes": [
+        "械、萨米的意志与帝国余晖使用这一基础摆法；胄与茧分别改用对应对策。",
+        "本地图可套用其他通用公式，对策见本栏后续条目。"
+      ]
+    },
+    {
+      "id": "derived-city-vents-pipe",
+      "mapId": "city-vents",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：管",
+        "盐风主教昆图斯"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "slot": "④",
+          "operator": "斯卡蒂",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "⑦",
+          "label": "聚合",
+          "role": "任意聚合干员"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "气流 · 管／昆图斯对策",
+      "reference": "boss-basic-pipe.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "对管与昆图斯使用聚合分支，主要用来防元素损伤。",
+        "红蒂不能换魔王。",
+        "灵巧达到40层时，⑦聚合干员与⑧灵巧干员可以互换位置。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "derived-city-vents-armor",
+      "mapId": "city-vents",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：胄"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "slot": "④",
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "气流 · 胄对策",
+      "reference": "boss-basic-armor.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "胄的3×3眩晕导弹优先锁定攻击最高的单位。乌尔比安开技能后攻击超过克莱门莎，开局应尽快开出技能。",
+        "④优先乌尔比安，⑤优先归溟幽灵鲨；归溟幽灵鲨位于乌尔比安周围八格，开局吞噬后为其补充技力，避免导弹锁到克莱门莎。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "derived-city-vents-armor-2",
+      "mapId": "city-vents",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：胄"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "slot": "④",
+          "operator": "水月",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "气流 · 胄（回技力变体）对策",
+      "reference": "boss-basic-armor-alt.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "这个摆法让克莱门莎也能吃到归溟幽灵鲨的回技力效果；使用前要确保乌尔比安不会被吞噬伤害吃死。",
+        "⑥乌尔比安仍需尽快开技能；⑦归溟幽灵鲨在其周围八格内补充技力。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "derived-city-vents-cocoon",
+      "mapId": "city-vents",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：茧"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "slot": "③",
+          "operator": "深巡",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "slot": "④",
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "气流 · 茧对策",
+      "reference": "boss-basic-cocoon.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "③④⑥的最大生命值必须严格高于克莱门莎；⑤归溟幽灵鲨可换为其他阿戈尔干员。",
+        "茧分别控制双方各自当前生命值最高的三名干员。红蒂维持血量，因此摆放前要核对实际生命值。",
+        "对照精锐克莱门莎的血量，可选精锐深巡，以及精锐或非精锐的斯卡蒂、乌尔比安。",
+        "这里使用通用公式的③④⑥编号；隐匿图有独立的①②③④编号与条件。"
+      ]
+    },
+    {
+      "id": "derived-desert-swamp-pipe",
+      "mapId": "desert-swamp",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：管",
+        "盐风主教昆图斯"
+      ],
+      "placements": [
+        {
+          "row": 3,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "slot": "④",
+          "operator": "斯卡蒂",
+          "facing": "down"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 5,
+          "slot": "⑦",
+          "label": "聚合",
+          "role": "任意聚合干员"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "荒漠沼泽 · 管／昆图斯对策",
+      "reference": "boss-basic-pipe.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "对管与昆图斯使用聚合分支，主要用来防元素损伤。",
+        "红蒂不能换魔王。",
+        "灵巧达到40层时，⑦聚合干员与⑧灵巧干员可以互换位置。",
+        "其余替换与狙击镜条件沿用基础公式。",
+        "Boss不是茧时，克莱门莎与红蒂可以交换位置。"
+      ]
+    },
+    {
+      "id": "derived-desert-swamp-armor",
+      "mapId": "desert-swamp",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：胄"
+      ],
+      "placements": [
+        {
+          "row": 3,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "slot": "④",
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "荒漠沼泽 · 胄对策",
+      "reference": "boss-basic-armor.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "胄的3×3眩晕导弹优先锁定攻击最高的单位。乌尔比安开技能后攻击超过克莱门莎，开局应尽快开出技能。",
+        "④优先乌尔比安，⑤优先归溟幽灵鲨；归溟幽灵鲨位于乌尔比安周围八格，开局吞噬后为其补充技力，避免导弹锁到克莱门莎。",
+        "其余替换与狙击镜条件沿用基础公式。",
+        "Boss不是茧时，克莱门莎与红蒂可以交换位置。"
+      ]
+    },
+    {
+      "id": "derived-desert-swamp-armor-2",
+      "mapId": "desert-swamp",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：胄"
+      ],
+      "placements": [
+        {
+          "row": 3,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "slot": "④",
+          "operator": "水月",
+          "facing": "down"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "荒漠沼泽 · 胄（回技力变体）对策",
+      "reference": "boss-basic-armor-alt.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "这个摆法让克莱门莎也能吃到归溟幽灵鲨的回技力效果；使用前要确保乌尔比安不会被吞噬伤害吃死。",
+        "⑥乌尔比安仍需尽快开技能；⑦归溟幽灵鲨在其周围八格内补充技力。",
+        "其余替换与狙击镜条件沿用基础公式。",
+        "Boss不是茧时，克莱门莎与红蒂可以交换位置。"
+      ]
+    },
+    {
+      "id": "derived-desert-swamp-cocoon",
+      "mapId": "desert-swamp",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：茧"
+      ],
+      "placements": [
+        {
+          "row": 3,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "slot": "③",
+          "operator": "深巡",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "slot": "④",
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "荒漠沼泽 · 茧对策",
+      "reference": "boss-basic-cocoon.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "③④⑥的最大生命值必须严格高于克莱门莎；⑤归溟幽灵鲨可换为其他阿戈尔干员。",
+        "茧分别控制双方各自当前生命值最高的三名干员。红蒂维持血量，因此摆放前要核对实际生命值。",
+        "对照精锐克莱门莎的血量，可选精锐深巡，以及精锐或非精锐的斯卡蒂、乌尔比安。",
+        "这里使用通用公式的③④⑥编号；隐匿图有独立的①②③④编号与条件。",
+        "茧对策不能交换克莱门莎与红蒂。"
+      ]
+    },
+    {
+      "id": "derived-snow-open-pipe",
+      "mapId": "snow-open",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：管",
+        "盐风主教昆图斯"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "slot": "④",
+          "operator": "斯卡蒂",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "⑦",
+          "label": "聚合",
+          "role": "任意聚合干员"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "雪原 · 管／昆图斯对策",
+      "reference": "boss-basic-pipe.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "对管与昆图斯使用聚合分支，主要用来防元素损伤。",
+        "红蒂不能换魔王。",
+        "灵巧达到40层时，⑦聚合干员与⑧灵巧干员可以互换位置。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "derived-snow-open-armor",
+      "mapId": "snow-open",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：胄"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "slot": "④",
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "雪原 · 胄对策",
+      "reference": "boss-basic-armor.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "胄的3×3眩晕导弹优先锁定攻击最高的单位。乌尔比安开技能后攻击超过克莱门莎，开局应尽快开出技能。",
+        "④优先乌尔比安，⑤优先归溟幽灵鲨；归溟幽灵鲨位于乌尔比安周围八格，开局吞噬后为其补充技力，避免导弹锁到克莱门莎。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "derived-snow-open-armor-2",
+      "mapId": "snow-open",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：胄"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "slot": "④",
+          "operator": "水月",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "雪原 · 胄（回技力变体）对策",
+      "reference": "boss-basic-armor-alt.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "这个摆法让克莱门莎也能吃到归溟幽灵鲨的回技力效果；使用前要确保乌尔比安不会被吞噬伤害吃死。",
+        "⑥乌尔比安仍需尽快开技能；⑦归溟幽灵鲨在其周围八格内补充技力。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "derived-snow-open-cocoon",
+      "mapId": "snow-open",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：茧"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "slot": "③",
+          "operator": "深巡",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "slot": "④",
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "雪原 · 茧对策",
+      "reference": "boss-basic-cocoon.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "③④⑥的最大生命值必须严格高于克莱门莎；⑤归溟幽灵鲨可换为其他阿戈尔干员。",
+        "茧分别控制双方各自当前生命值最高的三名干员。红蒂维持血量，因此摆放前要核对实际生命值。",
+        "对照精锐克莱门莎的血量，可选精锐深巡，以及精锐或非精锐的斯卡蒂、乌尔比安。",
+        "这里使用通用公式的③④⑥编号；隐匿图有独立的①②③④编号与条件。"
+      ]
+    },
+    {
+      "id": "derived-palace-cannon-pipe",
+      "mapId": "palace-cannon",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：管",
+        "盐风主教昆图斯"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "slot": "④",
+          "operator": "斯卡蒂",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "⑦",
+          "label": "聚合",
+          "role": "任意聚合干员"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "盐炮 · 管／昆图斯对策",
+      "reference": "boss-basic-pipe.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "对管与昆图斯使用聚合分支，主要用来防元素损伤。",
+        "红蒂不能换魔王。",
+        "灵巧达到40层时，⑦聚合干员与⑧灵巧干员可以互换位置。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "derived-palace-cannon-armor",
+      "mapId": "palace-cannon",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：胄"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "slot": "④",
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "盐炮 · 胄对策",
+      "reference": "boss-basic-armor.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "胄的3×3眩晕导弹优先锁定攻击最高的单位。乌尔比安开技能后攻击超过克莱门莎，开局应尽快开出技能。",
+        "④优先乌尔比安，⑤优先归溟幽灵鲨；归溟幽灵鲨位于乌尔比安周围八格，开局吞噬后为其补充技力，避免导弹锁到克莱门莎。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "derived-palace-cannon-armor-2",
+      "mapId": "palace-cannon",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：胄"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "slot": "④",
+          "operator": "水月",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "盐炮 · 胄（回技力变体）对策",
+      "reference": "boss-basic-armor-alt.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "这个摆法让克莱门莎也能吃到归溟幽灵鲨的回技力效果；使用前要确保乌尔比安不会被吞噬伤害吃死。",
+        "⑥乌尔比安仍需尽快开技能；⑦归溟幽灵鲨在其周围八格内补充技力。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "derived-palace-cannon-cocoon",
+      "mapId": "palace-cannon",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：茧"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "slot": "③",
+          "operator": "深巡",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "slot": "④",
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "盐炮 · 茧对策",
+      "reference": "boss-basic-cocoon.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "③④⑥的最大生命值必须严格高于克莱门莎；⑤归溟幽灵鲨可换为其他阿戈尔干员。",
+        "茧分别控制双方各自当前生命值最高的三名干员。红蒂维持血量，因此摆放前要核对实际生命值。",
+        "对照精锐克莱门莎的血量，可选精锐深巡，以及精锐或非精锐的斯卡蒂、乌尔比安。",
+        "这里使用通用公式的③④⑥编号；隐匿图有独立的①②③④编号与条件。"
+      ]
+    },
+    {
+      "id": "derived-desert-open-pipe",
+      "mapId": "desert-open",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：管",
+        "盐风主教昆图斯"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "slot": "④",
+          "operator": "斯卡蒂",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "⑦",
+          "label": "聚合",
+          "role": "任意聚合干员"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "荒漠开阔 · 管／昆图斯对策",
+      "reference": "boss-basic-pipe.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "对管与昆图斯使用聚合分支，主要用来防元素损伤。",
+        "红蒂不能换魔王。",
+        "灵巧达到40层时，⑦聚合干员与⑧灵巧干员可以互换位置。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "derived-desert-open-armor",
+      "mapId": "desert-open",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：胄"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "slot": "④",
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "荒漠开阔 · 胄对策",
+      "reference": "boss-basic-armor.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "胄的3×3眩晕导弹优先锁定攻击最高的单位。乌尔比安开技能后攻击超过克莱门莎，开局应尽快开出技能。",
+        "④优先乌尔比安，⑤优先归溟幽灵鲨；归溟幽灵鲨位于乌尔比安周围八格，开局吞噬后为其补充技力，避免导弹锁到克莱门莎。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "derived-desert-open-armor-2",
+      "mapId": "desert-open",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：胄"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "slot": "④",
+          "operator": "水月",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "荒漠开阔 · 胄（回技力变体）对策",
+      "reference": "boss-basic-armor-alt.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "这个摆法让克莱门莎也能吃到归溟幽灵鲨的回技力效果；使用前要确保乌尔比安不会被吞噬伤害吃死。",
+        "⑥乌尔比安仍需尽快开技能；⑦归溟幽灵鲨在其周围八格内补充技力。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "derived-desert-open-cocoon",
+      "mapId": "desert-open",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：茧"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "slot": "③",
+          "operator": "深巡",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "slot": "④",
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "荒漠开阔 · 茧对策",
+      "reference": "boss-basic-cocoon.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "③④⑥的最大生命值必须严格高于克莱门莎；⑤归溟幽灵鲨可换为其他阿戈尔干员。",
+        "茧分别控制双方各自当前生命值最高的三名干员。红蒂维持血量，因此摆放前要核对实际生命值。",
+        "对照精锐克莱门莎的血量，可选精锐深巡，以及精锐或非精锐的斯卡蒂、乌尔比安。",
+        "这里使用通用公式的③④⑥编号；隐匿图有独立的①②③④编号与条件。"
+      ]
+    },
+    {
+      "id": "derived-desert-platform-pipe",
+      "mapId": "desert-platform",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：管",
+        "盐风主教昆图斯"
+      ],
+      "placements": [
+        {
+          "row": 3,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "slot": "④",
+          "operator": "斯卡蒂",
+          "facing": "down"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 5,
+          "slot": "⑦",
+          "label": "聚合",
+          "role": "任意聚合干员"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "长廊 · 管／昆图斯对策",
+      "reference": "boss-basic-pipe.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "对管与昆图斯使用聚合分支，主要用来防元素损伤。",
+        "红蒂不能换魔王。",
+        "灵巧达到40层时，⑦聚合干员与⑧灵巧干员可以互换位置。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "derived-desert-platform-armor",
+      "mapId": "desert-platform",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：胄"
+      ],
+      "placements": [
+        {
+          "row": 3,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "slot": "④",
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "长廊 · 胄对策",
+      "reference": "boss-basic-armor.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "胄的3×3眩晕导弹优先锁定攻击最高的单位。乌尔比安开技能后攻击超过克莱门莎，开局应尽快开出技能。",
+        "④优先乌尔比安，⑤优先归溟幽灵鲨；归溟幽灵鲨位于乌尔比安周围八格，开局吞噬后为其补充技力，避免导弹锁到克莱门莎。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "derived-desert-platform-armor-2",
+      "mapId": "desert-platform",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：胄"
+      ],
+      "placements": [
+        {
+          "row": 3,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "slot": "③",
+          "operator": "幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "slot": "④",
+          "operator": "水月",
+          "facing": "down"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "长廊 · 胄（回技力变体）对策",
+      "reference": "boss-basic-armor-alt.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "这个摆法让克莱门莎也能吃到归溟幽灵鲨的回技力效果；使用前要确保乌尔比安不会被吞噬伤害吃死。",
+        "⑥乌尔比安仍需尽快开技能；⑦归溟幽灵鲨在其周围八格内补充技力。",
+        "其余替换与狙击镜条件沿用基础公式。"
+      ]
+    },
+    {
+      "id": "derived-desert-platform-cocoon",
+      "mapId": "desert-platform",
+      "stage": "large",
+      "formulaBoard": false,
+      "bosses": [
+        "假想敌：茧"
+      ],
+      "placements": [
+        {
+          "row": 3,
+          "col": 4,
+          "slot": "①",
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "slot": "②",
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "slot": "③",
+          "operator": "深巡",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "slot": "④",
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "slot": "⑤",
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "slot": "⑥",
+          "operator": "斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "slot": "⑦",
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 4,
+          "slot": "⑧",
+          "label": "灵巧",
+          "role": "任意灵巧干员"
+        }
+      ],
+      "source": "https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1#reply320046425153",
+      "sourceLabel": "反物质象姆 · 大体型 Boss 公式化站位",
+      "title": "长廊 · 茧对策",
+      "reference": "boss-basic-cocoon.webp",
+      "referenceLabel": "通用公式原图",
+      "notes": [
+        "③④⑥的最大生命值必须严格高于克莱门莎；⑤归溟幽灵鲨可换为其他阿戈尔干员。",
+        "茧分别控制双方各自当前生命值最高的三名干员。红蒂维持血量，因此摆放前要核对实际生命值。",
+        "对照精锐克莱门莎的血量，可选精锐深巡，以及精锐或非精锐的斯卡蒂、乌尔比安。",
+        "这里使用通用公式的③④⑥编号；隐匿图有独立的①②③④编号与条件。"
+      ]
+    },
+    {
+      "id": "small-boss-formula-fin",
+      "mapId": "formula",
+      "stage": "small",
+      "title": "小体型 · 假想敌：鳍基础公式（矩兽可参考）",
+      "bosses": [
+        "假想敌：鳍",
+        "矩兽"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "安哲拉",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 3,
+          "label": "聚合",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "先看通用公式，实际格位与摆法按对应地图调整。",
+        "准备：浊心斯卡蒂二技能＋Y模；克莱门莎二、三技能均可，开启灵巧时推荐三技能，道中处理困难可带二技能。聚合干员和深巡都带到关底，深巡即使未精锐也保留。",
+        "适用对象以鳍为主；视频约01:55说明两套小体型对策也可用于矩兽。具体地图仍应看各自摆法。",
+        "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。",
+        "安哲拉可替换；乌尔比安因攻击力高而选用，也可替换。",
+        "浊心斯卡蒂推荐二技能＋Y模。原视频认为三技能更容易出现神经损伤爆条、眩晕和漏怪。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 1-5",
+      "videoTime": 83,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-formula-fin.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left",
+      "formulaBoard": true
+    },
+    {
+      "id": "small-boss-formula-gun",
+      "mapId": "formula",
+      "stage": "small",
+      "title": "小体型 · 假想敌：铳基础公式（矩兽可参考）",
+      "bosses": [
+        "假想敌：铳",
+        "矩兽"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "深巡",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "operator": "安哲拉",
+          "facing": "up"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "先看通用公式，实际格位与摆法按对应地图调整。",
+        "准备：浊心斯卡蒂二技能＋Y模；克莱门莎二、三技能均可，开启灵巧时推荐三技能，道中处理困难可带二技能。聚合干员和深巡都带到关底，深巡即使未精锐也保留。",
+        "主要用于铳；原视频说明，两套小体型对策也可用于矩兽。",
+        "铳优先锁定防御力最高的单位，部分技能会向该单位冲锋。",
+        "深巡是铳对策的关键干员，不可随意替换。",
+        "安哲拉、乌尔比安可以替换。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。",
+        "可用聚合干员替换安哲拉，开启聚合。图外的聚合图标表示替换建议，不是额外部署格。",
+        "即使开启聚合，浊心斯卡蒂仍推荐二技能＋Y模，兼顾可能出现的鳍。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 1-6",
+      "videoTime": 99,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-formula-gun.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left",
+      "formulaBoard": true
+    },
+    {
+      "id": "small-boss-desert-open-matrix-left",
+      "mapId": "desert-open",
+      "stage": "small",
+      "title": "荒漠开阔 · 矩兽 · 左侧",
+      "bosses": [
+        "矩兽"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "深巡",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "operator": "安哲拉",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "矩兽可左右镜像。",
+        "原图按灵巧40层摆放；不足40层时，建议互换归溟幽灵鲨与水月的位置。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 2-1",
+      "videoTime": 124,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-open-matrix-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-desert-open-fin-left",
+      "mapId": "desert-open",
+      "stage": "small",
+      "title": "荒漠开阔 · 假想敌：鳍 · 左侧",
+      "bosses": [
+        "假想敌：鳍"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "安哲拉",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 3,
+          "label": "聚合",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 2-2",
+      "videoTime": 128,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-open-fin-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-desert-open-gun-left",
+      "mapId": "desert-open",
+      "stage": "small",
+      "title": "荒漠开阔 · 假想敌：铳 · 左侧",
+      "bosses": [
+        "假想敌：铳"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "深巡",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "operator": "安哲拉",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "可用聚合干员替换安哲拉，开启聚合。图外的聚合图标表示替换建议，不是额外部署格。",
+        "深巡是铳对策的关键干员，不可随意替换。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 2-3",
+      "videoTime": 140,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-open-gun-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-desert-open-fin-right",
+      "mapId": "desert-open",
+      "stage": "small",
+      "title": "荒漠开阔 · 假想敌：鳍 · 右侧",
+      "bosses": [
+        "假想敌：鳍"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "归溟幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "水月",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "浊心斯卡蒂",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 7,
+          "label": "灵巧"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "label": "聚合",
+          "facing": "left"
+        }
+      ],
+      "notes": [
+        "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 2-4",
+      "videoTime": 134,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-open-fin-right.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "right"
+    },
+    {
+      "id": "small-boss-desert-open-gun-right",
+      "mapId": "desert-open",
+      "stage": "small",
+      "title": "荒漠开阔 · 假想敌：铳 · 右侧",
+      "bosses": [
+        "假想敌：铳"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "归溟幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "水月",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "operator": "安哲拉",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "深巡",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "浊心斯卡蒂",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 7,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "可用聚合干员替换安哲拉，开启聚合。图外的聚合图标表示替换建议，不是额外部署格。",
+        "深巡是铳对策的关键干员，不可随意替换。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 2-5",
+      "videoTime": 144,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-open-gun-right.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "right"
+    },
+    {
+      "id": "small-boss-desert-originium-matrix-left",
+      "mapId": "desert-originium",
+      "stage": "small",
+      "title": "原石地板 · 矩兽 · 左侧",
+      "bosses": [
+        "矩兽"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "深巡",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "operator": "安哲拉",
+          "facing": "up"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "矩兽可左右镜像。",
+        "原图按灵巧40层摆放；不足40层时，建议互换归溟幽灵鲨与水月的位置。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 4-1",
+      "videoTime": 172,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-originium-matrix-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-desert-originium-fin-left",
+      "mapId": "desert-originium",
+      "stage": "small",
+      "title": "原石地板 · 假想敌：鳍 · 左侧",
+      "bosses": [
+        "假想敌：鳍"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "安哲拉",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 3,
+          "label": "聚合",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 4-2",
+      "videoTime": 179,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-originium-fin-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-desert-originium-gun-left",
+      "mapId": "desert-originium",
+      "stage": "small",
+      "title": "原石地板 · 假想敌：铳 · 左侧",
+      "bosses": [
+        "假想敌：铳"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "深巡",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "operator": "安哲拉",
+          "facing": "up"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "可用聚合干员替换安哲拉，开启聚合。图外的聚合图标表示替换建议，不是额外部署格。",
+        "深巡是铳对策的关键干员，不可随意替换。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 4-3",
+      "videoTime": 188,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-originium-gun-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-desert-originium-fin-right",
+      "mapId": "desert-originium",
+      "stage": "small",
+      "title": "原石地板 · 假想敌：鳍 · 右侧",
+      "bosses": [
+        "假想敌：鳍"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "归溟幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "水月",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "up"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "浊心斯卡蒂",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 7,
+          "label": "灵巧"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "label": "聚合",
+          "facing": "left"
+        }
+      ],
+      "notes": [
+        "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 4-4",
+      "videoTime": 184,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-originium-fin-right.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "right"
+    },
+    {
+      "id": "small-boss-desert-originium-gun-right",
+      "mapId": "desert-originium",
+      "stage": "small",
+      "title": "原石地板 · 假想敌：铳 · 右侧",
+      "bosses": [
+        "假想敌：铳"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "归溟幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "水月",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "operator": "安哲拉",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "深巡",
+          "facing": "up"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "浊心斯卡蒂",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 3,
+          "col": 7,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "可用聚合干员替换安哲拉，开启聚合。图外的聚合图标表示替换建议，不是额外部署格。",
+        "深巡是铳对策的关键干员，不可随意替换。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 4-5",
+      "videoTime": 194,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-originium-gun-right.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "right"
+    },
+    {
+      "id": "small-boss-snow-open-matrix-left",
+      "mapId": "snow-open",
+      "stage": "small",
+      "title": "雪原 · 矩兽 · 左侧",
+      "bosses": [
+        "矩兽"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "深巡",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "operator": "安哲拉",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "矩兽可左右镜像。",
+        "原图按灵巧40层摆放；不足40层时，建议互换归溟幽灵鲨与水月的位置。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 7-1",
+      "videoTime": 239,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-snow-open-matrix-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-snow-open-fin-left",
+      "mapId": "snow-open",
+      "stage": "small",
+      "title": "雪原 · 假想敌：鳍 · 左侧",
+      "bosses": [
+        "假想敌：鳍"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "安哲拉",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 3,
+          "label": "聚合",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 7-2",
+      "videoTime": 244,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-snow-open-fin-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-snow-open-gun-left",
+      "mapId": "snow-open",
+      "stage": "small",
+      "title": "雪原 · 假想敌：铳 · 左侧",
+      "bosses": [
+        "假想敌：铳"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "深巡",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "operator": "安哲拉",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "可用聚合干员替换安哲拉，开启聚合。图外的聚合图标表示替换建议，不是额外部署格。",
+        "深巡是铳对策的关键干员，不可随意替换。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 7-3",
+      "videoTime": 254,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-snow-open-gun-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-snow-open-fin-right",
+      "mapId": "snow-open",
+      "stage": "small",
+      "title": "雪原 · 假想敌：鳍 · 右侧",
+      "bosses": [
+        "假想敌：鳍"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 3,
+          "operator": "归溟幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "水月",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "安哲拉",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "operator": "乌尔比安",
+          "facing": "up"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "克莱门莎",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 6,
+          "label": "灵巧"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "label": "聚合",
+          "facing": "left"
+        }
+      ],
+      "notes": [
+        "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 7-4",
+      "videoTime": 248,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-snow-open-fin-right.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "right"
+    },
+    {
+      "id": "small-boss-snow-open-gun-right",
+      "mapId": "snow-open",
+      "stage": "small",
+      "title": "雪原 · 假想敌：铳 · 右侧",
+      "bosses": [
+        "假想敌：铳"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "归溟幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "水月",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "operator": "安哲拉",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "深巡",
+          "facing": "up"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "up"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 8,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "可用聚合干员替换安哲拉，开启聚合。图外的聚合图标表示替换建议，不是额外部署格。",
+        "深巡是铳对策的关键干员，不可随意替换。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 7-5",
+      "videoTime": 258,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-snow-open-gun-right.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "right"
+    },
+    {
+      "id": "small-boss-palace-cannon-matrix-left",
+      "mapId": "palace-cannon",
+      "stage": "small",
+      "title": "盐炮 · 矩兽 · 左侧",
+      "bosses": [
+        "矩兽"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "深巡",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "operator": "安哲拉",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "矩兽可左右镜像。",
+        "原图按灵巧40层摆放；不足40层时，建议互换归溟幽灵鲨与水月的位置。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 8-1",
+      "videoTime": 262,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-palace-cannon-matrix-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-palace-cannon-fin-left",
+      "mapId": "palace-cannon",
+      "stage": "small",
+      "title": "盐炮 · 假想敌：鳍 · 左侧",
+      "bosses": [
+        "假想敌：鳍"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "安哲拉",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 3,
+          "label": "聚合",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 8-2",
+      "videoTime": 268,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-palace-cannon-fin-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-palace-cannon-gun-left",
+      "mapId": "palace-cannon",
+      "stage": "small",
+      "title": "盐炮 · 假想敌：铳 · 左侧",
+      "bosses": [
+        "假想敌：铳"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "深巡",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "operator": "安哲拉",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "可用聚合干员替换安哲拉，开启聚合。图外的聚合图标表示替换建议，不是额外部署格。",
+        "深巡是铳对策的关键干员，不可随意替换。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 8-3",
+      "videoTime": 277,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-palace-cannon-gun-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-palace-cannon-fin-right",
+      "mapId": "palace-cannon",
+      "stage": "small",
+      "title": "盐炮 · 假想敌：鳍 · 右侧",
+      "bosses": [
+        "假想敌：鳍"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "归溟幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "水月",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "浊心斯卡蒂",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 7,
+          "label": "灵巧"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "label": "聚合",
+          "facing": "left"
+        }
+      ],
+      "notes": [
+        "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 8-4",
+      "videoTime": 274,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-palace-cannon-fin-right.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "right"
+    },
+    {
+      "id": "small-boss-palace-cannon-gun-right",
+      "mapId": "palace-cannon",
+      "stage": "small",
+      "title": "盐炮 · 假想敌：铳 · 右侧",
+      "bosses": [
+        "假想敌：铳"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "深巡",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "克莱门莎",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "operator": "浊心斯卡蒂",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "归溟幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "水月",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "operator": "乌尔比安",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 8,
+          "operator": "安哲拉",
+          "facing": "down"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 8,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "可用聚合干员替换安哲拉，开启聚合。图外的聚合图标表示替换建议，不是额外部署格。",
+        "深巡是铳对策的关键干员，不可随意替换。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 8-5",
+      "videoTime": 283,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-palace-cannon-gun-right.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "right"
+    },
+    {
+      "id": "small-boss-desert-platform-matrix-left",
+      "mapId": "desert-platform",
+      "stage": "small",
+      "title": "长廊 · 矩兽 · 左侧",
+      "bosses": [
+        "矩兽"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "水月",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "归溟幽灵鲨",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "深巡",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "right"
+        }
+      ],
+      "markers": [
+        {
+          "row": 3,
+          "col": 7,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "矩兽可左右镜像。",
+        "方案二：水月原位换深巡，归鲨原位换水月，深巡原位可换其他干员，使深巡承伤更稳。",
+        "安哲拉所在格为高台，可换歌蕾蒂娅，不必为了额外阿戈尔人数强留。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 3-1",
+      "videoTime": 148,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-platform-matrix-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-desert-platform-fin-left",
+      "mapId": "desert-platform",
+      "stage": "small",
+      "title": "长廊 · 假想敌：鳍 · 左侧",
+      "bosses": [
+        "假想敌：鳍"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "operator": "安哲拉",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 5,
+          "label": "灵巧"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "label": "聚合"
+        }
+      ],
+      "notes": [
+        "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
+        "建议互换乌尔比安与归溟幽灵鲨的位置；Boss未被阻挡时有物理、法术减伤护盾。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 3-2",
+      "videoTime": 154,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-platform-fin-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-desert-platform-gun-left",
+      "mapId": "desert-platform",
+      "stage": "small",
+      "title": "长廊 · 假想敌：铳 · 左侧",
+      "bosses": [
+        "假想敌：铳"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "深巡",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "水月",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "乌尔比安",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "right"
+        }
+      ],
+      "markers": [
+        {
+          "row": 3,
+          "col": 7,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "本图开启聚合时，可替换归溟幽灵鲨；替换对象与普通铳公式不同。",
+        "深巡是铳对策的关键干员，不可随意替换。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 3-3",
+      "videoTime": 163,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-platform-gun-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-desert-platform-fin-right",
+      "mapId": "desert-platform",
+      "stage": "small",
+      "title": "长廊 · 假想敌：鳍 · 右侧",
+      "bosses": [
+        "假想敌：鳍"
+      ],
+      "placements": [
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "归溟幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "水月",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "right"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "up"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "operator": "浊心斯卡蒂",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 3,
+          "col": 7,
+          "label": "聚合",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。",
+        "如果灵巧干员只能上高台，可与聚合干员互换，或将整套站位左移一格。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 3-4",
+      "videoTime": 158,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-platform-fin-right.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "right"
+    },
+    {
+      "id": "small-boss-desert-platform-gun-right",
+      "mapId": "desert-platform",
+      "stage": "small",
+      "title": "长廊 · 假想敌：铳 · 右侧",
+      "bosses": [
+        "假想敌：铳"
+      ],
+      "placements": [
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "归溟幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "水月",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "operator": "安哲拉",
+          "facing": "down"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "operator": "深巡",
+          "facing": "up"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "operator": "浊心斯卡蒂",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 7,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "可用聚合干员替换安哲拉，开启聚合。图外的聚合图标表示替换建议，不是额外部署格。",
+        "深巡是铳对策的关键干员，不可随意替换。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 3-5",
+      "videoTime": 168,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-platform-gun-right.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "right"
+    },
+    {
+      "id": "small-boss-desert-swamp-matrix-left",
+      "mapId": "desert-swamp",
+      "stage": "small",
+      "title": "荒漠沼泽 · 矩兽 · 左侧",
+      "bosses": [
+        "矩兽"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "深巡",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "operator": "安哲拉",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "up"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "operator": "克莱门莎",
+          "facing": "up"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "operator": "水月",
+          "facing": "right"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 8,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "矩兽可左右镜像。",
+        "用克莱门莎与浊心斯卡蒂“一鱼多吃”，让深巡处于浊心斯卡蒂的治疗范围内。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 5-1",
+      "videoTime": 199,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-swamp-matrix-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-desert-swamp-fin-left",
+      "mapId": "desert-swamp",
+      "stage": "small",
+      "title": "荒漠沼泽 · 假想敌：鳍 · 左侧",
+      "bosses": [
+        "假想敌：鳍"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "operator": "安哲拉",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "up"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "operator": "水月",
+          "facing": "down"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "operator": "克莱门莎",
+          "facing": "up"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 5,
+          "label": "聚合"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
+        "沿用克莱门莎与浊心斯卡蒂“一鱼多吃”的技巧。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 5-2",
+      "videoTime": 203,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-swamp-fin-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-desert-swamp-gun-left",
+      "mapId": "desert-swamp",
+      "stage": "small",
+      "title": "荒漠沼泽 · 假想敌：铳 · 左侧",
+      "bosses": [
+        "假想敌：铳"
+      ],
+      "placements": [
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "水月",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "深巡",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "operator": "安哲拉",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "operator": "克莱门莎",
+          "facing": "up"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 7,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "可用聚合干员替换安哲拉，开启聚合。图外的聚合图标表示替换建议，不是额外部署格。",
+        "深巡是铳对策的关键干员，不可随意替换。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 5-3",
+      "videoTime": 214,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-swamp-gun-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-desert-swamp-fin-right",
+      "mapId": "desert-swamp",
+      "stage": "small",
+      "title": "荒漠沼泽 · 假想敌：鳍 · 右侧",
+      "bosses": [
+        "假想敌：鳍"
+      ],
+      "placements": [
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "归溟幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "水月",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "right"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "up"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "operator": "浊心斯卡蒂",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 3,
+          "col": 7,
+          "label": "聚合",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。",
+        "如果灵巧干员只能上高台，可与聚合干员互换，或整体左移一格。",
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 5-4",
+      "videoTime": 208,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-swamp-fin-right.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "right"
+    },
+    {
+      "id": "small-boss-desert-swamp-gun-right",
+      "mapId": "desert-swamp",
+      "stage": "small",
+      "title": "荒漠沼泽 · 假想敌：铳 · 右侧",
+      "bosses": [
+        "假想敌：铳"
+      ],
+      "placements": [
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "归溟幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "operator": "水月",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "right"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "operator": "安哲拉",
+          "facing": "down"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "operator": "深巡",
+          "facing": "up"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "left"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "operator": "浊心斯卡蒂",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 4,
+          "col": 7,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "可用聚合干员替换安哲拉，开启聚合。图外的聚合图标表示替换建议，不是额外部署格。",
+        "深巡是铳对策的关键干员，不可随意替换。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。",
+        "不要左移；不可套用右鳍图允许左移的备注。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 5-5",
+      "videoTime": 218,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-desert-swamp-gun-right.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "right"
+    },
+    {
+      "id": "small-boss-city-vents-matrix-left",
+      "mapId": "city-vents",
+      "stage": "small",
+      "title": "气流 · 矩兽 · 左侧",
+      "bosses": [
+        "矩兽"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "安哲拉",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "operator": "深巡",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "浊心斯卡蒂",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "operator": "归溟幽灵鲨",
+          "facing": "up"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "operator": "水月",
+          "facing": "up"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 4,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "气流图的Boss路线归为下方，右侧建议镜像。",
+        "中间围墙（第3行第5列）保持空格。原视频评论已确认：围墙站人可能使铳远程锁定、不再靠近。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 6-1",
+      "videoTime": 224,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-city-vents-matrix-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-city-vents-fin-left",
+      "mapId": "city-vents",
+      "stage": "small",
+      "title": "气流 · 假想敌：鳍 · 左侧",
+      "bosses": [
+        "假想敌：鳍"
+      ],
+      "placements": [
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "operator": "深巡",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "operator": "浊心斯卡蒂",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "operator": "归溟幽灵鲨",
+          "facing": "up"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "operator": "水月",
+          "facing": "up"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 5,
+          "label": "灵巧"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "label": "聚合",
+          "facing": "right"
+        }
+      ],
+      "notes": [
+        "气流图的Boss路线归为下方，右侧建议镜像。",
+        "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
+        "保留中间围墙（第3行第5列）为空。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 6-2",
+      "videoTime": 230,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-city-vents-fin-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-city-vents-gun-left",
+      "mapId": "city-vents",
+      "stage": "small",
+      "title": "气流 · 假想敌：铳 · 左侧",
+      "bosses": [
+        "假想敌：铳"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "克莱门莎",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "深巡",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "水月",
+          "facing": "down"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "operator": "安哲拉",
+          "facing": null
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 7,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "气流图的Boss路线归为下方，右侧建议镜像。",
+        "可用聚合干员替换安哲拉，开启聚合。图外的聚合图标表示替换建议，不是额外部署格。",
+        "深巡是铳对策的关键干员，不可随意替换。",
+        "灵巧格尽量用脆的干员，让Boss较快击倒；若能开启40层灵巧，建议将该干员下移一格，避开浊心斯卡蒂治疗。",
+        "第3行第5列的围墙保持空格。原视频评论已确认：在墙上部署可能使铳整局射击、克莱门莎碰不到Boss。",
+        "第4行第4列安哲拉的朝向未确认。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 6-3",
+      "videoTime": 234,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-city-vents-gun-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-snow-stealth-matrix-left",
+      "mapId": "snow-stealth",
+      "stage": "small",
+      "title": "隐匿 · 矩兽 · 左侧",
+      "bosses": [
+        "矩兽"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "深巡",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "operator": "安哲拉",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "水月",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "隐匿图的Boss路线归为上方，右侧建议镜像。",
+        "原图按灵巧40层摆放；不足40层时，建议互换归溟幽灵鲨与水月的位置。",
+        "隐匿矩兽的右侧路线可能有例外，右侧摆法待确认。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 9-1",
+      "videoTime": 289,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-snow-stealth-matrix-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-snow-stealth-fin-left",
+      "mapId": "snow-stealth",
+      "stage": "small",
+      "title": "隐匿 · 假想敌：鳍 · 左侧",
+      "bosses": [
+        "假想敌：鳍"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 3,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "归溟幽灵鲨",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "安哲拉",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 3,
+          "label": "聚合",
+          "facing": "right"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "隐匿图的Boss路线归为上方，右侧建议镜像。",
+        "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
+        "建议互换乌尔比安与归溟幽灵鲨的位置；Boss未被阻挡时有物理、法术减伤护盾。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 9-2",
+      "videoTime": 293,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-snow-stealth-fin-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-snow-stealth-gun-left",
+      "mapId": "snow-stealth",
+      "stage": "small",
+      "title": "隐匿 · 假想敌：铳 · 左侧",
+      "bosses": [
+        "假想敌：铳"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 6,
+          "operator": "深巡",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "operator": "安哲拉",
+          "facing": "up"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 5,
+          "operator": "水月",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "operator": "归溟幽灵鲨",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 1,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "隐匿图的Boss路线归为上方，右侧建议镜像。",
+        "可用聚合干员替换安哲拉，开启聚合。图外的聚合图标表示替换建议，不是额外部署格。",
+        "深巡是铳对策的关键干员，不可随意替换。",
+        "灵巧达到40层时，建议互换水月与归溟幽灵鲨的位置，让浊心斯卡蒂也吃到归鲨的技力回复。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
+      "sourceLabel": "作者评论原图 9-3",
+      "videoTime": 300,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-snow-stealth-gun-left.webp",
+      "referenceLabel": "评论配图 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-palace-module-matrix-left",
+      "mapId": "palace-module",
+      "stage": "small",
+      "title": "加速 · 矩兽 · 左侧",
+      "bosses": [
+        "矩兽"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 2,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "深巡",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "operator": "水月",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "归溟幽灵鲨",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "operator": "安哲拉",
+          "facing": "up"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 2,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "矩兽可左右镜像。",
+        "本图阵型靠左，浊心斯卡蒂位于第1行第2列，和盐炮的落点不同。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/?t=304",
+      "sourceLabel": "作者视频 05:04",
+      "videoTime": 304,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-palace-module-matrix-left.webp",
+      "referenceLabel": "视频画面 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-palace-module-fin-left",
+      "mapId": "palace-module",
+      "stage": "small",
+      "title": "加速 · 假想敌：鳍 · 左侧",
+      "bosses": [
+        "假想敌：鳍"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 2,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "归溟幽灵鲨",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "operator": "水月",
+          "facing": "up"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "安哲拉",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 2,
+          "label": "聚合"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
+        "建议额外给“饼干或者饼干那个位置上的人”装备不退者之盾，避免眩晕后Boss跑掉。“饼干”对应的干员未确认。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/?t=309",
+      "sourceLabel": "作者视频 05:09",
+      "videoTime": 309,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-palace-module-fin-left.webp",
+      "referenceLabel": "视频画面 · 反物质象姆",
+      "side": "left"
+    },
+    {
+      "id": "small-boss-palace-module-gun-left",
+      "mapId": "palace-module",
+      "stage": "small",
+      "title": "加速 · 假想敌：铳 · 左侧",
+      "bosses": [
+        "假想敌：铳"
+      ],
+      "placements": [
+        {
+          "row": 1,
+          "col": 2,
+          "operator": "浊心斯卡蒂",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "operator": "克莱门莎",
+          "facing": "right"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "operator": "深巡",
+          "facing": "down"
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "operator": "水月",
+          "facing": "left"
+        },
+        {
+          "row": 2,
+          "col": 4,
+          "operator": "归溟幽灵鲨",
+          "facing": "down"
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "operator": "安哲拉",
+          "facing": "up"
+        },
+        {
+          "row": 3,
+          "col": 4,
+          "operator": "乌尔比安",
+          "facing": "left"
+        }
+      ],
+      "markers": [
+        {
+          "row": 2,
+          "col": 2,
+          "label": "灵巧"
+        }
+      ],
+      "notes": [
+        "深巡是铳对策的关键干员，不可随意替换。",
+        "本图开聚合需调整三处：安哲拉原位（第3行第3列）放水月，水月原位（第2行第3列）放灵巧干员，灵巧原位（第2行第2列）放聚合干员。",
+        "加速右侧摆法待确认，请勿直接照搬盐炮右图。"
+      ],
+      "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/?t=319",
+      "sourceLabel": "作者视频 05:19",
+      "videoTime": 319,
+      "videoSource": "https://www.bilibili.com/video/BV1vZsE6kEtw/",
+      "reference": "small-boss-palace-module-gun-left.webp",
+      "referenceLabel": "视频画面 · 反物质象姆",
+      "side": "left"
+    },                                                                    { id: 'city-vents-early', mapId: 'city-vents', stage: 'early', title: '气流 · 道中前期'
 ,      source: primaryVideo, sourceLabel: '看原视频 · 总之就是个NPC', videoTime: 12, referenceLabel: '用户补充视频截图 · 总之就是个NPC'
 ,      placements: [
         { row: 1, col: 4, operator: '幽灵鲨', facing: 'right' }
@@ -827,7 +6675,7 @@ const TacticalMaps = (() => {
 ,        { row: 3, col: 6, operator: '安哲拉', facing: 'left' }
 ,      ]
 ,    }
-,    { id: 'city-vents-late', mapId: 'city-vents', stage: 'late', title: '都市气流 · 道中后期'
+,    { id: 'city-vents-late', mapId: 'city-vents', stage: 'late', title: '气流 · 道中后期'
 ,      source: primaryVideo, sourceLabel: '看原视频 · 总之就是个NPC', videoTime: 13, referenceLabel: '用户补充视频截图 · 总之就是个NPC'
 ,      placements: [
         { row: 1, col: 3, operator: '歌蕾蒂娅', facing: 'right' }
@@ -840,86 +6688,42 @@ const TacticalMaps = (() => {
 ,        { row: 3, col: 6, operator: '斯卡蒂', facing: 'down' }
 ,      ]
 ,    }
-,    { id: 'city-vents-large', mapId: 'city-vents', stage: 'large', title: '都市气流 · 大型 Boss'
-,      source: primaryVideo, sourceLabel: '看原视频 · 总之就是个NPC', videoTime: 15, referenceLabel: '用户补充视频截图 · 总之就是个NPC'
-,      placements: [
-        { row: 1, col: 6, operator: '克莱门莎', facing: 'right' }
-,        { row: 1, col: 7, operator: '浊心斯卡蒂', facing: 'down' }
-,        { row: 2, col: 5, operator: '华法琳', facing: 'right' }
-,        { row: 2, col: 6, operator: '水月', facing: 'down' }
-,        { row: 2, col: 7, operator: '归溟幽灵鲨', facing: 'left' }
-,        { row: 3, col: 6, operator: '乌尔比安', facing: 'right' }
-,        { row: 3, col: 7, operator: '歌蕾蒂娅', facing: 'down' }
-,        { row: 4, col: 7, operator: '斯卡蒂', facing: 'right' }
-,      ]
-,    }
-,    { id: 'city-vents-small', mapId: 'city-vents', stage: 'small', title: '都市气流 · 小型 Boss'
-,      source: primaryVideo, sourceLabel: '看原视频 · 总之就是个NPC', videoTime: 19, referenceLabel: '用户补充视频截图 · 总之就是个NPC'
-,      placements: [
-        { row: 1, col: 3, operator: '歌蕾蒂娅', facing: 'down' }
-,        { row: 1, col: 4, operator: '斯卡蒂', facing: 'left' }
-,        { row: 1, col: 5, operator: '乌尔比安', facing: 'left' }
-,        { row: 1, col: 6, operator: '克莱门莎', facing: 'down' }
-,        { row: 1, col: 7, operator: '浊心斯卡蒂', facing: 'left' }
-,        { row: 2, col: 4, operator: '华法琳', facing: 'right' }
-,        { row: 2, col: 5, operator: '水月', facing: 'up' }
-,        { row: 2, col: 6, operator: '归溟幽灵鲨', facing: 'left' }
-,      ]
-,    }
-,    ...[
-      { time: 17, mapId: 'desert-open', stage: 'early', title: '田字格 · 道中前中期', note: '华法琳朝下，对准水月。' }
-,      { time: 24, mapId: 'desert-open', summon: [2, 4], stage: 'late', title: '田字格 · 道中后期', note: '幽灵鲨守蓝门。第四排按原图复核更正为深巡、安哲拉，并补乌尔比安。' }
-,      { time: 37, mapId: 'desert-open', summon: [4, 7], stage: 'large', title: '田字格 · 大型 Boss', note: '华法琳朝右，对准同排右一格的浊心斯卡蒂。召唤物位置为粗标，实机以视频为准。' }
-,      { time: 49, mapId: 'desert-open', summon: [1, 7], stage: 'small', title: '田字格 · 小型 Boss · 左上' }
-,      { time: 62, mapId: 'desert-open', summon: [1, 4], stage: 'small', title: '田字格 · 小型 Boss · 右下', side: 'right' }
-,      { time: 73, mapId: 'desert-platform', stage: 'early', title: '长廊 · 道中前中期' }
+,            ...[
+      { time: 17, mapId: 'desert-open', stage: 'early', title: '荒漠开阔 · 道中前中期', note: '华法琳朝下，对准水月。' }
+,      { time: 24, mapId: 'desert-open', summon: [2, 4], stage: 'late', title: '荒漠开阔 · 道中后期', note: "幽灵鲨守蓝门。第四排为深巡、安哲拉和乌尔比安。" }
+,                        { time: 73, mapId: 'desert-platform', stage: 'early', title: '长廊 · 道中前中期' }
 ,      { time: 76, mapId: 'desert-platform', summon: [3, 5], stage: 'late', title: '长廊 · 道中后期' }
-,      { time: 88, mapId: 'desert-platform', summon: [4, 8], stage: 'large', title: '长廊 · 大型 Boss', note: '浊心斯卡蒂召唤物位置为粗标，实机以视频为准。' }
-,      { time: 91, mapId: 'desert-platform', summon: [1, 7], stage: 'small', title: '长廊 · 小型 Boss · 左上' }
-,      { time: 97, mapId: 'desert-platform', summon: [2, 3], stage: 'small', title: '长廊 · 小型 Boss · 右下', side: 'right' }
-,      { time: 103, mapId: 'desert-originium', stage: 'early', title: '流血地板 · 道中前中期' }
-,      { time: 114, mapId: 'desert-originium', summon: [3, 6], stage: 'late', title: '流血地板 · 道中后期' }
-,      { time: 127, mapId: 'desert-originium', summon: [4, 7], stage: 'large', title: '流血地板 · 大型 Boss', note: '浊心斯卡蒂召唤物位置为粗标，实机以视频为准。' }
-,      { time: 134, mapId: 'desert-originium', summon: [3, 8], stage: 'small', title: '流血地板 · 小型 Boss · 左上' }
-,      { time: 137, mapId: 'desert-originium', summon: [1, 3], stage: 'small', title: '流血地板 · 小型 Boss · 右下', side: 'right' }
-,      { time: 144, mapId: 'city-vents', stage: 'early', title: '通风口 · 道中前中期', note: '第 1、2 行第 4 列的两个兜帽头像按原图复核对调：上为归溟幽灵鲨，下为幽灵鲨。' }
-,      { time: 153, mapId: 'city-vents', summon: [2, 5], stage: 'late', title: '通风口 · 道中后期' }
-,      { time: 165, mapId: 'desert-swamp', stage: 'early', title: '减速地板 · 道中前中期' }
-,      { time: 171, mapId: 'desert-swamp', summon: [3, 7], stage: 'late', title: '减速地板 · 道中后期' }
-,      { time: 175, mapId: 'desert-swamp', summon: [4, 7], stage: 'large', title: '减速地板 · 大型 Boss', note: '浊心斯卡蒂召唤物位置为粗标，实机以视频为准。' }
-,      { time: 176, mapId: 'desert-swamp', summon: [2, 8], stage: 'small', title: '减速地板 · 小型 Boss · 左上', note: '浊心斯卡蒂召唤物位置为粗标，实机以视频为准。' }
-,      { time: 178, mapId: 'desert-swamp', summon: [3, 3], stage: 'small', title: '减速地板 · 小型 Boss · 右下', side: 'right' }
-,      { time: 184, mapId: 'snow-stealth', stage: 'early', title: '隐匿地板 · 道中前中期' }
-,      { time: 190, mapId: 'snow-stealth', stage: 'late', title: '隐匿地板 · 道中后期' }
-,      { time: 201, mapId: 'snow-stealth', stage: 'large', title: '隐匿地板 · 大型 Boss' }
-,      { time: 205, mapId: 'snow-stealth', summon: [1, 7], stage: 'small', title: '隐匿地板 · 小型 Boss · 左侧示例', note: '视频只画了蓝门在左的站位；右侧请结合实际路线复核，不宜直接照搬。' }
-,      { time: 210, mapId: 'palace-module', stage: 'early', title: '加速地板 · 道中前中期' }
-,      { time: 215, mapId: 'palace-module', summon: [2, 2], stage: 'late', title: '加速地板 · 道中后期', note: '此帧标题误写为「隐匿地板」，所在章节及地图均为加速地板。' }
-,      { time: 222, mapId: 'palace-module', summon: [4, 7], stage: 'large', title: '加速地板 · 大型 Boss · 摆法一' }
-,      { time: 229, mapId: 'palace-module', summon: [2, 9], stage: 'large', title: '加速地板 · 大型 Boss · 摆法二', note: '原图的克莱门莎在第 1 行第 7 列，现有档案将该格标为障碍；实机可部署性待核。' }
-,      { time: 232, mapId: 'palace-module', summon: [1, 5], stage: 'small', title: '加速地板 · 小型 Boss · 左上' }
-,      { time: 236, mapId: 'palace-module', summon: [4, 8], stage: 'small', title: '加速地板 · 小型 Boss · 右下', note: '浊心斯卡蒂召唤物位置为粗标，实机以视频为准。', side: 'right' }
-,      { time: 238, mapId: 'palace-cannon', stage: 'early', title: '传送炮 · 道中前中期' }
-,      { time: 244, mapId: 'palace-cannon', summon: [3, 6], stage: 'late', title: '传送炮 · 道中后期' }
-,      { time: 247, mapId: 'palace-cannon', summon: [3, 7], stage: 'large', title: '传送炮 · 大型 Boss', note: '浊心斯卡蒂召唤物位置为粗标，实机以视频为准。' }
-,      { time: 248, mapId: 'palace-cannon', summon: [1, 8], stage: 'small', title: '传送炮 · 小型 Boss · 左上' }
-,      { time: 256, mapId: 'palace-cannon', summon: [3, 3], stage: 'small', title: '传送炮 · 小型 Boss · 右下', side: 'right' }
-,      { time: 264, mapId: 'snow-open', stage: 'early', title: '雪原基础图 · 道中前中期' }
-,      { time: 273, mapId: 'snow-open', summon: [3, 5], stage: 'late', title: '雪原基础图 · 道中后期' }
-,      { time: 282, mapId: 'snow-open', summon: [3, 7], stage: 'large', title: '雪原基础图 · 大型 Boss' }
-,      { time: 284, mapId: 'snow-open', summon: [2, 8], stage: 'small', title: '雪原基础图 · 小型 Boss · 左上' }
-,      { time: 296, mapId: 'snow-open', summon: [3, 3], stage: 'small', title: '雪原基础图 · 小型 Boss · 右下', side: 'right' }
-,      { time: 368, mapId: 'city-vents', summon: [3, 7], stage: 'small', title: '通风口 · 铳骑 · 左侧', bosses: ['假想敌：铳'], note: '作者示范蓝门在左，并说明单人模式也使用此摆法。召唤物位置为粗标，实机以视频为准。' }
-,      { time: 354, mapId: 'city-vents', summon: [4, 3], stage: 'small', title: '通风口 · 铳骑 · 右侧', bosses: ['假想敌：铳'], side: 'right', note: '按作者字幕更正：华法琳朝左，对准浊心斯卡蒂。原图箭头有误；第 1、2 行第 3 列的地块与现有档案有出入，实机可部署性待核。召唤物位置为粗标，实机以视频为准。' }
-,    ].map(({ time, title, ...plan }) => ({
-      ...plan, id: `pith-${time}`, title: `Pith · ${title}`, source: `${pithVideo}?t=${time}`
-,      sourceLabel: `蒙太麟 · ${Math.floor(time / 60)}:${String(time % 60).padStart(2, '0')}`
+,                        { time: 103, mapId: 'desert-originium', stage: 'early', title: '原石地板 · 道中前中期' }
+,      { time: 114, mapId: 'desert-originium', summon: [3, 6], stage: 'late', title: '原石地板 · 道中后期' }
+,                        { time: 144, mapId: 'city-vents', stage: 'early', title: '气流 · 道中前中期', note: "第1行第4列放归溟幽灵鲨，第2行第4列放幽灵鲨。" }
+,      { time: 153, mapId: 'city-vents', summon: [2, 5], stage: 'late', title: '气流 · 道中后期' }
+,      { time: 165, mapId: 'desert-swamp', stage: 'early', title: '荒漠沼泽 · 道中前中期' }
+,      { time: 171, mapId: 'desert-swamp', summon: [3, 7], stage: 'late', title: '荒漠沼泽 · 道中后期' }
+,                        { time: 184, mapId: 'snow-stealth', stage: 'early', title: '隐匿 · 道中前中期' }
+,      { time: 190, mapId: 'snow-stealth', stage: 'late', title: '隐匿 · 道中后期' }
+,                  { time: 210, mapId: 'palace-module', stage: 'early', title: '加速 · 道中前中期' }
+,      { time: 215, referenceTime: 213, mapId: 'palace-module', summon: [2, 2], stage: 'late', title: '加速 · 道中后期' }
+,                              { time: 238, mapId: 'palace-cannon', stage: 'early', title: '盐炮 · 道中前中期' }
+,      { time: 244, mapId: 'palace-cannon', summon: [3, 6], stage: 'late', title: '盐炮 · 道中后期' }
+,                        { time: 264, mapId: 'snow-open', stage: 'early', title: '雪原 · 道中前中期' }
+,      { time: 273, mapId: 'snow-open', summon: [3, 5], stage: 'late', title: '雪原 · 道中后期' }
+,                                  ].map(({ time, referenceTime = time, title, ...plan }) => ({
+      ...plan, id: `pith-${time}`, title: `Pith · ${title}`, source: `${pithVideo}?t=${referenceTime}`
+,      sourceLabel: `蒙太麟 · ${Math.floor(referenceTime / 60)}:${String(referenceTime % 60).padStart(2, '0')}`
 ,      squad: 'pith', referenceLabel: '视频截图 · 蒙太麟'
 ,      placements: pithPositions[time]?.map(([row, col, operator, direction]) => ({ row, col, operator, facing: direction }))
 ,    }))
 ,  ];
+  function mapPlans(map, squad) {
+    return plans.filter(plan => plan.mapId === map.id && (plan.squad === 'both' || (plan.squad || 'standard') === squad));
+  }
+
+  function resolvePlan(id) {
+    return plans.find(plan => plan.id === id) || plans.find(plan => plan.id === id.split('@')[0]);
+  }
+
   const byId = id => maps.find(map => map.id === id);
-  const name = map => map.file.replace('-', '－');
+  const name = (map, fallback = map.file.replace('-', '－')) => mapNames[map.id] || fallback;
   const thumbnail = map => 'map-thumbs/' + encodeURIComponent(map.file + '.webp');
   const text = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -932,7 +6736,7 @@ const TacticalMaps = (() => {
         <div class="map-region-grid">
           ${entries.map(map => `<button type="button" class="map-entry" data-seltype="map" data-selkey="${map.id}" aria-label="${name(map)}">
             <img src="${thumbnail(map)}" alt="" width="910" height="512">
-            <span>${map.file.split('-')[1]}</span>
+            <span>${name(map, map.file.split('-')[1])}</span>
           </button>`).join('')}
         </div>
       </section>`).join('');
@@ -957,20 +6761,29 @@ const TacticalMaps = (() => {
 ,    '?': { css: 'unknown', label: '地块未确认', symbol: '?' }
 ,  };
 
+  // The ground plane stays fixed. Rotate the direction before projecting it onto the ellipse.
+  function pieceGround(fill) {
+    return `<circle cx="48" cy="48" r="34" fill="${fill}" stroke="#fff" stroke-width="4"/>`;
+  }
+
+  function portraitGeometry(direction) {
+    const angle = { right: 0, down: 90, left: 180, up: 270 }[direction];
+    const ground = pieceGround('#354952');
+    // The arc, its flared shoulders and the tip form a single silhouette with a cut-out.
+    const overlay = Object.hasOwn(facing, direction) ? `<g transform="translate(48 48)"><g class="map-facing map-facing-${direction}" transform="rotate(${angle})">
+      <path fill="#ff9900" fill-rule="evenodd" d="M25.46 -25.46 A36 36 0 0 1 30.5 -19.13 C32.6 -15.6 32.7 -12.3 36.1 -9.1 L45.4 0 L36.1 9.1 C32.7 12.3 32.6 15.6 30.5 19.13 A36 36 0 0 1 25.46 25.46 L21.64 21.64 A30.6 30.6 0 0 0 21.64 -21.64 Z M36.2 -2.8 L39.6 0 L36.2 2.8 Z"/>
+    </g></g>` : '';
+    return { cx: 48, cy: 48, size: 64, imageSize: 78, ground, overlay };
+  }
+
   function unitPortrait(unit) {
-    const direction = facing[unit.facing];
-    return `<span class="map-unit-portrait">
+    const { cx, cy, size, imageSize, ground, overlay } = portraitGeometry(unit.facing);
+    const url = unit.operator === 'Pith' ? 'avatars/卫戍_Pith.png' : avatarUrl(unit.operator);
+    return `<svg class="map-unit-ground" viewBox="0 0 96 96" aria-hidden="true">${ground}</svg>
+    <span class="map-unit-portrait" style="left:${cx / 96 * 100}%;top:${cy / 96 * 100}%;width:${size / 96 * 100}%;--portrait-image:${imageSize / size * 100}%">
       <span class="map-unit-initial">${text(unit.operator.slice(0, 1))}</span>
-      <img src="${unit.operator === 'Pith' ? 'avatars/卫戍_Pith.png' : avatarUrl(unit.operator)}" alt="" loading="lazy" onerror="this.hidden=true">
-    </span>
-    <svg class="map-unit-ring" viewBox="0 0 100 100" aria-hidden="true">
-      <circle class="map-ring-inner" cx="50" cy="50" r="37.5" />
-      <circle class="map-ring-outer" cx="50" cy="50" r="41" />
-    </svg>
-    ${direction ? `<svg class="map-facing map-facing-${unit.facing}" viewBox="0 0 100 100" aria-hidden="true">
-      <path d="M 82 24.4 A 41 41 0 0 1 82 75.6" />
-      <polygon points="84,29 99,50 84,71" />
-    </svg>` : ''}`;
+      <img src="${text(url)}" alt="" loading="lazy" onerror="this.hidden=true">
+    </span><svg class="map-unit-ring" viewBox="0 0 96 96" aria-hidden="true">${overlay}</svg>`;
   }
 
   function unitLabel(unit, tile) {
@@ -978,9 +6791,31 @@ const TacticalMaps = (() => {
     return text(`${unit.operator}，第 ${unit.row} 行第 ${unit.col} 列${direction ? '，朝' + direction : '，朝向未确认'}${tile ? ' · ' + tile.label : ''}`);
   }
 
+  // Original glyphs have different transparent margins. Fit their visible tips inside the rim.
+  const covenantGlyphSizes = {
+    不屈: 44, 萨尔贡: 44, 阿戈尔: 48, 伊比利亚: 52, 助力: 52,
+    坚守: 60, 突袭: 60, 谢拉格: 60, 协防干员: 64, 炎: 64, 莱塔尼亚: 64, 迅捷: 64,
+    叙拉古: 68, 绝技: 68, 奥术: 72, 独行: 72, 调和: 72, 远见: 76, 奇迹: 76,
+    投资人: 80, 维多利亚: 80, 聚合: 80,
+  };
+
+  function covenantBadge(name) {
+    const fill = name === '灵巧' ? '#165957' : name === '聚合' ? '#ac5369' : '#294e62';
+    const ground = pieceGround(fill);
+    return { ground, imageSize: covenantGlyphSizes[name] || 56 };
+  }
+
+  function markerContent(label, direction) {
+    if (label !== '灵巧' && label !== '聚合') return text(label);
+    const { ground, imageSize } = covenantBadge(label);
+    const { overlay } = portraitGeometry(direction);
+    return `<span class="map-covenant-badge" style="--map-glyph-size:${imageSize / 96 * 100}%"><svg viewBox="0 0 96 96" aria-hidden="true">${ground}</svg>
+      <img src="cov-icons/${encodeURIComponent(label)}.webp" alt="${label}" onerror="this.hidden=true"><span>${label}</span>${overlay ? `<svg class="map-marker-ring" viewBox="0 0 96 96" aria-hidden="true">${overlay}</svg>` : ''}</span>`;
+  }
+
   function coordinateBoard(map, placements = [], side, markers = [], variant = 'normal', showGates = true) {
     const units = new Map(placements.map(unit => [`${unit.row},${unit.col}`, unit]));
-    const markerByCell = new Map(markers.map(marker => [`${marker.row},${marker.col}`, marker.label]));
+    const markerByCell = new Map(markers.map(marker => [`${marker.row},${marker.col}`, marker]));
     const tiles = terrain[map.id]?.[variant];
     const columns = Array.from({ length: map.cols }, (_, i) => `<span class="map-axis">${i + 1}</span>`).join('');
     const rows = map.points.map((_, r) => {
@@ -991,7 +6826,7 @@ const TacticalMaps = (() => {
         const code = tiles?.[r]?.[sourceCol];
         const tile = !showGates && (code === 'B' || code === 'R') ? null : landmarks[code] || landmarks['?'];
         const cell = tile ? `map-cell map-cell-${tile.css}` : 'map-cell';
-        if (marker) return `<span class="${cell} map-marker" title="${text(marker)}${tile ? ' · ' + tile.label : ''}">${text(marker)}</span>`;
+        if (marker) return `<span class="${cell} map-marker" title="${text(marker.label)}${facing[marker.facing] ? '，朝' + facing[marker.facing] : ''}${tile ? ' · ' + tile.label : ''}">${markerContent(marker.label, marker.facing)}</span>`;
         if (!unit) return tile ? `<span class="${cell}" title="${tile.label}">${tile.symbol || ''}</span>` : '<span class="map-cell"></span>';
         return `<span class="${cell} map-unit" title="${unitLabel(unit, tile)}">${unitPortrait(unit)}</span>`;
       }).join('');
@@ -1029,9 +6864,9 @@ const TacticalMaps = (() => {
     const units = placements.map(unit => {
       const { row, col } = unit;
       const code = tiles[row - 1][col - 1];
-      return `<span class="map-unit" data-row="${row}" data-col="${col}" title="${unitLabel(unit, landmarks[code])}" style="${art.position(row, col)}">${unitPortrait(unit)}</span>`;
+      return `<span class="map-unit" data-row="${row}" data-col="${col}" title="${unitLabel(unit, landmarks[code])}" style="${art.position(row, col)}">${unitPortrait(unit)}${unit.slot ? `<b class="map-unit-index">${text(unit.slot)}</b>` : ''}</span>`;
     }).join('');
-    const labels = markers.map(({ row, col, label }) => `<span class="map-marker" data-row="${row}" data-col="${col}" style="${art.position(row, col)}">${text(label)}</span>`).join('');
+    const labels = markers.map(({ row, col, label, slot, facing: direction }) => `<span class="map-marker" data-row="${row}" data-col="${col}" title="${text(label)}${facing[direction] ? '，朝' + facing[direction] : ''}" style="${art.position(row, col)}">${markerContent(label, direction)}${slot ? `<b class="map-unit-index">${text(slot)}</b>` : ''}</span>`).join('');
     const summonMark = summon ? `<span class="map-unit map-summon" title="${SUMMON_TITLE}" style="${art.position(summon[0], summon[1])}">${SUMMON_EMBLEM}</span>` : '';
     return `<div class="map-redraw">
       <div class="map-redraw-stage" aria-hidden="true">
@@ -1043,18 +6878,20 @@ const TacticalMaps = (() => {
   }
 
   function referenceAsset(plan) {
-    return 'aegir-references/' + plan.id + (plan.id.startsWith('boss-') ? '.webp' : '.jpg');
+    if (plan.reference) return 'aegir-references/' + plan.reference;
+    const id = plan.id.split('@')[0];
+    return 'aegir-references/' + id + (id.startsWith('boss-') ? '.webp' : '.jpg');
   }
 
   function referenceType(plan) {
     if (plan.referenceLabel) return plan.referenceLabel;
     if (plan.id.startsWith('opus-')) return '图文原图 · 逍遥闲庭';
     if (plan.id.startsWith('video-')) return '视频截图 · 总之就是个NPC';
-    return '评论长图裁切 · 反物质象姆';
+    return '作者评论配图 · 反物质象姆';
   }
 
   function sourceLinks(plan) {
-    return `<a class="article-source" href="${text(plan.source)}" target="_blank" rel="noopener noreferrer">${text(plan.sourceLabel)} ↗</a>${plan.videoTime ? `<a class="article-source" href="${primaryVideo}?t=${plan.videoTime}" target="_blank" rel="noopener noreferrer">视频定位 ${Math.floor(plan.videoTime / 60)}:${String(plan.videoTime % 60).padStart(2, '0')} ↗</a>` : ''}`;
+    return `<a class="article-source" href="${text(plan.source)}" target="_blank" rel="noopener noreferrer">${text(plan.sourceLabel)} ↗</a>${plan.videoTime ? `<a class="article-source" href="${plan.videoSource || primaryVideo}?t=${plan.videoTime}" target="_blank" rel="noopener noreferrer">视频定位 ${Math.floor(plan.videoTime / 60)}:${String(plan.videoTime % 60).padStart(2, '0')} ↗</a>` : ''}`;
   }
 
   function referenceFigure(map, showGates = true) {
@@ -1088,7 +6925,7 @@ const TacticalMaps = (() => {
       <summary>查看${isBoss ? ' Boss' : '常规'}场地原图</summary>
       <figure>
         <img src="${refSrc}" alt="${name(map)}${isBoss ? ' Boss' : '常规'}场地参考图" width="910" height="512" loading="lazy">
-        <figcaption>PRTS 战场 ${terrain[map.id].field.split('-')[0]} · 场地 ${isBoss ? '3' : terrain[map.id].field.split('-')[1]}${field.side === 'right' ? '。原图为蓝门在左的版本，上方坐标图按右侧视角绘制。' : ''}</figcaption>
+        <figcaption>PRTS 战场 ${terrain[map.id].field.split('-')[0]} · 场地 ${isBoss ? '3' : terrain[map.id].field.split('-')[1]}${field.side === 'right' ? '。原图为蓝门在左的版本，上方坐标图为蓝门在右的镜像。' : ''}</figcaption>
       </figure>
     </details>`;
   }
@@ -1125,28 +6962,50 @@ const TacticalMaps = (() => {
 ,      side: plan.side === 'right' ? undefined : 'right'
 ,      placements: plan.placements?.map(flip)
 ,      summon: plan.summon ? [plan.summon[0], map.cols + 1 - plan.summon[1]] : null
-,      markers: plan.markers?.map(unit => ({ ...unit, col: map.cols + 1 - unit.col }))
+,      markers: plan.markers?.map(flip)
 ,    };
+  }
+
+  function formulaFormation(plan) {
+    const occupied = [...plan.placements, ...(plan.markers || []), ...(plan.summon ? [{ row: plan.summon[0], col: plan.summon[1] }] : [])];
+    const minRow = Math.min(...occupied.map(unit => unit.row));
+    const minCol = Math.min(...occupied.map(unit => unit.col));
+    const rows = Math.max(...occupied.map(unit => unit.row)) - minRow + 1;
+    const cols = Math.max(...occupied.map(unit => unit.col)) - minCol + 1;
+    const position = (row, col) => 'left:' + (col - minCol + .5) / cols * 100 + '%;top:' + (row - minRow + .5) / rows * 100 + '%';
+    const units = plan.placements.map(unit => `<span class="map-unit" data-row="${unit.row}" data-col="${unit.col}" title="${unitLabel(unit)}" style="${position(unit.row, unit.col)}">${unitPortrait(unit)}${unit.slot ? `<b class="map-unit-index">${text(unit.slot)}</b>` : ''}</span>`).join('');
+    const markers = (plan.markers || []).map(marker => `<span class="map-marker" data-row="${marker.row}" data-col="${marker.col}" title="${text(marker.label)}${facing[marker.facing] ? '，朝' + facing[marker.facing] : ''}" style="${position(marker.row, marker.col)}">${markerContent(marker.label, marker.facing)}${marker.slot ? `<b class="map-unit-index">${text(marker.slot)}</b>` : ''}</span>`).join('');
+    const summon = plan.summon ? `<span class="map-unit map-summon" title="${SUMMON_TITLE}" style="${position(...plan.summon)}">${SUMMON_EMBLEM}</span>` : '';
+    return `<div class="map-formula" style="--formula-cols:${cols};aspect-ratio:${cols}/${rows}"><div class="map-operator-layer">${units}${markers}${summon}</div></div>`;
+  }
+
+  function displayPlanTitle(plan) {
+    const parts = plan.title.split(' · ');
+    if (parts[0] === 'Pith') parts.shift();
+    return parts.length > 1 ? parts.slice(1).join(' · ') : parts[0];
   }
 
   function planCard(map, plan, mirrored = false) {
     const indexed = !plan.placements?.length;
     const variant = boardVariant(plan);
     const view = mirrored ? mirroredView(map, plan) : plan;
-    const placements = indexed ? '' : `<figure>${desertBoard(map, variant, { ...view, showLegend: false })}<figcaption>
-      <ul>${view.placements.map(p => `<li>${text(p.operator)} · 第 ${p.row} 行第 ${p.col} 列 · ${p.facing ? '朝' + facing[p.facing] : '朝向未确认'}</li>`).join('')}${(view.markers || []).map(marker => `<li>${text(marker.label)} · 第 ${marker.row} 行第 ${marker.col} 列</li>`).join('')}</ul>
+    const isFormula = map.id === 'formula';
+    const placements = indexed ? '' : `<figure>${isFormula ? formulaFormation(view) : desertBoard(map, variant, { ...view, showLegend: false })}<figcaption>
+      <ul>${view.placements.map(p => `<li>${p.slot ? text(p.slot) + ' ' : ''}${text(p.operator)} · 第 ${p.row} 行第 ${p.col} 列 · ${p.facing ? '朝' + facing[p.facing] : '朝向未确认'}</li>`).join('')}${(view.markers || []).map(marker => `<li>${marker.slot ? text(marker.slot) + ' ' : ''}${text(marker.label)} · 第 ${marker.row} 行第 ${marker.col} 列${facing[marker.facing] ? ' · 朝' + facing[marker.facing] : ''}</li>`).join('')}</ul>
     </figcaption></figure>`;
+    const notes = plan.notes || (plan.note ? [plan.note] : []);
+    const authorNotes = notes.length ? `<aside class="map-plan-notes" aria-label="备注"><h6>备注</h6><ul>${notes.map(note => `<li>${text(note)}</li>`).join('')}</ul></aside>` : '';
+    const content = `<div class="map-plan-content${isFormula ? ' map-plan-formula' : ''}">${placements}${authorNotes}</div>`;
     const bosses = plan.bosses?.map(text).join(' / ') || '';
     const mirrorable = plan.stage === 'large' && !indexed;
-    const badge = indexed ? `<span>${plan.referenceLabel ? '原图站位' : '待转录'}</span>` : '';
+    const badge = indexed ? `<span>${plan.referenceLabel ? '原图站位' : '暂无坐标图'}</span>` : '';
     const mirrorButton = mirrorable ? `<button type="button" class="map-mirror" data-plan-mirror="${plan.id}" aria-pressed="${mirrored}">${mirrored ? '还原' : '镜像'}</button>` : '';
     return `<section class="map-plan" data-plan-id="${plan.id}">
       ${bosses || indexed || mirrorable ? `<div class="map-plan-head"><span>${bosses}</span><span class="map-plan-head-tools">${badge}${mirrorButton}</span></div>` : ''}
-      <h4>${text(plan.title)}</h4>${placements}
+      <h5>${text(displayPlanTitle(plan))}</h5>${content}
       ${mirrored ? '<p class="map-help">镜像视图：大型 Boss 左右完全镜像，站位与地图已同步翻转。</p>' : ''}
-      ${plan.side === 'right' && !indexed && !mirrored ? '<p class="map-help">右侧方案的行列和朝向按原图读取。</p>' : ''}
-      ${plan.note ? `<p>${text(plan.note)}</p>` : ''}
-      ${indexed && !plan.referenceLabel ? '<p class="map-help">已定位参考画面，可打开原图核对干员格位与朝向。</p>' : ''}
+      ${plan.side === 'right' && !indexed && !mirrored ? '<p class="map-help">右侧方案的行列从当前视图左上角起算。</p>' : ''}
+      ${indexed && !plan.referenceLabel ? '<p class="map-help">可打开原图查看干员格位与朝向。</p>' : ''}
       <div class="map-plan-actions">
         <button type="button" class="map-open-reference" data-map-reference="${plan.id}" aria-haspopup="dialog">查看原图</button>
         <span>${referenceType(plan)}</span>
@@ -1218,7 +7077,7 @@ const TacticalMaps = (() => {
     }
   }
 
-  const aegirStore = aegirLoadStore();
+  const aegirStore = typeof window === 'undefined' ? aegirDefaultStore() : aegirLoadStore();
   function aegirSaveStore() {
     try { localStorage.setItem(AEGIR_STORE_KEY, JSON.stringify(aegirStore)); } catch { /* 隐私模式下忽略 */ }
   }
@@ -1592,7 +7451,7 @@ const TacticalMaps = (() => {
       drawerClosing = false;
       hpOpener = opener || null;
       if (planId) {
-        const base = plans.find(item => item.id === planId.split('@')[0]);
+        const base = resolvePlan(planId);
         currentOps = new Set(base && base.placements ? base.placements.map(unit => unit.operator) : []);
       } else {
         currentOps = new Set();
@@ -1710,25 +7569,18 @@ const TacticalMaps = (() => {
   function mountReferenceViewer(container) {
     container.insertAdjacentHTML('beforeend', `<dialog class="map-image-dialog" aria-labelledby="aegir-image-title">
       <header><h3 id="aegir-image-title"></h3><button type="button" class="map-open-reference" data-image-close autofocus>关闭</button></header>
-      <div class="map-image-stage" tabindex="0" aria-label="参考图区域"><img alt="" hidden><p role="status" hidden>本地参考图不可用，可以从下方来源查看。</p></div>
-      <footer><div class="map-plan-sources"></div><button type="button" class="map-open-reference" data-image-zoom hidden>原尺寸</button></footer>
+      <div class="map-image-stage" tabindex="0" aria-label="参考图区域"><img alt="" hidden><p role="status" hidden>参考图未能加载，请打开下方来源查看。</p></div>
+      <footer><div class="map-plan-sources"></div></footer>
     </dialog>`);
     const dialog = container.querySelector('.map-image-dialog');
     const stage = dialog.querySelector('.map-image-stage');
     const image = stage.querySelector('img');
     const unavailable = stage.querySelector('p');
-    const zoom = dialog.querySelector('[data-image-zoom]');
     let opener;
     image.addEventListener('load', () => {
       image.hidden = false;
-      zoom.hidden = false;
     });
     image.addEventListener('error', () => { unavailable.hidden = false; });
-    zoom.addEventListener('click', () => {
-      const expanded = stage.classList.toggle('map-image-full');
-      zoom.textContent = expanded ? '适应窗口' : '原尺寸';
-      zoom.setAttribute('aria-pressed', String(expanded));
-    });
     dialog.querySelector('[data-image-close]').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
@@ -1742,7 +7594,7 @@ const TacticalMaps = (() => {
     container.addEventListener('click', event => {
       const button = event.target.closest('[data-map-reference]');
       if (!button) return;
-      const plan = plans.find(item => item.id === button.dataset.mapReference);
+      const plan = resolvePlan(button.dataset.mapReference);
       if (!plan) return;
       opener = button;
       dialog.querySelector('h3').textContent = plan.title;
@@ -1750,10 +7602,6 @@ const TacticalMaps = (() => {
       image.alt = `${plan.title}参考图（${referenceType(plan)}）`;
       image.hidden = true;
       unavailable.hidden = true;
-      zoom.hidden = true;
-      stage.classList.remove('map-image-full');
-      zoom.textContent = '原尺寸';
-      zoom.setAttribute('aria-pressed', 'false');
       dialog.showModal();
       image.src = referenceAsset(plan);
     });
@@ -1771,12 +7619,19 @@ const TacticalMaps = (() => {
     container.querySelector('#aegir-hp-open').addEventListener('click', hpPanel.toggle);
     const results = container.querySelector('#aegir-results');
     const summary = container.querySelector('#aegir-result-count');
+    const mapTitle = container.querySelector('#aegir-map-title');
     const reference = container.querySelector('#aegir-map-reference');
     const mirroredPlans = new Set();
     let selectedMapId = maps[0].id;
     let previousMapId;
-    mapChoice.insertAdjacentHTML('beforeend', '<span class="map-switch-thumb" aria-hidden="true"></span>' + maps.filter(map => map.id !== 'desert-tutorial').map((map, index) =>
-      `<button type="button" class="map-switch-opt" data-map-choice="${map.id}" aria-pressed="${index === 0}">${text(mapShortNames[map.id] || name(map))}</button>`).join(''));
+    mapChoice.insertAdjacentHTML('beforeend', '<span class="map-switch-thumb" aria-hidden="true"></span>' + maps.filter(map => map.id !== 'desert-tutorial').map((map, index) => {
+      const fullName = text(name(map));
+      const shortName = mobileSwitchNames[map.id];
+      const label = shortName
+        ? `<span class="map-switch-full">${fullName}</span><span class="map-switch-short">${text(shortName)}</span>`
+        : fullName;
+      return `<button type="button" class="map-switch-opt" data-map-choice="${map.id}" aria-pressed="${index === 0}" title="${fullName}" aria-label="${fullName}">${label}</button>`;
+    }).join(''));
     const mapThumb = mapChoice.querySelector('.map-switch-thumb');
     let mapThumbPositioned = false;
     const positionMapThumb = () => {
@@ -1806,43 +7661,34 @@ const TacticalMaps = (() => {
     function update() {
       const map = byId(selectedMapId);
       const squad = squadSwitch.getAttribute('aria-checked') === 'true' ? 'pith' : 'standard';
-      const matches = plans.filter(plan => plan.mapId === map.id && (plan.squad || 'standard') === squad);
+      const matches = mapPlans(map, squad);
       if (map.id !== previousMapId) {
         reference.open = false;
+        reference.hidden = map.id === 'formula';
         reference.querySelector('div').innerHTML = map.id === 'formula'
-          ? '<p class="map-help">基本公式画在空白格位上，不对应实际场地；灵巧位画在蓝门一侧，随地图调整。</p>'
+          ? ''
           : (map.id.startsWith('desert-') ? landmarkLegend(map, false) : SeasonalMapArt.legend(false, terrain[map.id].normal, map.id, false)) + referenceFigure(map, false);
         previousMapId = map.id;
       }
+      mapTitle.textContent = name(map);
       let count = 0;
-      const stageTitles = map.id === 'formula' ? { early: '基础公式', large: 'Boss 对策公式' } : stages;
-      results.innerHTML = Object.entries(stageTitles).map(([stage, title]) => {
-        const shown = matches.filter(plan => plan.stage === stage && !plan.trailing);
+      const stageTitles = map.id === 'formula' ? { large: '大型 BOSS · 基础公式', small: '小型 BOSS · 半公式' } : stages;
+      const renderStage = stage => {
+        const title = stageTitles[stage];
+        const shown = matches.filter(plan => plan.stage === stage);
         let notice = '';
-        if (stage === 'small' && shown.length) {
-          const route = '大部分小 Boss 是左上右下的对应关系：左侧通常从上路到蓝门，右侧从下路到蓝门，再走另一路返回，并不是左右镜像；矩兽特殊，左右完全一样。具体转弯随地图而异。';
-          notice = `${route} <a href="${bossRouteVideo}?t=18" target="_blank" rel="noopener noreferrer">查看路线 ↗</a>`;
-        }
-        if (!shown.length) notice = '还没有收录该阶段的站位。';
+        if (map.id === 'formula') notice = stage === 'large'
+          ? '大体型 BOSS 的落点见各地图对应对策；编号对应图旁备注。'
+          : '小型 BOSS 按路线和地图分别处理；请查看各地图的左右摆法。';
+        if (!shown.length) notice = squad === 'pith' && mapPlans(map, 'standard').some(plan => plan.stage === stage)
+          ? '这类站位收录在「泛用阿戈尔」，请切换分队查看。'
+          : `还没有收录「${name(map)}」的${title}站位。`;
         count += shown.length;
-        return `<section class="map-stage" data-stage="${stage}"><h3>${title}</h3>${notice ? `<p class="map-help">${notice}</p>` : ''}${shown.map(plan => planCard(map, plan, mirroredPlans.has(plan.id))).join('')}</section>`;
-      }).join('');
-      let trailingHtml = '';
-      if (map.id === 'palace-module') {
-        const own = matches.filter(plan => plan.trailing);
-        if (own.length) {
-          count += own.length;
-          trailingHtml = `<section class="map-stage" data-stage="trailing"><h3>本图专用 · Boss 对策</h3><p class="map-help">这张图无法套用公式，以下为作者针对各 Boss 的专用摆法。</p>${own.map(plan => planCard(map, plan, mirroredPlans.has(plan.id))).join('')}</section>`;
-        }
-      } else if (map.id !== 'formula') {
-        const variants = plans.filter(plan => plan.mapId === 'formula' && plan.id !== 'formula-base');
-        if (variants.length) {
-          count += variants.length;
-          const clones = variants.map(variant => ({ ...variant, id: variant.id + '@' + map.id }));
-          trailingHtml = `<section class="map-stage" data-stage="trailing"><h3>通用公式变体</h3><p class="map-help">基本公式中的 Boss 对策变体（空白格位示意），套用到本图时按地形与蓝门侧自行微调。</p>${clones.map(plan => planCard(map, plan, mirroredPlans.has(plan.id))).join('')}</section>`;
-        }
-      }
-      results.innerHTML += trailingHtml;
+        return `<section class="map-stage" data-stage="${stage}"><h4>${title}</h4>${notice ? `<p class="map-help">${notice}</p>` : ''}${shown.map(plan => planCard(map, plan, mirroredPlans.has(plan.id))).join('')}</section>`;
+      };
+      const groups = map.id === 'formula' ? [['boss', 'BOSS 战', ['large', 'small']]]
+        : [['road', '道中', ['early', 'late']], ['boss', 'BOSS 战', ['large', 'small']]];
+      results.innerHTML = groups.map(([id, title, entries]) => `<section class="map-battle-group" data-battle="${id}"><h3>${title}</h3>${entries.map(renderStage).join('')}</section>`).join('');
       summary.textContent = count ? `${count} 套站位` : '当前没有可查看的站位。';
     }
     container.querySelector('.map-filters').addEventListener('click', event => {
@@ -1862,7 +7708,7 @@ const TacticalMaps = (() => {
       const button = event.target.closest('[data-plan-mirror]');
       if (!button) return;
       const rawId = button.dataset.planMirror;
-      const base = plans.find(item => item.id === rawId || item.id === rawId.split('@')[0]);
+      const base = resolvePlan(rawId);
       if (!base) return;
       const plan = rawId.includes('@') ? { ...base, id: rawId } : base;
       if (!mirroredPlans.delete(rawId)) mirroredPlans.add(rawId);
@@ -1878,5 +7724,10 @@ const TacticalMaps = (() => {
     update();
   }
 
-  return { byId, name, renderList, detail, switchArchiveField, mountArticle, aegirHp: { ops: AEGIR_OPS, training: AEGIR_TRAINING, calc: aegirCalc, tempLayers: aegirTempLayers } };
+  const editorMaps = () => maps.map(map => ({ id: map.id, name: name(map) }));
+  const editorTerrain = (mapId, variant) => terrain[mapId]?.[variant]?.slice();
+
+  return { portraitGeometry, covenantBadge, editorMaps, editorTerrain, byId, name, renderList, detail, switchArchiveField, mountArticle, aegirHp: { ops: AEGIR_OPS, training: AEGIR_TRAINING, calc: aegirCalc, tempLayers: aegirTempLayers } };
 })();
+
+if (typeof module !== 'undefined' && module.exports) module.exports = TacticalMaps;

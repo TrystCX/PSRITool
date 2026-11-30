@@ -2856,8 +2856,13 @@
     .mobile-nav-sub.active { color: var(--accent-glow); border-left: 2px solid var(--accent); }
     .mobile-detail-open { display: none; }
     .detail-panel { position: fixed; z-index: 201; left: 0; right: 0; bottom: 0; width: 100%; height: calc(100vh - 12px - env(safe-area-inset-top)); height: calc(100dvh - 12px - env(safe-area-inset-top)); max-height: none; background: transparent; border-top-color: transparent; border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.35); transform: translateY(calc(100% - 46px - env(safe-area-inset-bottom))); visibility: visible; transition: transform .25s ease; }
-    /* 收起时把手半透明并模糊背后的页面，作为抽屉入口且不遮挡内容 */
-    body:not(.mobile-detail-expanded) .mobile-detail-handle { height: calc(46px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; background: rgba(28, 41, 46, .72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    body:not(.mobile-detail-expanded) .detail-panel { border-color: transparent; box-shadow: 0 -3px 14px rgba(9, 17, 20, .16); }
+    body:not(.mobile-detail-expanded) .mobile-detail-handle {
+      height: calc(46px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box;
+      color: var(--text); background: linear-gradient(180deg, rgba(48, 66, 70, .82), rgba(25, 39, 44, .89));
+      box-shadow: inset 0 1px rgba(221, 241, 237, .18);
+      -webkit-backdrop-filter: blur(18px) saturate(120%); backdrop-filter: blur(18px) saturate(120%);
+    }
     body.mobile-detail-expanded .detail-panel { transform: translateY(0); visibility: visible; }
     .mobile-detail-handle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; flex-shrink: 0; height: 46px; border: 0; background: var(--bg-card); color: var(--text-dim); font-family: inherit; font-weight: 600; font-size: 11px; cursor: grab; touch-action: none; }
     .mobile-detail-handle::before { display: none; }
@@ -3491,8 +3496,8 @@
           <span class="article-cover"><img src="article-covers/aegir-positioning.webp" alt="" width="1600" height="900"></span>
           <span class="article-card-body">
             <span class="article-category">阵容站位</span>
-            <strong>阿格尔站位一图流</strong>
-            <span>先看基本公式，再按地图和分队查站位。</span>
+            <strong>阿戈尔站位一图流</strong>
+            <span>按地图、分队和战斗阶段查站位。</span>
           </span>
         </button>
         <button class="article-card" type="button" data-open-article="gladiia-strategy">
@@ -3541,8 +3546,8 @@
       <article id="aegir-positioning" class="guide-article" hidden>
         <div class="article-masthead">
           <p class="article-category">阵容站位</p>
-          <h2 tabindex="-1">阿格尔站位一图流</h2>
-          <p>默认展示不分地图的基本公式；选地图和分队查具体摆法，可套用公式的地图底部附通用 Boss 对策变体。站位图中的白色圆纹是浊心斯卡蒂的召唤物。</p>
+          <h2 tabindex="-1">阿戈尔站位一图流</h2>
+          <p>按地图、分队和战斗阶段查站位；基本公式分大体型 Boss 与小体型 Boss。白色圆纹代表浊心斯卡蒂的召唤物。</p>
         </div>
         <section class="article-section" aria-label="查站位">
           <div class="map-filters">
@@ -3554,6 +3559,7 @@
             </button>
             <button type="button" id="aegir-hp-open" class="map-open-reference" aria-haspopup="dialog">血量计算器</button>
           </div>
+          <h2 id="aegir-map-title" class="map-selected-title">基本公式</h2>
           <details class="map-reference-toggle" id="aegir-map-reference">
             <summary>查看地图参考与坐标</summary>
             <div></div>
@@ -3567,10 +3573,11 @@
             <li><a href="https://www.bilibili.com/video/BV1F9s36AEUe/" target="_blank" rel="noopener noreferrer">总之就是个NPC｜阿戈尔摆法一图流</a></li>
             <li><a href="https://www.bilibili.com/opus/1270745157787975716" target="_blank" rel="noopener noreferrer">逍遥闲庭｜阿戈尔摆法图文合集</a></li>
             <li><a href="https://www.bilibili.com/video/BV1haWq6JEPZ/?p=1" target="_blank" rel="noopener noreferrer">反物质象姆｜大体型 Boss 站位解析</a></li>
+              <li><a href="https://www.bilibili.com/video/BV1vZsE6kEtw/" target="_blank" rel="noopener noreferrer">反物质象姆｜小体型 Boss 半公式化站位</a></li>
             <li><a href="https://www.bilibili.com/video/BV1EusT62EpD/" target="_blank" rel="noopener noreferrer">蒙太麟｜Pith 阿戈尔站位教学</a></li>
             <li><a href="https://www.bilibili.com/video/BV1U7sG61EVc/" target="_blank" rel="noopener noreferrer">里雪りあ｜人型 Boss 行动路线</a></li>
           </ul>
-          <p class="article-evidence">适用范围为来源所示的「规程」版本。Pith 坐标图是视频转录，未标箭头的格位朝向未确认。通用参考不等于已经针对所选 Boss 验证。</p>
+          <p class="article-evidence">适用来源所示的「规程」版本。Boss 站位来源：反物质象姆的视频及评论配图。通用公式的地图适用范围以作者明确说明为依据；标为“通用公式原图”的图片并非本地图实景，落点参照本地图基础摆法。未标箭头的位置朝向未确认，通用参考不代表已针对所选 Boss 验证。</p>
           <button class="article-back" type="button" data-open-article="gladiia-strategy">继续阅读：歌蕾蒂娅「猎人战法」 <span aria-hidden="true">›</span></button>
         </section>
       </article>
@@ -3641,7 +3648,7 @@
         </section>
         <section class="article-section" id="gladiia-rounds" tabindex="-1" aria-labelledby="gladiia-rounds-heading">
           <h3 id="gladiia-rounds-heading">升本时间线</h3>
-          <p>前面有战力才有余地连升。下面是原片的理想路线和延后一轮的分支，不是必须照做的回合表。</p>
+          <p>战力足够时可连续升本；下表列出视频中的理想节奏与延后一轮的分支，按资金、来牌和守线情况调整。</p>
           <ol class="guide-feature-flow">
             <li><span class="guide-feature-mark">第 1–3 回合</span><strong>留在一本</strong>先抓当轮战力，能摸到阿戈尔更好。理想例从悬赏拿到 2 资金。</li>
             <li><span class="guide-feature-mark">第 4 回合</span><strong>理想情况连升到三本</strong>资金够再连升；原片理想例用一张过渡牌或额外资金周转。</li>
@@ -3655,7 +3662,7 @@
           <ul class="article-steps">
             <li><strong>四本找牌。</strong> 歌蕾蒂娅的初始生命为 23。调度中心 4 级启用策略；花 1 资金取得一名等阶不高于当前调度中心的阿戈尔。</li>
             <li><strong>六个异名改为换人。</strong> 场上有六名不同的阿戈尔时，策略卡描述改为前三名首次被击倒的阿戈尔触发替换。卡面写从整备区最右侧的合格候补开始选，候补必须能落原格；右侧 Boss 的摆法见下一节。</li>
-            <li><strong>先留候补，再凑六人。</strong> 原片示例用鱼1、鱼2、鱼3做被吃位，分别让鱼4、克莱门莎、鱼5接手；需要双浊心斯卡蒂时，中间候补可改成浊心斯卡蒂。这套板书假设三名被吃位都倒下，没有精锐斯卡蒂占位。</li>
+            <li><strong>先留候补，再凑六人。</strong> 原片示例用鱼1、鱼2、鱼3做被吃位，分别让鱼4、克莱门莎、鱼5接手；需要双浊心斯卡蒂时，中间候补可改成浊心斯卡蒂。该方案适用于三名被吃位均倒下、且没有精锐斯卡蒂占位的情况。</li>
           </ul>
           <p><a href="https://www.bilibili.com/video/BV1MjyLzXEWf/?t=360" target="_blank" rel="noopener noreferrer">06:00 · 策略卡</a> · <a href="https://www.bilibili.com/video/BV1MjyLzXEWf/?t=416" target="_blank" rel="noopener noreferrer">06:56 · 三个替补的对应关系</a></p>
         </section>
@@ -3715,7 +3722,7 @@
         <section class="article-section article-references">
           <h3>来源与适用范围</h3>
           <p><a href="https://www.bilibili.com/video/BV1MjyLzXEWf/" target="_blank" rel="noopener noreferrer">御守蜃钐｜灵巧阿戈尔攻略</a></p>
-          <p class="article-evidence">按 2026 年 11 月 22 日上传视频的板书和片内字幕整理。两种吃法、替补和镜像核对的是作者展示的方案；原片不是完整对局实测，不能由此确认所有地图或 Boss 的效果。</p>
+          <p class="article-evidence">来源视频上传于 2026 年 11 月 22 日。双吃、环吃、替补与镜像均为作者展示的方案；视频未提供完整对局实测，其他地图或 Boss 的效果未验证。</p>
         </section>
       </article>
 
@@ -3754,14 +3761,14 @@
             <li class="glance-step"><span class="glance-round">第 3 回合</span><div><strong>买 3 张</strong><p>合精锐，按战力接悬赏；赏金分支见下。</p></div></li>
             <li class="glance-step"><span class="glance-round">第 4 回合</span><div><strong>2 本 → 买 3 张</strong><p>三元赏金另有加速分支。</p></div></li>
             <li class="glance-step"><span class="glance-round">第 5 回合</span><div><strong>升 3 本</strong><p>保住已经成形的防线。</p></div></li>
-            <li class="glance-step"><span class="glance-round">第 6 回合</span><div><strong>凑 1 元 → 4 本</strong><p>板书的默认进度。</p></div></li>
+            <li class="glance-step"><span class="glance-round">第 6 回合</span><div><strong>凑 1 元 → 4 本</strong><p>默认升本节奏。</p></div></li>
           </ol>
           <ul class="glance-check" aria-label="升五本、升六本判断">
             <li><strong>有奶，或已开聚合</strong><span>先确认下一波有人能保住接敌位。</span></li>
             <li><strong>并且已开三阿戈尔</strong><span>四本不用硬搜六阿戈尔。</span></li>
             <li><strong>升五本 → 视情况升六本</strong><span>有对子先借合精锐的奖励找六阶；用完还缺核心，钱和场面允许再上六。</span></li>
           </ul>
-          <p><span class="guide-feature-mark">第 3 回合 · 赏金</span> 先看能否接住怪。2 元赏金拿到、且队友没有漏掉赏金时，可按默认节奏走；作者实讲第 4 回合时也演示了先买再升的顺序。3 元赏金分支可以在第 4 回合连升两本，但要先检查上下两路，不要只看手里的钱。没拿到赏金也不必硬追进度，先把能合的牌和当前防线补齐。</p>
+          <p><span class="guide-feature-mark">第 3 回合 · 赏金</span> 先看能否接住怪。2 元赏金拿到、且队友没有漏掉赏金时，可按默认节奏走；视频第 4 回合示例也有先买再升的顺序。3 元赏金分支可以在第 4 回合连升两本，但要先检查上下两路，不要只看手里的钱。没拿到赏金也不必硬追进度，先把能合的牌和当前防线补齐。</p>
           <p><span class="guide-feature-mark">第 8 回合 · 视频样例</span> 终极模拟画面显示五本、24 血和六阶候选；这个结果取决于来牌和赏金，不是升本的保证。</p>
           <p><a href="https://www.bilibili.com/video/BV17ysA6TEay/?t=61">01:01 · 前六回合板书</a> · <a href="https://www.bilibili.com/video/BV17ysA6TEay/?t=254">04:14 · 赏金分支</a> · <a href="https://www.bilibili.com/video/BV17ysA6TEay/?t=306">05:06 · 第八回合画面</a> · <a href="https://www.bilibili.com/video/BV17ysA6TEay/?t=342">05:42 · 升五、升六板书</a></p>
         </section>
@@ -3827,7 +3834,7 @@
 
         <section class="article-section article-references">
           <h3>来源与验证范围</h3>
-          <p><a href="https://www.bilibili.com/video/BV17ysA6TEay/">慵懒の十三｜Pith 阿戈尔道中运营与关底换阵</a>。本文按视频板书、画面和内嵌对白整理；速查图为 HTML 重绘。实战片段来自所示对局，不代表其他地图、来牌或难度下的结果。</p>
+          <p><a href="https://www.bilibili.com/video/BV17ysA6TEay/">慵懒の十三｜Pith 阿戈尔道中运营与关底换阵</a>。升本、道中站位与关底换阵适用视频所示对局；其他地图、来牌或难度下的效果未验证。</p>
         </section>
       </article>
 
@@ -3961,7 +3968,7 @@
 
         <section class="article-section article-references" aria-labelledby="card-pool-sources">
           <h3 id="card-pool-sources" tabindex="-1">来源与限制</h3>
-          <p>本文适用于黑蓑影卫攻略组 2026 年 11 月 24 日发布的《<a href="https://www.bilibili.com/video/BV1QV1czHE9o/">23w次刷新，告诉你卫戍协议到底会不会卡队友牌？</a>》所测的当期玩法。库存上限来自当期观测；找牌次数和成本是特定条件下的估计，未独立复算，不适用于任意阵容或改版后的规则。</p>
+          <p>适用于黑蓑影卫攻略组 2026 年 11 月 24 日发布的《<a href="https://www.bilibili.com/video/BV1QV1czHE9o/">23w次刷新，告诉你卫戍协议到底会不会卡队友牌？</a>》所测的当期玩法。库存上限来自当期观测；找牌次数和成本是特定条件下的估计，未独立复算，不适用于任意阵容或改版后的规则。</p>
         </section>
       </article>
 
@@ -3974,8 +3981,8 @@
 
         <section class="article-section glance" id="kunkun-glance" aria-labelledby="kunkun-summary">
           <p class="article-category">一图速览</p>
-          <h3 id="kunkun-summary">先记住这五件事</h3>
-          <p class="article-summary-lead">这不是“让昆昆打输出”的阵容。昆昆负责更早碰到六本牌，阿戈尔负责前期底盘；阵容真正成型后，输出交给克莱门莎。</p>
+          <h3 id="kunkun-summary">升本与成型目标</h3>
+          <p class="article-summary-lead">昆图斯负责更早碰到六本牌，阿戈尔负责前期战力；阵容成型后，输出交给克莱门莎。</p>
           <div class="glance-strip">
             <div class="glance-stat"><b>选昆图斯</b><span>前提 · 阿戈尔未被 Ban</span></div>
             <div class="glance-stat"><b>2 / 4 / 6 / 9 / 10 回合</b><span>升本骨架</span></div>
@@ -4000,12 +4007,12 @@
             <span class="article-flow-arrow" aria-hidden="true">→</span>
             <div><strong>阿戈尔接战力</strong><span>六本家后再补聚合、助力、坚守</span></div>
           </div>
-          <figcaption>作者的核心解释：昆昆的上限，来自把阿戈尔最缺的高本牌提前送到手里。</figcaption>
+          <figcaption>昆图斯的作用是提前取得阿戈尔所需的高本牌，抬高阵容上限。</figcaption>
         </figure>
 
         <section class="article-section">
           <h3 id="kunkun-rounds">按回合找牌：每个节点该看谁</h3>
-          <p>下面的回合表来自正片第 00:18–00:27 的一图流与随后实战，不是把作者的一次成功来牌写成固定答案。升级前都要先确认这一波守得住。</p>
+          <p>回合表对应视频 00:18–00:27 的一图流与随后实战。升本节奏取决于当轮战力和来牌，每次升级前确认当前一波守得住。</p>
           <div class="article-route">
             <div class="article-route-row">
               <span class="article-round-badge">第 1 回合</span>
@@ -4035,7 +4042,7 @@
               <span class="article-round-badge">第 4 回合</span>
               <div class="article-route-copy">
                 <strong>升三本，把悬赏收入换成低阶战力。</strong>
-                <p>作者在拿到一块钱悬赏后，会顺手买二、三阶牌，再用昆图斯策略替换不值得留的最新牌。这里的重点是补场面，不是强行找某一张。</p>
+                <p>作者在拿到一块钱悬赏后，会顺手买二、三阶牌，再用昆图斯策略替换不值得留的最新牌。优先补足场面战力，无需强追某一张牌。</p>
               </div>
               <a class="article-route-time" href="https://www.bilibili.com/video/BV1JKsr62ELA/?t=93" target="_blank" rel="noopener noreferrer">01:33 第四回合</a>
             </div>
@@ -4043,7 +4050,7 @@
               <span class="article-round-badge">第 5 回合</span>
               <div class="article-route-copy">
                 <strong>继续刷新有用的阿戈尔与聚合件。</strong>
-                <p>一图流把第 5 回合的处理与第 4 回合并列：持续用昆图斯刷新最新干员，刷到有用牌就停。见到本家与聚合相关装备时优先留下。</p>
+                <p>第 5 回合延续第 4 回合的处理：持续用昆图斯刷新最新干员，刷到有用牌就停。见到本家与聚合相关装备时优先留下。</p>
               </div>
               <a class="article-route-time" href="https://www.bilibili.com/video/BV1JKsr62ELA/?t=103" target="_blank" rel="noopener noreferrer">01:43 第五回合</a>
             </div>
@@ -4067,7 +4074,7 @@
               <span class="article-round-badge">第 8 回合</span>
               <div class="article-route-copy">
                 <strong>正常作战，先补齐缺口。</strong>
-                <p>按当轮敌人补治疗、阻挡与对空。这里不是固定“必须刷到某张”，而是先把六阿戈尔的底盘站稳。</p>
+                <p>按当轮敌人补治疗、阻挡与对空。优先稳住六阿戈尔的防线，无需强追某一张牌。</p>
               </div>
             </div>
             <div class="article-route-row">
@@ -4098,7 +4105,7 @@
 
         <section class="article-section" aria-labelledby="kunkun-systems">
           <h3 id="kunkun-systems">哪几种体系值得记</h3>
-          <p>作者的结论不是死锁一张八人表，而是承认阿戈尔“适配能力强”：来什么副盟约，就把它接到现有阿戈尔的底盘上。</p>
+          <p>作者建议按来牌为阿戈尔搭配副盟约，无需固定八人阵容。</p>
           <div class="article-system-grid">
             <div class="article-system-card">
               <div class="article-system-tags"><span>主路线</span><span>找牌</span></div>
@@ -4118,7 +4125,7 @@
             <div class="article-system-card">
               <div class="article-system-tags"><span>作者实例</span><span>成型</span></div>
               <h4>双聚合、双助力、双坚守</h4>
-              <p>正片第 04:15 的实战成型表述：以纯血阿戈尔为本体，同时接两组聚合、两组助力、两组坚守，再补灵巧层数。</p>
+              <p>视频 04:15 的成型示例：以纯血阿戈尔为本体，同时接两组聚合、两组助力、两组坚守，再补灵巧层数。</p>
             </div>
             <div class="article-system-card">
               <div class="article-system-tags"><span>外援</span><span>三选一</span></div>
@@ -4162,7 +4169,7 @@
 
         <section class="article-section" aria-labelledby="kunkun-gear">
           <h3 id="kunkun-gear">装备先买什么</h3>
-          <p>一图流把经济件和输出件分开看。经济件用于更快滚到高阶牌，输出件则尽量集中给克莱门莎，避免平均分配后谁都差一点。</p>
+          <p>经济件用于更快取得高阶牌，输出件尽量集中给克莱门莎，避免分散后伤害不足。</p>
           <div class="article-gear-list">
             <div class="article-gear-item"><img src="gear-icons/卫戍协议_道具_紧急调度券.png" alt=""><span><strong>紧急调度券</strong><br>道中见到优先拿</span></div>
             <div class="article-gear-item"><img src="gear-icons/卫戍协议_道具_简易通讯机.png" alt=""><span><strong>简易通讯机</strong><br>经济与找牌件</span></div>
@@ -4209,7 +4216,7 @@
             <li><a href="https://www.bilibili.com/video/BV1JKsr62ELA/" target="_blank" rel="noopener noreferrer">总之就是个NPC｜新的可能？昆昆阿戈尔思路首发</a></li>
             <li><a href="https://www.bilibili.com/video/BV1F9s36AEUe/" target="_blank" rel="noopener noreferrer">同作者｜阿戈尔摆法一图流</a></li>
           </ul>
-          <p class="article-evidence">正片发布于 2026-11-17。本文按视频第 00:18 的一图流、全程画面内字幕与实战回合整理；作者自报“野排接近百分百胜率”，这里只视为个人对局样本。技能图标未逐项口述的部分不擅自补名，实际以局内版本、Ban 位和来牌为准。</p>
+          <p class="article-evidence">视频发布于 2026-11-17，方案见 00:18 一图流及随后实战回合。作者自报的“野排接近百分百胜率”仅为个人对局样本，不能视为通用胜率。部分技能图标名称未确认，实际以局内版本、Ban 位和来牌为准。</p>
           <button class="article-back" type="button" data-open-article="pith-strategy">继续阅读：Pith「优等生」 <span aria-hidden="true">›</span></button>
         </section>
       </article>
@@ -11143,11 +11150,11 @@ function guideFormationBodyHtml(chars, items, bonds, idea, isPhase) {
   } else if (isPhase && rings) {
     html += `<div class="gd-block">
       <div class="gd-block-label"><span class="gd-bl-glyph">▣</span><span class="gd-bl-name">推荐装备</span></div>
-      <div class="gd-empty-text" style="padding:2px 0">该回合原作者未填写</div>
+      <div class="gd-empty-text" style="padding:2px 0">原攻略未提供该回合的推荐装备</div>
     </div>`;
   }
   if (isPhase && !rings && !items.length) {
-    html += `<div class="gd-empty-text" style="padding:2px 0">该回合原作者未填写激活盟约与推荐装备</div>`;
+    html += `<div class="gd-empty-text" style="padding:2px 0">原攻略未提供该回合的激活盟约与推荐装备</div>`;
   }
   if (!html && !idea) html = `<div class="gd-empty-text" style="padding:12px 0">暂无阵容数据</div>`;
   if (idea) html += `<div class="gd-phase-idea">${escapeTxt(idea)}</div>`;
@@ -11383,7 +11390,7 @@ function spawnPreviewHtml(groups) {
       return `<div class="spawn-group"><div class="spawn-group-title">${escapeTxt(item.name)}<span>该类型内约 ${(total ? item.prob / total * 100 : 0).toFixed(1)}%</span></div><div class="spawn-units">${[...units].map(([key, count]) => { const [gate, name] = key.split('|'); const enemy = ENEMY_BY_NAME[name]; const icon = enemy?.icon || ({'源石虫':'敌人_源石虫.png','深池方阵步兵':'深池方阵步兵.webp'})[name]; const avatar = icon ? `<img src="${enemyAvatarUrl(icon)}" alt="" loading="lazy" onerror="this.style.display='none'">` : escapeTxt(name.slice(0, 1)); return `<button type="button" class="spawn-unit" data-spawn-enemy="${escapeTxt(name)}" title="${escapeTxt(name)} · ${gate === 'upper' ? '上路' : '下路'} · ${count} 个"><span class="spawn-unit-avatar">${avatar}<span class="spawn-unit-count">×${count}</span></span><span class="spawn-unit-name">${escapeTxt(name)}</span><span class="spawn-unit-gate">${gate === 'upper' ? '上路' : '下路'}</span></button>`; }).join('')}</div></div>`;
     }).join('') || '<div class="spawn-note">本回合没有可用怪组数据。</div>'}</div>`;
   }).join('');
-  return `<section class="spawn-preview"><div class="spawn-heading"><strong>回合出怪预览</strong><span class="spawn-note">联机 · 绝境 / 终极模拟 · 规程序列 I</span></div><div class="spawn-note">每回合可能从本局敌人类型中出现一组。百分比为已出现该类型时的怪组概率，实际出怪以游戏为准。数据来源：路标档案馆，经 StrongholdAssistant 整理。</div><div class="spawn-rounds">${Array.from({length:13}, (_, index) => `<button type="button" class="spawn-round${spawnRound === index + 1 ? ' active' : ''}" data-spawn-round="${index + 1}" aria-pressed="${spawnRound === index + 1}">${index + 1}</button>`).join('')}</div>${content}</section>`;
+  return `<section class="spawn-preview"><div class="spawn-heading"><strong>回合出怪预览</strong><span class="spawn-note">联机 · 绝境 / 终极模拟 · 规程序列 I</span></div><div class="spawn-note">每回合可能从本局敌人类型中出现一组。百分比为已出现该类型时的怪组概率，实际出怪以游戏为准。数据来源：路标档案馆；资料整理：StrongholdAssistant。</div><div class="spawn-rounds">${Array.from({length:13}, (_, index) => `<button type="button" class="spawn-round${spawnRound === index + 1 ? ' active' : ''}" data-spawn-round="${index + 1}" aria-pressed="${spawnRound === index + 1}">${index + 1}</button>`).join('')}</div>${content}</section>`;
 }
 function renderRoomEnemyView() {
   const view = document.getElementById('enemy-view');

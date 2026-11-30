@@ -92,35 +92,37 @@
 }
 .map-unit-portrait {
   position: absolute;
-  inset: 12%;
-  display: grid;
-  place-items: center;
-  color: var(--text);
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
+  color: #fff;
 }
-.map-unit-initial { visibility: hidden; }
-.map-unit-portrait:has(img[hidden]) { background: var(--bg-deep); }
+.map-unit-initial {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  visibility: hidden;
+}
 .map-unit-portrait:has(img[hidden]) .map-unit-initial { visibility: visible; }
-.map-unit img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.map-unit-ring, .map-facing { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.map-unit-portrait img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--portrait-image);
+  max-width: none;
+  height: var(--portrait-image);
+  object-fit: cover;
+}
+.map-unit-ground, .map-unit-ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .map-board { user-select: none; }
-.map-unit-ring circle { fill: none; }
-.map-ring-inner { stroke: var(--map-ring-deep); stroke-width: 3; }
-.map-ring-outer { stroke: var(--map-ring-light); stroke-width: 5; filter: drop-shadow(0 1px 1px #0009); }
-.map-facing { filter: drop-shadow(0 1px 1px #281604cc); }
-.map-facing path { fill: none; stroke: var(--map-direction); stroke-width: 9.5; stroke-linecap: round; }
-.map-facing polygon { fill: var(--map-direction); }
-.map-facing-up { transform: rotate(-90deg); }
-.map-facing-down { transform: rotate(90deg); }
-.map-facing-left { transform: rotate(180deg); }
 .map-plan, .map-hp-view {
   overscroll-behavior: contain;
   --map-exit: #ffe6a3;
   --map-exit-dark: #60431f;
-  --map-ring-light: #fff8e8;
-  --map-ring-deep: #17212b;
-  --map-direction: #ffb52c;
 }
 .map-redraw { display: grid; gap: 6px; user-select: none; }
 .map-redraw-stage { position: relative; }
@@ -136,16 +138,26 @@
   width: 8.4%;
   aspect-ratio: 1;
 }
+.map-operator-layer .map-unit[data-row] { width: calc(100% * 96 / 920); }
 .map-operator-layer .map-summon { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); }
 .map-operator-layer .map-marker {
   position: absolute;
   transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 7%;
+  aspect-ratio: 1;
   background: #1b2927;
   color: #b8f2d9;
   border-radius: 3px;
-  padding: 2px 4px;
   white-space: nowrap;
 }
+.map-operator-layer .map-marker:has(.map-covenant-badge) { width: calc(100% * 96 / 920); background: transparent; }
+.map-covenant-badge { display: grid; place-items: center; width: 100%; aspect-ratio: 1; color: #fff; }
+.map-covenant-badge > * { grid-area: 1 / 1; }
+.map-covenant-badge svg { width: 100%; height: 100%; }
+.map-covenant-badge img { width: var(--map-glyph-size); aspect-ratio: 1; object-fit: contain; }
+.map-covenant-badge img:not([hidden]) + span { display: none; }
 .map-scene-key i {
   display: inline-grid;
   place-items: center;
@@ -239,12 +251,13 @@
   background: none;
   color: var(--text-dim);
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.25;
   white-space: nowrap;
   cursor: pointer;
 }
+.map-switch-short { display: none; }
 .map-switch-bar .map-switch-opt:hover { color: var(--text); }
 .map-switch-bar .map-switch-opt[aria-pressed="true"] { color: #10181c; }
 .map-switch-bar .map-switch-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 12px; }
@@ -289,11 +302,15 @@
 .map-switch-option-right { right: 0; }
 .map-switch[aria-checked="false"] .map-switch-option-left,
 .map-switch[aria-checked="true"] .map-switch-option-right { color: #10181c; }
-.map-results { display: grid; gap: 18px; }
+.map-selected-title { margin: 12px 0 6px; color: var(--text); font-size: clamp(26px, 3vw, 34px); line-height: 1.25; }
+.map-results { display: grid; gap: 28px; }
+.map-battle-group { display: grid; gap: 18px; min-width: 0; }
+.map-battle-group + .map-battle-group { border-top: 1px solid var(--line); padding-top: 24px; }
+.map-battle-group > h3 { margin: 0; color: var(--text); font-size: 24px; line-height: 1.35; }
 .map-stage { display: grid; gap: 10px; min-width: 0; }
 .map-stage + .map-stage { border-top: 1px solid var(--line); padding-top: 16px; }
-.map-stage > h3 { color: var(--text); font-size: 1em; }
-.map-plan { gap: 6px; }
+.map-stage > h4 { margin: 0; color: var(--text); font-size: 20px; line-height: 1.4; }
+.map-plan { gap: 6px; container-type: inline-size; }
 .map-plan + .map-plan { margin-top: 8px; }
 .map-plan-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; }
 .map-plan-head-tools { display: inline-flex; align-items: center; gap: 10px; }
@@ -311,14 +328,48 @@
 .map-mirror:hover { color: var(--text); border-color: var(--accent-dim); }
 .map-mirror[aria-pressed="true"] { color: var(--accent-glow); border-color: var(--accent); }
 .map-mirror:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.map-plan h4 { font-size: 16px; color: var(--text-dim); }
-.map-plan figure { position: relative; }
+.map-plan > h5 { margin: 0; font-size: 18px; line-height: 1.5; color: var(--text); }
+.map-plan figure { position: relative; margin: 0; min-width: 0; }
 .map-plan :is(.map-board, .map-redraw) { width: min(100%, max(600px, 66.667%)); }
 .map-plan .map-board { padding: 0; border: 0; background: none; }
 @media (max-width: 768px) {
+  .map-switch-bar .map-switch-opt { font-size: 12px; }
+  .map-switch-full { display: none; }
+  .map-switch-short { display: inline; }
+  #aegir-positioning > .article-masthead { margin-bottom: 8px; }
+  #aegir-positioning > .article-masthead + .article-section { margin-top: 0; }
+  .map-filters {
+    top: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 340px) 1fr;
+    gap: 8px;
+    padding: 4px 0 12px;
+  }
+  .map-filters .map-switch-bar { grid-column: 1 / -1; }
+  #aegir-hp-open { justify-self: start; white-space: nowrap; }
   .map-plan :is(.map-board, .map-redraw) { width: 100%; }
   .map-entry { grid-template-columns: clamp(96px, 28vw, 132px) minmax(0, 1fr); }
 }
+
+.map-plan-content { display: grid; gap: 16px; align-items: start; min-width: 0; }
+.map-plan-content > figure { width: min(100%, max(600px, 66.667%)); }
+.map-plan-content :is(.map-board, .map-redraw) { width: 100%; }
+.map-plan-notes { min-width: 0; max-width: 72ch; font-size: 16px; line-height: 1.75; color: var(--text); }
+.map-plan-notes h6 { margin: 0 0 8px; font-size: inherit; color: var(--text-dim); }
+.map-plan-notes ul { margin: 0; padding-left: 1.2em; }
+.map-plan-notes li + li { margin-top: 8px; }
+.map-unit-index { position: absolute; right: 4%; bottom: -5%; display: grid; place-items: center; min-width: 1.2em; height: 1.2em; font: 700 clamp(11px, 2.2cqw, 17px)/1 sans-serif; color: #fff; background: var(--bg-deep, #10171b); border-radius: 50%; }
+.map-formula { position: relative; width: min(100%, 440px); user-select: none; }
+.map-formula .map-operator-layer :is(.map-unit, .map-marker) { width: calc(100% / var(--formula-cols)); }
+.map-plan-formula > figure { width: 100%; }
+@container (min-width: 760px) {
+  .map-plan-formula { grid-template-columns: 440px minmax(0, 1fr); gap: 24px; }
+}
+@container (min-width: 900px) {
+  .map-plan-content:not(.map-plan-formula) { grid-template-columns: max(600px, 66.667%) minmax(0, 1fr); gap: 24px; }
+  .map-plan-content:not(.map-plan-formula) > figure { width: 100%; }
+}
+
 .map-plan figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .map-plan a { justify-self: start; }
 .map-entry:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -394,7 +445,6 @@
 .map-image-dialog a { color: var(--accent-glow); }
 .map-image-stage { min-height: 0; overflow: auto; background: var(--bg-deep); }
 .map-image-stage img:not([hidden]) { display: block; margin: auto; max-width: 100%; max-height: 72vh; max-height: 72dvh; object-fit: contain; }
-.map-image-stage.map-image-full img { max-width: none; max-height: none; }
 .map-image-stage p { padding: 14px; color: var(--text-dim); }
 #aegir-map-reference .map-legend { margin-block: 0 8px; }
 /* ==== AEGIR-HP-001 阿戈尔血量面板 ==== */

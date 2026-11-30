@@ -33,6 +33,8 @@
   .bounty-detail .enemy-stat-val { font-size: .9em; letter-spacing: 0; }
 }
 @media (max-width: 768px) {
+  .bounty-tabs { margin-inline: 0; }
+  .bounty-tabs, .bounty-list { touch-action: pan-y pinch-zoom; }
   .bounty-tabs .tier-tab { padding-block: 8px; }
   .bounty-list { scroll-margin-top: 52px; }
   .bounty-list .tier-list-header h3 { font-size: .95em; }
