@@ -20,7 +20,9 @@ Windows 下双击项目根目录的 [启动主站.bat](../启动主站.bat)。�
 2. 双击 `同步攻略.bat`。
 3. 等待窗口提示同步成功后，重新打开或刷新 `index.html`。
 
-同步程序会把 JSON 转换成网页使用的紧凑数据并写入 `index.html`。原文件格式必须是 UTF-8 JSON，并包含 `guides` 数组；每篇攻略必须有 `guideId`。
+同步程序从 UTF-8 JSON 的 `guides` 数组生成 `guide-data/` 下的索引和详情包，全部生成后才更新 `index.html` 中的加载清单。`guideId` 为唯一的数字字符串；保持原始精度。复制站点时须一起复制 `guide-data/`，不要只复制 `index.html`，也不要删掉仍被旧页面引用的包。
+
+页面优先请求盟约图标。干员、敌人、地图及站内文章只在对应内容打开后加载图片。进入森空岛攻略才请求全库搜索与筛选索引，点开一篇才请求包含该篇的详情包。保留上次停留在森空岛时，刷新会恢复该栏并加载索引。
 
 同步程序需要 Node.js。也可以在 `app` 目录运行：
 
@@ -46,7 +48,8 @@ node sync-guides.js
 | --- | --- |
 | `index.html` | 网页入口、样式、交互逻辑和主要基础数据。 |
 | `all_guides.json` | 原始攻略数据。更新后需要运行同步程序。 |
-| `sync-guides.js` | 将攻略 JSON 写入 `index.html`。 |
+| `guide-data/` | 按内容指纹命名的攻略索引和详情包，由同步生成；无需手改。 |
+| `sync-guides.js` | 生成攻略包并更新入口加载清单。 |
 | `同步攻略.bat` | Windows 下运行同步程序的入口。 |
 | `sub-covenant-guides.js` | 附属盟约攻略编成和构筑建议。 |
 | `spawn-data.js` | 回合出怪和敌人分组数据。 |

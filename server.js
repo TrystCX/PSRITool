@@ -52,7 +52,10 @@ async function submitGuideRejection(req, res) {
 
   try {
     const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-    const snapshot = JSON.parse(html.match(/^const GUIDE_LIB = (.+);\r?$/m)[1]);
+    const { index } = JSON.parse(html.match(/^const GUIDE_SOURCE = (.+);\r?$/m)[1]);
+    if (!/^index-[a-f0-9]{20}\.js$/.test(index)) throw new Error('主站攻略索引文件名不正确');
+    const source = fs.readFileSync(path.join(ROOT, 'guide-data', index), 'utf8');
+    const snapshot = JSON.parse(source.match(/^receiveGuideData\((.+)\);\r?$/m)[1]);
     if (!snapshot.guides.some(guide => guide.i === guideId)) return reply(404, '当前主站没有这篇攻略。');
     saveGuideRejection(guideId);
     return reply(200, '已成功提交过滤记录。');
@@ -81,6 +84,7 @@ const server = http.createServer((req, res) => {
       '.html': 'text/html; charset=utf-8',
       '.png': 'image/png',
       '.webp': 'image/webp',
+      '.svg': 'image/svg+xml',
       '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
       '.json': 'application/json; charset=utf-8',
       '.webmanifest': 'application/manifest+json; charset=utf-8',
@@ -88,7 +92,8 @@ const server = http.createServer((req, res) => {
       '.css': 'text/css; charset=utf-8',
       '.md': 'text/markdown; charset=utf-8',
     };
-    res.writeHead(200, { 'Content-Type': types[ext] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    const guidePack = /^\/guide-data\/(index|detail)-[a-f0-9]{20}\.js$/.test(p);
+    res.writeHead(200, { 'Content-Type': types[ext] || 'application/octet-stream', 'Cache-Control': guidePack ? 'public, max-age=31536000, immutable' : 'no-store' });
     res.end(data);
   });
 });

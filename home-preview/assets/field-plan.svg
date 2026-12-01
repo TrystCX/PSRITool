@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 235" fill="none">
+  <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" stroke="#c8dbcd" stroke-width="1.2"/></pattern><pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" stroke="#87aa99" stroke-opacity=".25" stroke-width=".8"/></pattern></defs>
+  <path fill="#294340" d="M0 0h380v235H0z"/>
+  <path fill="url(#grid)" opacity=".2" d="M0 0h380v235H0z"/>
+  <path d="M0 67 57 48l41 8 54-28 58 12 52-25 76 5 42-9M0 85l61-21 44 7 47-27 59 13 53-22 67 4 49-12M0 101l68-22 42 7 45-24 60 12 52-23 67 5 46-11M0 119l72-25 42 7 45-23 56 11 55-24 68 5 42-11M0 141l76-28 45 5 40-23 55 12 59-22 61 5 44-11M0 160l69-26 54 2 45-24 48 11 61-22 61 7 42-15M0 180l66-28 62 0 45-25 47 10 59-21 59 7 42-12M0 201l65-34 64 2 46-26 46 10 57-19 63 4 39-13M36 235l59-47 47-1 40-27 48 8 54-17 62 2 34-11" stroke="#a7bbaa" opacity=".34"/>
+  <g transform="translate(49 37)">
+    <path d="M0 0h280v160H0z" fill="#34534d" stroke="#c6d6bf"/>
+    <path fill="url(#screen)" d="M0 0h280v160H0z"/>
+    <path d="M0 120h40v40H0zM240 0h40v40h-40z" fill="#83d3bd"/>
+    <path d="M80 40h40v40H80zM120 80h40v40h-40zM160 80h40v40h-40z" fill="#7d9d87"/>
+    <path d="M0 0h280v160H0z" fill="url(#grid)"/>
+    <path d="M20 140h80v-40h120V60h40V20" stroke="#e5f0da" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <path d="m136 54 4-4 4 4-4 4zM176 54l4-4 4 4-4 4zM216 94l4-4 4 4-4 4z" fill="#e6f2de"/>
+  </g>
+</svg>

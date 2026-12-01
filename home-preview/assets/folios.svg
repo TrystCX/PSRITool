@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480" fill="none">
+  <defs>
+    <pattern id="paper" width="8" height="7" patternUnits="userSpaceOnUse"><path d="M1 1h1m3 4h1" stroke="#728477" stroke-opacity=".24"/></pattern>
+    <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M0 0h23v23" stroke="#97ad98" stroke-opacity=".44"/></pattern>
+    <g id="sheet"><path d="M0 0h249l30 30v310H0z" fill="#142421" opacity=".75" transform="translate(9 12)"/><path d="M0 0h249l30 30v310H0z" fill="#b3bba2" stroke="#d4d5b9" stroke-width="2"/><path d="M0 0h249l30 30v310H0z" fill="url(#paper)"/><path d="M249 0v30h30" stroke="#708275" stroke-width="2"/><path d="M22 31h106m-106 13h66m-66 242h222m-222 16h162m-162 14h97" stroke="#536d5f" stroke-width="2"/><path d="M22 68h235v196H22z" fill="#304b42" stroke="#677f70"/><path d="M22 68h235v196H22z" fill="url(#grid)"/></g>
+  </defs>
+  <path d="M55 297 299 79l345 98-235 238z" fill="#121e1b" stroke="#415e53"/><path d="m57 313 347 111 241-235M81 341l307 100 242-233" stroke="#5a7266" opacity=".45"/>
+  <g transform="translate(101 117) rotate(-13)"><use href="#sheet"/><path d="M55 126h53v38H55zm81 56h42v53h-42zm51-70h41v49h-41z" fill="#a9c9a7" opacity=".8"/></g>
+  <g transform="translate(224 71) rotate(-4)"><use href="#sheet"/><path d="M40 93h72v148H40zm83 19h121v108H123z" fill="#74917c" opacity=".8"/></g>
+  <g transform="translate(344 52) rotate(10)">
+    <use href="#sheet"/><path d="M0 0h249l30 30v310H0z" fill="#e4dfc5" stroke="#f1ead4" stroke-width="2"/><path d="M0 0h249l30 30v310H0z" fill="url(#paper)"/><path d="M249 0v30h30" stroke="#7a8a76" stroke-width="2"/>
+    <path d="M24 26h104v8H24zm0 17h75v3H24z" fill="#315b4f"/><path d="M22 69h235v191H22z" fill="#304e43"/><path d="M22 69h235v191H22z" fill="url(#grid)"/>
+    <path d="M36 116h81v51H36zM150 85h50v46h-50zM134 174h109v57H134z" fill="#8eb29a"/><path d="M51 128h24v24H51zm112-32h24v24h-24zm42 103h24v23h-24z" fill="#d6ebc8"/>
+    <path d="M63 139h112v67h42" stroke="#e4e8ce" stroke-width="2.5" stroke-dasharray="7 5"/><path d="M23 291h191m-191 14h147m-147 14h81" stroke="#587267" stroke-width="2"/>
+    <path d="M213 31h-8c-9 0-9 12 0 12h25c14 0 14-19 0-19h-19" stroke="#31594c" stroke-width="2.4"/>
+  </g>
+  <path d="M70 198v-24h41m495 193h24v-37M95 381h38m-38 6h22" stroke="#8eb5a3" opacity=".8"/>
+</svg>

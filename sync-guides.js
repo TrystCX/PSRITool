@@ -1,11 +1,29 @@
 const fs = require('fs');
 const path = require('path');
+const { createHash } = require('crypto');
 
 const folder = __dirname;
 const htmlPath = path.join(folder, 'index.html');
 const tempPath = path.join(folder, 'index.html.sync-tmp');
 const professions = { MEDIC: '医疗', WARRIOR: '近卫', SNIPER: '狙击', CASTER: '术师', SPECIAL: '特种', TANK: '重装', SUPPORT: '辅助', PIONEER: '先锋' };
 const names = values => (values || []).map(value => value && value.name).filter(Boolean);
+const serialize = value => JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+const dataFolder = path.join(folder, 'guide-data');
+const chunkSize = 64;
+
+function writePack(kind, payload) {
+  const script = `receiveGuideData(${serialize(payload)});\n`;
+  const hash = createHash('sha256').update(script).digest('hex').slice(0, 20);
+  const file = `${kind}-${hash}.js`;
+  const target = path.join(dataFolder, file);
+  if (!fs.existsSync(target)) {
+    fs.writeFileSync(target + '.tmp', script, { flag: 'wx' });
+    fs.renameSync(target + '.tmp', target);
+  } else if (fs.readFileSync(target, 'utf8') !== script) {
+    throw new Error(`攻略包内容和文件指纹不一致：${file}`);
+  }
+  return file;
+}
 
 try {
   const raw = JSON.parse(fs.readFileSync(path.join(folder, 'all_guides.json'), 'utf8').replace(/^\uFEFF/, ''));
@@ -30,11 +48,25 @@ try {
   const startIndex = html.indexOf(start);
   const endIndex = html.indexOf(end);
   if (startIndex < 0 || endIndex <= startIndex || html.indexOf(start, startIndex + start.length) !== -1 || html.indexOf(end, endIndex + end.length) !== -1) throw new Error('网页中攻略数据标记缺失或重复，未修改网页');
-  const data = JSON.stringify({meta: raw.meta || {}, guides}).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-  const block = `${start}\nconst GUIDE_LIB = ${data};\nconst GUIDE_LIB_BY_ID = {};\nGUIDE_LIB.guides.forEach((g, i) => { g.x = i; GUIDE_LIB_BY_ID[g.i] = g; });\n`;
+  if (guides.some(guide => !/^\d{1,40}$/.test(guide.i)) || new Set(guides.map(guide => guide.i)).size !== guides.length) {
+    throw new Error('攻略 ID 不正确或重复');
+  }
+  fs.mkdirSync(dataFolder, { recursive: true });
+  const details = [];
+  for (let offset = 0; offset < guides.length; offset += chunkSize) {
+    details.push(writePack('detail', guides.slice(offset, offset + chunkSize)));
+  }
+  const indexRecords = guides.map(({ i, t, a, c, l, v, s, b, st, fc, ph, d, pd, sea }) => ({
+    i, t, a, c, l, v, s, b, d, pd, sea,
+    st: st.map(([label, agent, , effect]) => [label, agent, null, (effect.match(/【[^【】]+】/g) || []).join('')]),
+    fc: fc.map(([name]) => [name]),
+    ph: ph.map(phase => [null, null, phase[2].map(([name]) => [name])])
+  }));
+  const source = { index: writePack('index', { meta: raw.meta || {}, guides: indexRecords }), details, chunkSize, covenants: [...new Set(guides.flatMap(guide => guide.b))] };
+  const block = `${start}\nconst GUIDE_SOURCE = ${serialize(source)};\n`;
   fs.writeFileSync(tempPath, html.slice(0, startIndex) + block + html.slice(endIndex), {encoding: 'utf8', flag: 'wx'});
   fs.renameSync(tempPath, htmlPath);
-  console.log(`同步成功：${guides.length} 篇攻略已写入 index.html。`);
+  console.log(`同步成功：${guides.length} 篇攻略已生成索引与 ${details.length} 份详情包，入口已更新。`);
   console.log('如果网页已经打开，请刷新页面。');
 } catch (error) {
   if (fs.existsSync(tempPath)) console.error('如存在未完成的 index.html.sync-tmp，请检查后删除再重试。');
