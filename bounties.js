@@ -93,21 +93,36 @@ new ResizeObserver(([{ target }]) => {
   document.getElementById('enemy-view').style.setProperty('--bounty-toolbar-height', `${target.getBoundingClientRect().height}px`);
 }).observe(document.querySelector('#tab-enemy > .enemy-toolbar'), { box: 'border-box' });
 
+function renderBountyPrizeGroups(entries, renderGrid) {
+  const groups = new Map();
+  for (const record of entries) {
+    if (!groups.has(record.cost)) groups.set(record.cost, []);
+    groups.get(record.cost).push(record);
+  }
+  return [...groups].sort(([a], [b]) => a - b).map(([cost, records]) => `
+    <section class="bounty-group" data-bounty-cost="${cost}">
+      <h4>${cost ? `+${cost} 资金` : '无赏金'} <small>${records.length} 名敌人</small></h4>
+      ${renderGrid(records)}
+    </section>`).join('');
+}
+
 function renderBountyView(view) {
   const records = bountyRecords();
   const tabs = BOUNTY_PHASES.map(([name], index) =>
     `<button type="button" class="tier-tab" data-bounty-jump="${index + 1}">${name}</button>`).join('');
+  const groupByPrize = document.body.classList.contains('hp-neutral');
+  const renderGrid = entries => `<div class="tier-bubbles bounty-grid">${entries.map(record => {
+    const key = `M:${record.index}`;
+    return `<button type="button" class="op-bubble bounty-card" data-bounty="${key}" data-seltype="enemy" data-selkey="${key}">
+      <span class="op-bubble-avatar-box">${bountyAvatar(record, 'op-bubble-avatar')}</span>
+      <span class="op-bubble-name">${escapeTxt(record.title)} <span class="bounty-prize">${record.cost === 0 ? '+0' : bountyPrize(record).replaceAll('/', '/<wbr>')}</span></span>
+    </button>`;
+  }).join('')}</div>`;
   const groups = BOUNTY_PHASES.map(([name], index) => {
     const entries = records.filter(record => record.part === index + 1);
     return `<section class="tier-list bounty-list" id="bounty-list-${index + 1}" data-bounty-phase="${index + 1}">
       <div class="tier-list-header"><h3>${name} (${entries.length})</h3></div>
-      <div class="tier-bubbles bounty-grid">${entries.map(record => {
-        const key = `M:${record.index}`;
-        return `<button type="button" class="op-bubble bounty-card" data-bounty="${key}" data-seltype="enemy" data-selkey="${key}">
-          <span class="op-bubble-avatar-box">${bountyAvatar(record, 'op-bubble-avatar')}</span>
-          <span class="op-bubble-name">${escapeTxt(record.title)} <span class="bounty-prize">${record.cost === 0 ? '+0' : bountyPrize(record).replaceAll('/', '/<wbr>')}</span></span>
-        </button>`;
-      }).join('')}</div>
+      ${groupByPrize ? renderBountyPrizeGroups(entries, renderGrid) : renderGrid(entries)}
     </section>`;
   }).join('');
   view.innerHTML = `<nav class="tier-tabs bounty-tabs" aria-label="悬赏分期">${tabs}</nav>${groups}`;

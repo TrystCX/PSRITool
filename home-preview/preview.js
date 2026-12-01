@@ -1,4 +1,5 @@
 (() => {
+  const neutral = new URLSearchParams(location.search).get('palette') === 'neutral';
   const header = document.querySelector('body > header');
   const nav = document.querySelector('.tabs');
   const scroller = document.querySelector('.app-main');
@@ -19,19 +20,20 @@
     ['森空岛精选攻略', 'folios', '<h2>森空岛<br>精选攻略</h2><p>集中浏览已整理的社区攻略。按盟约、代理人或干员筛选，查看阵容与各回合打法。</p>', [['guide','查找对局方案']]],
     ['攻略文章专栏', 'fieldbook', '<h2>攻略文章专栏</h2><div class="hp-topics">' + row('articles/aegir-positioning','阿戈尔站位一图流','按地图、分队和战斗阶段查站位') + row('articles/gladiia-strategy','代理人策略','从歌蕾蒂娅「猎人战法」读起') + '</div>', [['articles','浏览全部攻略文章']]],
   ];
+  if (neutral) pictures.push(['阿戈尔站位一图流', 'aegir', '<h2>阿戈尔<br>站位一图流</h2><p>选地图和分队，查道中与 Boss 战的部署格位、朝向和原图。</p>', [['articles/aegir-positioning', '打开站位一图流']]]);
 
   home.innerHTML = `
     <section class="hp-banner" aria-label="站点特色" aria-roledescription="轮播">
       <div class="hp-wrap">
         <div class="hp-stage">${pictures.map(([label, image, text, actions], index) => `
-          <div class="hp-slide hp-${image}${index === 0 ? ' hp-active' : ''}" role="group" aria-roledescription="宣传画面" aria-label="${index + 1} / 5 ${label}" ${index ? 'inert aria-hidden="true"' : ''}>
+          <div class="hp-slide hp-${image}${index === 0 ? ' hp-active' : ''}" role="group" aria-roledescription="宣传画面" aria-label="${index + 1} / ${pictures.length} ${label}" ${index ? 'inert aria-hidden="true"' : ''}>
             <div class="hp-copy">${text}<div class="hp-actions">${actions.map(([target, name], position) => link(target, name, position ? 'hp-secondary' : 'hp-primary')).join('')}</div></div>
-            <figure>${artwork(image)}${index === 0 ? '<figcaption>场景示意 · 非游戏地图</figcaption>' : ''}</figure>
+            <figure>${image === 'aegir' ? '<img src="home-preview/assets/aegir-banner.webp" alt="" draggable="false" decoding="async" width="1030" height="870">' : artwork(image)}${index === 0 ? '<figcaption>场景示意 · 非游戏地图</figcaption>' : ''}</figure>
           </div>`).join('')}
         </div>
         <div class="hp-under">
           <div class="hp-dots" role="group" aria-label="选择轮播画面">${pictures.map(([label], index) => `<button type="button" data-hp-slide="${index}" aria-label="第 ${index + 1} 张：${label}" ${index === 0 ? 'aria-current="true"' : ''}></button>`).join('')}</div>
-          <span class="hp-caption" aria-hidden="true"><b>01</b> / 05 <i></i> <span>网站总览</span></span>
+          <span class="hp-caption" aria-hidden="true"><b>01</b> / ${String(pictures.length).padStart(2, '0')} <i></i> <span>网站总览</span></span>
         </div>
       </div>
     </section>
@@ -46,25 +48,19 @@
             <section class="hp-archive-index"><h3>图鉴与地图</h3><div>${row('all/op','干员图鉴','按条件查阅干员档案。')}${row('all/enemy','敌人图鉴','按敌群查看敌人条目。')}${row('all/strategy','代理人图鉴','查询代理人和策略。')}${row('all/gear','装备图鉴','按关键词或阶级查装备。')}${row('all/mutation','机变阶段','查看阶段、事件和联合增益。')}${row('all/map','地图','按区域看常规与 Boss 场地。')}</div></section>
           </div>
         </div>
-        <aside class="hp-rail" aria-labelledby="hp-rail-title"><h2 id="hp-rail-title">实战速查</h2>
+        <aside class="hp-rail" aria-labelledby="hp-rail-title"><h3 id="hp-rail-title">实战速查</h3>
           ${row('articles/aegir-positioning','阿戈尔站位一图流','按地图、分队和阶段查站位。')}${row('all/map','地图坐标','进入地图档案。')}${row('enemy/bounty','敌人悬赏','查看分期悬赏与详情。')}${row('setup','局内信息','设置 Ban 位和敌人分组。')}
         </aside>
       </div>
     </section>
-    <div class="hp-foot"><div class="hp-wrap"><strong>卫戍协议规程数据库</strong><span>非官方玩家资料站 · 首页试用版</span><a href="index.html">回到原版入口</a></div></div>`;
+    <footer class="hp-foot"><div class="hp-wrap"><strong>卫戍协议规程数据库</strong><span>非官方玩家资料站 · 首页试用版</span><a href="index.html">回到原版入口</a></div></footer>`;
 
-  const mark = '<img src="home-preview/assets/mark.svg" alt="" width="34" height="34">';
+  const mark = '<img src="home-preview/assets/mark.svg" alt="" width="44" height="44">';
   const brand = document.createElement('button');
   brand.className = 'hp-brand';
   brand.type = 'button';
   brand.setAttribute('aria-label', '卫戍协议规程数据库，返回首页');
   brand.innerHTML = mark + '<span>卫戍协议规程<small>数据库</small></span>';
-  const homeButton = document.createElement('button');
-  homeButton.className = 'hp-home-button';
-  homeButton.type = 'button';
-  homeButton.title = '返回首页';
-  homeButton.setAttribute('aria-label', '返回首页');
-  homeButton.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>';
   const drawerHome = document.createElement('button');
   drawerHome.type = 'button';
   drawerHome.className = 'mobile-nav-item hp-drawer-home';
@@ -82,16 +78,43 @@
   let timer;
   let pointer;
   let suppressClick = 0;
+  let slideAnimations = [];
+  let about;
+
+  const wrapSlide = requested => (requested + slides.length) % slides.length;
+  const offset = x => `translateX(${x}px)`;
+
+  function clearSlideMotion() {
+    slideAnimations.forEach(animation => animation.cancel());
+    slideAnimations = [];
+    for (const slide of slides) {
+      slide.classList.remove('hp-sliding');
+      slide.style.transform = '';
+    }
+  }
+
+  function moveSlides(outgoing, incoming, from, to, width, direction) {
+    const options = { duration:320, easing:'cubic-bezier(.22,.67,.32,1)', fill:'both' };
+    outgoing.classList.add('hp-sliding');
+    incoming.classList.add('hp-sliding');
+    slideAnimations = [
+      outgoing.animate([{ transform:offset(from) }, { transform:offset(to) }], options),
+      incoming.animate([{ transform:offset(from + direction * width) }, { transform:offset(to + direction * width) }], options),
+    ];
+    slideAnimations[0].onfinish = clearSlideMotion;
+  }
 
   function schedule() {
     clearTimeout(timer);
     if (home.hidden || !visible || over || pointer || document.hidden || motion.matches ||
-      banner.querySelector(':focus-visible') || _topOverlay()) return;
+      banner.querySelector(':focus-visible') || about?.open || _topOverlay()) return;
     timer = setTimeout(() => showSlide(index + 1), Math.max(5000, manualUntil - performance.now()));
   }
 
-  function showSlide(requested, manual = false) {
-    index = (requested + slides.length) % slides.length;
+  function showSlide(requested, manual = false, drag = 0, animate = true) {
+    const previous = index;
+    index = wrapSlide(requested);
+    if (neutral) clearSlideMotion();
     slides.forEach((slide, position) => {
       const on = position === index;
       slide.classList.toggle('hp-active', on);
@@ -99,7 +122,12 @@
       if (on) { slide.removeAttribute('aria-hidden'); dots[position].setAttribute('aria-current', 'true'); }
       else { slide.setAttribute('aria-hidden', 'true'); dots[position].removeAttribute('aria-current'); }
     });
-    caption.querySelector('b').textContent = `0${index + 1}`;
+    if (neutral && animate && previous !== index && !motion.matches && !home.hidden) {
+      const width = stage.clientWidth;
+      const direction = Math.sign(requested - previous);
+      moveSlides(slides[previous], slides[index], drag, -direction * width, width, direction);
+    }
+    caption.querySelector('b').textContent = String(index + 1).padStart(2, '0');
     caption.querySelector('span').textContent = pictures[index][0];
     if (manual) manualUntil = performance.now() + 10000;
     schedule();
@@ -114,6 +142,8 @@
     }
     document.body.classList.toggle('hp-show', isHome);
     home.hidden = !isHome;
+    if (isHome) brand.setAttribute('aria-current', 'page');
+    else brand.removeAttribute('aria-current');
     if (isHome) {
       document.querySelector('.tab.active')?.removeAttribute('aria-current');
       document.querySelector('[data-mobile-tab][aria-current="page"]')?.removeAttribute('aria-current');
@@ -121,7 +151,7 @@
       over = false;
       manualUntil = 0;
       home.scrollTop = 0;
-      showSlide(0);
+      showSlide(0, false, 0, false);
       if (focus) home.focus({ preventScroll: true });
     } else {
       document.querySelector('.tab.active')?.setAttribute('aria-current', 'page');
@@ -158,7 +188,7 @@
   }
 
   function setupEvents() {
-    for (const button of [brand, homeButton, drawerHome]) button.addEventListener('click', () => navigate(true, true));
+    for (const button of [brand, drawerHome]) button.addEventListener('click', () => navigate(true, true));
     document.addEventListener('click', event => {
       if (home.hidden || !event.target.closest('.tab[data-tab], [data-mobile-tab]')) return;
       navigate(false);
@@ -187,18 +217,50 @@
     stage.addEventListener('dragstart', event => event.preventDefault());
     stage.addEventListener('pointerdown', event => {
       if (!event.isPrimary || event.button !== 0) return;
-      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      suppressClick = 0;
+      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, drag:0 };
       schedule();
+    });
+    if (neutral) window.addEventListener('pointermove', event => {
+      if (pointer?.id !== event.pointerId) return;
+      const dx = event.clientX - pointer.x;
+      const dy = event.clientY - pointer.y;
+      if (!pointer.horizontal && (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy) * 1.3)) return;
+      if (!pointer.horizontal) {
+        pointer.horizontal = true;
+        stage.setPointerCapture(event.pointerId);
+        stage.classList.add('hp-dragging');
+      }
+      if (motion.matches) return;
+      clearSlideMotion();
+      const width = stage.clientWidth;
+      const drag = Math.max(-width, Math.min(width, dx));
+      const direction = drag > 0 ? -1 : 1;
+      pointer.drag = drag;
+      const next = slides[wrapSlide(index + direction)];
+      next.classList.add('hp-sliding');
+      slides[index].style.transform = offset(drag);
+      next.style.transform = offset(drag + direction * width);
     });
     const finish = event => {
       if (pointer?.id !== event.pointerId) return;
       const dx = event.clientX - pointer.x;
       const dy = event.clientY - pointer.y;
+      const { drag, horizontal } = pointer;
       pointer = null;
+      stage.classList.remove('hp-dragging');
+      if (horizontal) suppressClick = performance.now() + 300;
       if (event.type === 'pointerup' && Math.abs(dx) >= 54 && Math.abs(dx) > Math.abs(dy) * 1.3) {
         suppressClick = performance.now() + 300;
-        showSlide(index + (dx < 0 ? 1 : -1), true);
-      } else schedule();
+        showSlide(index + (dx < 0 ? 1 : -1), true, drag);
+      } else {
+        if (drag) {
+          clearSlideMotion();
+          const direction = drag > 0 ? -1 : 1;
+          moveSlides(slides[index], slides[wrapSlide(index + direction)], drag, 0, stage.clientWidth, direction);
+        }
+        schedule();
+      }
     };
     window.addEventListener('pointerup', finish);
     window.addEventListener('pointercancel', finish);
@@ -210,15 +272,48 @@
     }, true);
   }
 
+  function setupAbout() {
+    about = document.createElement('dialog');
+    about.className = 'hp-about';
+    about.setAttribute('aria-labelledby', 'hp-about-title');
+    about.innerHTML = '<form method="dialog" class="hp-about-head"><h2 id="hp-about-title">关于</h2><button type="submit" class="hp-link hp-secondary" autofocus>关闭</button></form><p>内容待补充。</p>';
+    document.body.append(about);
+    const buttons = ['tab', 'mobile-nav-item'].map(className => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = className;
+      button.textContent = '关于';
+      button.setAttribute('aria-haspopup', 'dialog');
+      return button;
+    });
+    nav.querySelector('[data-tab="all"]').after(buttons[0]);
+    document.querySelector('#mobile-ban-open').before(buttons[1]);
+    buttons.forEach((button, position) => button.addEventListener('click', () => {
+      if (position) setMobileNav(false);
+      about.showModal();
+      schedule();
+      about.addEventListener('close', () => {
+        (position ? document.querySelector('#mobile-menu-open') : button).focus();
+        schedule();
+      }, { once:true });
+    }));
+  }
+
   const style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = 'home-preview/preview.css';
+  style.href = neutral ? 'home-preview/neutral.css' : 'home-preview/preview.css';
   style.addEventListener('load', () => {
-    header.append(brand);
-    nav.append(homeButton);
     nav.after(home);
+    header.append(brand, nav);
+    nav.setAttribute('role', 'navigation');
+    nav.setAttribute('aria-label', '网站栏目');
+    document.querySelector('#ban-open-btn').insertAdjacentHTML('afterbegin', '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11"/><path d="M8 4v4m5 2v4m-7 2v4"/></svg>');
     document.querySelector('.mobile-nav-head').after(drawerHome);
     document.body.classList.add('hp-preview');
+    if (neutral) {
+      document.body.classList.add('hp-neutral');
+      setupAbout();
+    }
     setupEvents();
     if (location.hash !== '#workspace') setSurface(true);
   }, { once: true });

@@ -1,0 +1,162 @@
+@import url('./preview.css');
+
+body.hp-neutral > header { gap:clamp(14px,1.2vw,26px); }
+body.hp-neutral .tabs .tab:first-child { margin-inline-start:0; }
+body.hp-neutral #ban-count { display:none; }
+
+.hp-neutral .hp-about {
+  width:min(480px, calc(100% - 36px)); margin:auto; padding:26px;
+  color:var(--hp-light); background:#222629; border:1px solid #4c565b; border-top:2px solid var(--hp-mint);
+}
+.hp-neutral .hp-about::backdrop { background:rgb(9 14 15 / .75); }
+.hp-about-head { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.hp-about-head button { min-height:44px; padding-inline:12px; cursor:pointer; }
+.hp-about > p { margin-top:12px; color:var(--hp-dim); }
+
+.hp-neutral .hp-stage { user-select:none; -webkit-user-select:none; cursor:grab; }
+.hp-neutral .hp-stage:has(.hp-sliding), .hp-neutral .hp-stage.hp-dragging { overflow:clip; }
+.hp-neutral .hp-stage.hp-dragging { cursor:grabbing; }
+.hp-neutral .hp-stage .hp-slide { transition:none; }
+.hp-neutral .hp-stage .hp-sliding { visibility:visible; opacity:1; }
+.hp-neutral .hp-feature > img { object-fit:contain; align-self:center; background:#294340; }
+.hp-aegir { grid-template-columns:44% 56%; }
+.hp-aegir h2 { color:#d5e8dc; }
+.hp-aegir figure { margin-inline:clamp(8px,2.5vw,45px) 0; }
+.hp-aegir figure img { max-height:clamp(300px,55svh,560px); }
+
+@media (769px <= width <= 1080px) {
+  body.hp-neutral > header { gap:12px; padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right)); }
+  body.hp-neutral > header .tabs { gap:2px; }
+  .hp-neutral .hp-brand { font-size:17px; gap:7px; }
+  .hp-neutral .hp-brand img { width:34px; height:34px; }
+  body.hp-neutral .tabs .tab { padding-inline:6px; font-size:15px; }
+  body.hp-neutral #ban-open-btn { gap:5px; }
+}
+@media (max-width:768px) {
+  body.hp-neutral > header { gap:10px; }
+  .hp-aegir { grid-template-columns:minmax(0,1fr); }
+  .hp-aegir figure img { height:clamp(158px,26svh,245px); }
+}
+
+
+/* Match workspace palette shared by all preview content and controls. */
+body.hp-neutral:not(.hp-show) > :is(.container, .mobile-nav, .ban-overlay, .mobile-detail-open) {
+  --bg: #222629;
+  --bg-deep: #171b1e;
+  --bg-card: #2b3034;
+  --bg-panel: #353b40;
+  --bg-hover: #3c4448;
+  --text: #f1f0eb;
+  --text-dim: #d7dbd9;
+  --text-mute: #b7bfbe;
+  --text-off: #a3adac;
+  --border: #4c565b;
+  --border-strong: #707d80;
+  --line: #464e53;
+  --accent-soft: #364842;
+}
+
+body.hp-neutral:not(.hp-show) > .container {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.hp-neutral > .container :is(.detail-panel, .article-masthead) { border-top-color:var(--border-strong); }
+.hp-neutral > .container .dp-crumbs { background:var(--bg-panel); }
+.hp-neutral > .container :is(.cov-block-header,.tier-section-title,.cb-sec-title,.enemy-train-card,.spawn-group,.lib-card,.strategy-card,.map-entry) { background:var(--bg-card); }
+.hp-neutral > .container :is(.enemy-train-card:hover,.lib-card:hover,.strategy-card:hover,.map-entry:hover) { background:var(--bg-hover); }
+.hp-neutral > .container :is(.map-entry.selected,.lib-card.selected,.article-card[aria-current="true"]) { background:var(--bg-card); border-color:var(--accent-dim); box-shadow:inset 3px 0 var(--accent); }
+.hp-neutral > .container :is(.search-box,.lib-search,.filter-select,.ms-toggle) { background:var(--bg-card); border-color:var(--border-strong); color:var(--text); }
+.hp-neutral > .container :is(input,textarea)::placeholder { color:var(--text-mute); opacity:1; }
+
+.hp-neutral #tab-covenant .cov-dir-item:not(.selected):not(.banned) .cov-dir-icon-wrap { background:var(--bg-panel); border-color:var(--border-strong); box-shadow:none; }
+.hp-neutral #tab-op-query :is(.op-bubble.unselected .op-bubble-name,.qf-chip[data-oq-option="unselected"].active) { color:var(--blue); }
+.hp-neutral #tab-op-query .qf-chip[data-oq-option="unselected"].active { background:var(--blue-soft); }
+.hp-neutral #tab-op-query :is(.op-bubble.banned .op-bubble-name,.qf-chip[data-oq-option="ban"].active) { color:var(--red); }
+.hp-neutral #tab-op-query .qf-chip[data-oq-option="ban"].active { background:var(--red-soft); }
+.hp-neutral #tab-guide .lib-card-title { color:var(--text); }
+.hp-neutral #tab-guide .gf-ban-btn:not([aria-pressed="true"]) { background:var(--bg-card); color:var(--text); border-color:var(--border-strong); }
+.hp-neutral #tab-guide .gf-ban-btn:not([aria-pressed="true"]):hover { background:var(--bg-hover); }
+.hp-neutral :is(.lib-tag-ic,.lib-op-tier,.gd-op-tier,.gd-gear-badge) { background:var(--bg-panel); }
+
+.hp-neutral #guide-article-index .article-card { gap:0; padding:0; overflow:hidden; }
+.hp-neutral #guide-article-index .article-card:focus-visible { outline-offset:-3px; }
+.hp-neutral #guide-article-index .article-card-body { padding:11px 12px 14px; }
+.hp-neutral #guide-article-index .article-cover { border-radius:0; background:var(--bg-deep); }
+.hp-neutral #guide-article-index .article-card[aria-current="true"] .article-card-body { border-inline-start:3px solid var(--accent); padding-inline-start:9px; }
+.hp-neutral #guide-article-reader { max-inline-size:76ch; margin-inline:auto; }
+.hp-neutral #guide-article-reader .article-masthead { padding-top:20px; }
+.hp-neutral #guide-article-reader .article-masthead h2 { text-wrap:balance; }
+.hp-neutral #guide-article-reader :is(.article-section,.article-summary-lead) { line-height:1.75; }
+.hp-neutral #guide-article-reader .article-section p { max-inline-size:38em; }
+.hp-neutral #guide-article-reader .article-masthead h2:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.hp-neutral #guide-article-reader :is(.article-note,.article-figure,.article-fact) { background:var(--bg-panel); }
+.hp-neutral #guide-article-reader .article-back { background:transparent; color:var(--accent-glow); border-color:var(--accent-dim); }
+.hp-neutral #guide-article-reader .article-back:hover { background:var(--accent-soft); color:var(--text); }
+.hp-neutral #guide-article-reader :is(.map-switch,.map-switch-bar,.map-open-reference) { background:var(--bg-panel); }
+.hp-neutral #guide-article-reader :is(.map-switch,.map-switch-bar,.map-switch-thumb,.map-switch-opt,.map-switch-option) { border-radius:var(--radius-control); }
+.hp-neutral #guide-article-reader .map-switch-thumb { background:var(--hp-mint); }
+.hp-neutral #guide-article-reader .map-plan-actions .map-open-reference { background:transparent; min-height:44px; }
+.hp-neutral #guide-article-reader .map-plan-actions .map-reference-context { flex-basis:100%; }
+
+
+.hp-neutral #tab-enemy .enemy-train-card { background:var(--bg-panel); border-inline-start-color:var(--border-strong); }
+.hp-neutral #tab-enemy .enemy-train-card:has(.enemy-train-card-head:hover) { background:var(--bg-hover); border-inline-start-color:var(--accent); }
+.hp-neutral .spawn-round:not(.active) { background:var(--bg-deep); border-color:var(--border-strong); }
+.hp-neutral .spawn-type-title { color:var(--text); border-inline-start-color:var(--border-strong); }
+.hp-neutral .spawn-group { background:var(--bg); border-color:var(--border); }
+.hp-neutral .spawn-group-title { padding-block-end:8px; border-bottom:1px solid var(--line); }
+.hp-neutral .spawn-unit-count { background:var(--bg-deep); }
+.hp-neutral .map-archive-field { background:var(--bg-deep); }
+
+@media (min-width:1100px) {
+  .hp-neutral .app-layout:has(#tab-articles.active) > .app-main { flex-basis:35%; }
+  .hp-neutral .app-layout:has(#tab-articles.active) > .detail-panel { flex-basis:65%; }
+  .hp-neutral .app-layout:has(#tab-articles.active) .dp-body { padding-inline:clamp(34px,4vw,76px); }
+}
+
+@media (max-width:768px) {
+  body.hp-neutral:not(.hp-show) > .mobile-nav { background:var(--bg-card); }
+  .hp-neutral .detail-panel .mobile-detail-handle { background:var(--bg-card); color:var(--text-dim); }
+
+}
+
+/* A single fill moves behind the seven equal jump targets. */
+.hp-neutral #op-query-view > .tier-tabs {
+  --tier-gap:4px;
+  --tier-slot:0;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:var(--tier-gap);
+  isolation:isolate;
+}
+.hp-neutral #op-query-view > .tier-tabs::before {
+  content:''; position:absolute; grid-area:1 / 1 / 2 / 2; inset:0;
+  pointer-events:none; border:1px solid var(--accent-dim); border-radius:var(--radius-control);
+  background:var(--accent-soft); box-shadow:inset 0 -2px var(--accent);
+  transform:translateX(calc(var(--tier-slot) * (100% + var(--tier-gap))));
+  transition:transform .22s cubic-bezier(.2,.75,.3,1);
+}
+.hp-neutral #op-query-view > .tier-tabs:not(:has(.active))::before { visibility:hidden; transition:none; }
+.hp-neutral #op-query-view > .tier-tabs:has([data-tt="1"].active) { --tier-slot:1; }
+.hp-neutral #op-query-view > .tier-tabs:has([data-tt="2"].active) { --tier-slot:2; }
+.hp-neutral #op-query-view > .tier-tabs:has([data-tt="3"].active) { --tier-slot:3; }
+.hp-neutral #op-query-view > .tier-tabs:has([data-tt="4"].active) { --tier-slot:4; }
+.hp-neutral #op-query-view > .tier-tabs:has([data-tt="5"].active) { --tier-slot:5; }
+.hp-neutral #op-query-view > .tier-tabs:has([data-tt="6"].active) { --tier-slot:6; }
+.hp-neutral #op-query-view > .tier-tabs .tier-tab {
+  position:relative; min-width:0; padding:4px 1px; line-height:1.1; letter-spacing:0;
+  background:transparent; box-shadow:none; border-radius:var(--radius-control);
+}
+.hp-neutral #op-query-view > .tier-tabs .tier-tab:hover { color:var(--text); border-color:var(--border-strong); }
+.hp-neutral #op-query-view > .tier-tabs .tier-tab.active { color:var(--accent-glow); border-color:transparent; }
+.hp-neutral #op-query-view > .tier-tabs [data-filter-jump] { white-space:normal; word-break:break-all; font-size:clamp(11px,1.4vw,15px); }
+@media (max-width:500px) { .hp-neutral #op-query-view > .tier-tabs [data-filter-jump] { text-wrap:balance; } }
+@media (prefers-reduced-motion:reduce) { .hp-neutral #op-query-view > .tier-tabs::before { transition:none; } }
+
+.hp-neutral #enemy-view .bounty-card { background:none; border:0; box-shadow:none; }
+.hp-neutral #enemy-view .bounty-group + .bounty-group { margin-top:18px; }
+.hp-neutral #enemy-view .bounty-group > h4 {
+  display:flex; align-items:baseline; gap:8px; margin:0 0 10px; padding:7px 10px;
+  background:var(--bg-card); border-inline-start:2px solid var(--border-strong); color:var(--gold); font-size:.86em;
+}
+.hp-neutral #enemy-view .bounty-group > h4 small { color:var(--text-mute); font-size:.84em; font-weight:500; }

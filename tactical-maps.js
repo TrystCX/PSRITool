@@ -6985,7 +6985,22 @@ const TacticalMaps = (() => {
     return parts.length > 1 ? parts.slice(1).join(' · ') : parts[0];
   }
 
-  function planCard(map, plan, mirrored = false) {
+  function mapFormulaReference(plan) {
+    if (!plan.id.startsWith('derived-')) return;
+    return resolvePlan(`large-${plan.mapId}-base`);
+  }
+
+  function groupSmallBosses(entries) {
+    const groups = new Map();
+    for (const plan of entries) {
+      const boss = plan.bosses?.[0] || plan.id;
+      if (!groups.has(boss)) groups.set(boss, []);
+      groups.get(boss).push(plan);
+    }
+    return [...groups.values()].flat();
+  }
+
+  function planCard(map, plan, mirrored = false, preview = false) {
     const indexed = !plan.placements?.length;
     const variant = boardVariant(plan);
     const view = mirrored ? mirroredView(map, plan) : plan;
@@ -6997,18 +7012,27 @@ const TacticalMaps = (() => {
     const authorNotes = notes.length ? `<aside class="map-plan-notes" aria-label="备注"><h6>备注</h6><ul>${notes.map(note => `<li>${text(note)}</li>`).join('')}</ul></aside>` : '';
     const content = `<div class="map-plan-content${isFormula ? ' map-plan-formula' : ''}">${placements}${authorNotes}</div>`;
     const bosses = plan.bosses?.map(text).join(' / ') || '';
-    const mirrorable = plan.stage === 'large' && !indexed;
+    const mirrorable = !indexed && (plan.stage === 'large' || (preview && !isFormula && plan.stage === 'small' &&
+      notes.some(note => /可左右镜像|右侧建议镜像/.test(note))));
+    const mapReference = preview ? mapFormulaReference(plan) : undefined;
+    const title = displayPlanTitle(plan);
+    const planTitle = preview && mirrored && plan.stage === 'small'
+      ? title.replace(/ · 左侧$/, ' · 右侧（镜像）') : title;
     const badge = indexed ? `<span>${plan.referenceLabel ? '原图站位' : '暂无坐标图'}</span>` : '';
     const mirrorButton = mirrorable ? `<button type="button" class="map-mirror" data-plan-mirror="${plan.id}" aria-pressed="${mirrored}">${mirrored ? '还原' : '镜像'}</button>` : '';
     return `<section class="map-plan" data-plan-id="${plan.id}">
       ${bosses || indexed || mirrorable ? `<div class="map-plan-head"><span>${bosses}</span><span class="map-plan-head-tools">${badge}${mirrorButton}</span></div>` : ''}
-      <h5>${text(displayPlanTitle(plan))}</h5>${content}
-      ${mirrored ? '<p class="map-help">镜像视图：大型 Boss 左右完全镜像，站位与地图已同步翻转。</p>' : ''}
+      <h5>${text(planTitle)}</h5>${content}
+      ${mirrored ? (preview && plan.stage === 'small'
+        ? '<p class="map-help">镜像视图：格位和朝向已翻转。备注与原图沿用原方案。</p>'
+        : '<p class="map-help">镜像视图：大型 Boss 左右完全镜像，站位与地图已同步翻转。</p>') : ''}
       ${plan.side === 'right' && !indexed && !mirrored ? '<p class="map-help">右侧方案的行列从当前视图左上角起算。</p>' : ''}
       ${indexed && !plan.referenceLabel ? '<p class="map-help">可打开原图查看干员格位与朝向。</p>' : ''}
       <div class="map-plan-actions">
-        <button type="button" class="map-open-reference" data-map-reference="${plan.id}" aria-haspopup="dialog">查看原图</button>
-        <span>${referenceType(plan)}</span>
+        <button type="button" class="map-open-reference" data-map-reference="${mapReference?.id ?? plan.id}" aria-haspopup="dialog">查看原图</button>
+        ${mapReference
+          ? `<button type="button" class="map-open-reference" data-map-reference="${plan.id}" aria-haspopup="dialog">通用公式原图</button><span class="map-reference-context">本图原图展示该地图的基础摆法，完整的 Boss 对策见站位图与通用公式原图。</span>`
+          : `<span>${referenceType(plan)}</span>`}
       </div>
     </section>`;
   }
@@ -7608,6 +7632,7 @@ const TacticalMaps = (() => {
   }
 
   function mountArticle(container) {
+    const preview = document.body.classList.contains('hp-neutral');
     mountReferenceViewer(container);
     const hpPanel = mountHpDialog(container, {
       selectedMapId: () => selectedMapId
@@ -7675,7 +7700,8 @@ const TacticalMaps = (() => {
       const stageTitles = map.id === 'formula' ? { large: '大型 BOSS · 基础公式', small: '小型 BOSS · 半公式' } : stages;
       const renderStage = stage => {
         const title = stageTitles[stage];
-        const shown = matches.filter(plan => plan.stage === stage);
+        const entries = matches.filter(plan => plan.stage === stage);
+        const shown = preview && stage === 'small' ? groupSmallBosses(entries) : entries;
         let notice = '';
         if (map.id === 'formula') notice = stage === 'large'
           ? '大体型 BOSS 的落点见各地图对应对策；编号对应图旁备注。'
@@ -7684,7 +7710,7 @@ const TacticalMaps = (() => {
           ? '这类站位收录在「泛用阿戈尔」，请切换分队查看。'
           : `还没有收录「${name(map)}」的${title}站位。`;
         count += shown.length;
-        return `<section class="map-stage" data-stage="${stage}"><h4>${title}</h4>${notice ? `<p class="map-help">${notice}</p>` : ''}${shown.map(plan => planCard(map, plan, mirroredPlans.has(plan.id))).join('')}</section>`;
+        return `<section class="map-stage" data-stage="${stage}"><h4>${title}</h4>${notice ? `<p class="map-help">${notice}</p>` : ''}${shown.map(plan => planCard(map, plan, mirroredPlans.has(plan.id), preview)).join('')}</section>`;
       };
       const groups = map.id === 'formula' ? [['boss', 'BOSS 战', ['large', 'small']]]
         : [['road', '道中', ['early', 'late']], ['boss', 'BOSS 战', ['large', 'small']]];
@@ -7713,7 +7739,7 @@ const TacticalMaps = (() => {
       const plan = rawId.includes('@') ? { ...base, id: rawId } : base;
       if (!mirroredPlans.delete(rawId)) mirroredPlans.add(rawId);
       const section = results.querySelector(`.map-plan[data-plan-id="${rawId}"]`);
-      if (section) section.outerHTML = planCard(byId(selectedMapId), plan, mirroredPlans.has(rawId));
+      if (section) section.outerHTML = planCard(byId(selectedMapId), plan, mirroredPlans.has(rawId), preview);
       results.querySelector(`[data-plan-mirror="${rawId}"]`)?.focus();
     });
     results.addEventListener('dblclick', event => {
