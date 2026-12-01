@@ -2831,10 +2831,10 @@
 
   .mobile-menu-btn, .mobile-nav, .mobile-scrim, .mobile-detail-handle, .mobile-detail-open { display: none; }
   @media (max-width: 768px) {
-    header { min-height: 58px; display: flex; align-items: center; justify-content: center; padding: calc(10px + env(safe-area-inset-top)) 56px 10px; }
+    header { min-height: calc(58px + env(safe-area-inset-top)); display: flex; align-items: center; justify-content: center; padding: calc(10px + env(safe-area-inset-top)) 56px 10px; }
     header h1 { font-size: 1.05em; letter-spacing: 1px; text-indent: 0; white-space: nowrap; }
-    .mobile-menu-btn { display: grid; place-items: center; position: absolute; left: 12px; top: 8px; width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-panel); color: var(--accent-glow); font-size: 22px; cursor: pointer; }
-    .container { padding: 12px max(12px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); z-index: auto; }
+    .mobile-menu-btn { display: grid; place-items: center; position: absolute; left: 12px; top: calc(8px + env(safe-area-inset-top)); width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-panel); color: var(--accent-glow); font-size: 22px; cursor: pointer; }
+    .container { padding: 12px max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left)); z-index: auto; }
     .tabs { display: none; }
     .app-layout { display: block; overflow: hidden; }
     .app-main { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding-bottom: calc(46px + env(safe-area-inset-bottom)); }
