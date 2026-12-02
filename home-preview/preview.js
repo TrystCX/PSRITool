@@ -1,5 +1,6 @@
 (() => {
-  const neutral = new URLSearchParams(location.search).get('palette') === 'neutral';
+  if (siteAppearance === 'legacy') return;
+  const neutral = siteAppearance === 'neutral';
   const header = document.querySelector('body > header');
   const nav = document.querySelector('.tabs');
   const scroller = document.querySelector('.app-main');
@@ -53,7 +54,7 @@
         </aside>
       </div>
     </section>
-    <footer class="hp-foot"><div class="hp-wrap"><strong>卫戍协议规程数据库</strong><span>非官方玩家资料站 · 首页试用版</span><a href="index.html">回到原版入口</a></div></footer>`;
+    <footer class="hp-foot"><div class="hp-wrap"><strong>卫戍协议规程数据库</strong><span>非官方玩家资料站${neutral ? '' : ' · 首页试用版'}</span>${neutral ? '' : '<a href="?home=legacy">回到原版入口</a>'}</div></footer>`;
 
   const mark = '<img src="home-preview/assets/mark.svg" alt="" width="44" height="44">';
   const brand = document.createElement('button');
@@ -106,8 +107,15 @@
 
   function schedule() {
     clearTimeout(timer);
+    if (about) {
+      about.inert = !!_topOverlay();
+      if (!about.hidden) {
+        document.querySelector('.tab.active')?.removeAttribute('aria-current');
+        document.querySelector('[data-mobile-tab][aria-current="page"]')?.removeAttribute('aria-current');
+      }
+    }
     if (home.hidden || !visible || over || pointer || document.hidden || motion.matches ||
-      banner.querySelector(':focus-visible') || about?.open || _topOverlay()) return;
+      banner.querySelector(':focus-visible') || _topOverlay()) return;
     timer = setTimeout(() => showSlide(index + 1), Math.max(5000, manualUntil - performance.now()));
   }
 
@@ -133,15 +141,25 @@
     schedule();
   }
 
-  function setSurface(isHome, focus = false) {
-    if (!isHome && home.hidden) return;
-    if (isHome) {
+  function setSurface(surface, focus = false) {
+    const isHome = surface === true;
+    const isAbout = surface === 'about' && !!about;
+    if (isHome || isAbout) {
       if (_overlayStates.ban.open) closeBanModal();
       if (_overlayStates.nav.open) setMobileNav(false);
       if (_overlayStates.detail.open) setMobileDetail(false);
     }
     document.body.classList.toggle('hp-show', isHome);
+    document.body.classList.toggle('hp-reading', isAbout);
     home.hidden = !isHome;
+    if (about) {
+      about.hidden = !isAbout;
+      about.inert = !!_topOverlay();
+    }
+    document.querySelectorAll('[data-about-sources]').forEach(button => {
+      if (isAbout) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    });
     if (isHome) brand.setAttribute('aria-current', 'page');
     else brand.removeAttribute('aria-current');
     if (isHome) {
@@ -158,15 +176,24 @@
       drawerHome.removeAttribute('aria-current');
       syncMobileNav();
     }
+    if (isAbout) {
+      about.scrollTop = 0;
+      if (focus) about.focus({ preventScroll: true });
+    } else if (!isHome && focus) {
+      scroller.tabIndex = -1;
+      scroller.focus({ preventScroll: true });
+    }
     schedule();
   }
 
-  function navigate(isHome, focus = false) {
+  function navigate(surface, focus = false) {
     const next = new URL(location.href);
-    next.hash = isHome ? '' : 'workspace';
+    next.hash = surface === 'about' ? 'about' : surface ? '' : 'workspace';
     if (next.href !== location.href) history.pushState(null, '', next);
-    setSurface(isHome, focus);
+    setSurface(surface, focus);
   }
+
+  const locationSurface = () => location.hash === '#about' && about ? 'about' : location.hash !== '#workspace';
 
   function openTarget(target) {
     if (target === 'setup') {
@@ -190,15 +217,15 @@
   function setupEvents() {
     for (const button of [brand, drawerHome]) button.addEventListener('click', () => navigate(true, true));
     document.addEventListener('click', event => {
-      if (home.hidden || !event.target.closest('.tab[data-tab], [data-mobile-tab]')) return;
+      if ((home.hidden && (!about || about.hidden)) || !event.target.closest('.tab[data-tab], [data-mobile-tab]')) return;
       navigate(false);
     }, true);
     document.addEventListener('keydown', event => {
-      if (!home.hidden && ['q','e','a','d'].includes(event.key.toLowerCase()) && !_topOverlay() && !event.target.closest?.('input,textarea,select,[contenteditable]')) {
+      if ((!home.hidden || (about && !about.hidden)) && ['q','e','a','d'].includes(event.key.toLowerCase()) && !_topOverlay() && !event.target.closest?.('input,textarea,select,[contenteditable]')) {
         event.preventDefault();
       }
-    });
-    window.addEventListener('popstate', () => setSurface(location.hash !== '#workspace'));
+    }, true);
+    window.addEventListener('popstate', () => setSurface(locationSurface(), true));
     home.addEventListener('click', event => {
       const target = event.target.closest('[data-hp-target]');
       if (target) openTarget(target.dataset.hpTarget);
@@ -273,29 +300,36 @@
   }
 
   function setupAbout() {
-    about = document.createElement('dialog');
+    const sources = window.ABOUT_SOURCES;
+    const escape = text => String(text).replace(/[&<>"']/g, character => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[character]));
+    about = document.createElement('main');
+    about.id = 'hp-about';
     about.className = 'hp-about';
+    about.hidden = true;
+    about.tabIndex = -1;
     about.setAttribute('aria-labelledby', 'hp-about-title');
-    about.innerHTML = '<form method="dialog" class="hp-about-head"><h2 id="hp-about-title">关于</h2><button type="submit" class="hp-link hp-secondary" autofocus>关闭</button></form><p>内容待补充。</p>';
+    about.innerHTML = `<article class="hp-about-body"><div class="hp-about-head"><h1 id="hp-about-title">关于与资料来源</h1></div>
+        ${sources ? `<p class="hp-about-intro">${escape(sources.introduction)}</p>
+        <p class="hp-about-date">本说明核对日期：${escape(sources.checked_on)} · 以本地留档为依据</p>
+        <div class="hp-source-groups">${sources.groups.map(group => `<section class="hp-source-group" aria-labelledby="hp-source-${escape(group.id)}"><h2 id="hp-source-${escape(group.id)}">${escape(group.title)}</h2><div class="hp-source-content"><p class="hp-source-scope">${escape(group.scope)}</p><ul>${group.entries.map(entry => `<li><h3>${entry.url ? `<a href="${escape(entry.url)}" target="_blank" rel="noopener noreferrer">${escape(entry.label)}<span class="hp-source-external">（原始来源，新窗口）</span></a>` : escape(entry.label)}</h3><p>${escape(entry.note)}</p></li>`).join('')}</ul></div></section>`).join('')}</div>
+        <p class="hp-about-conditions">${escape(sources.closing)}</p>
+        <p><a href="fonts/NotoSansSC-OFL.txt" target="_blank" rel="noopener">阅读字体 OFL 1.1 许可<span class="hp-source-external">（新窗口）</span></a></p>` : '<p>资料来源未能加载，请刷新页面后重试。</p>'}
+      </article>`;
     document.body.append(about);
     const buttons = ['tab', 'mobile-nav-item'].map(className => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = className;
-      button.textContent = '关于';
-      button.setAttribute('aria-haspopup', 'dialog');
+      button.textContent = className === 'tab' ? '关于' : '关于与资料来源';
+      button.setAttribute('aria-label', '关于与资料来源');
+      button.dataset.aboutSources = '';
       return button;
     });
     nav.querySelector('[data-tab="all"]').after(buttons[0]);
     document.querySelector('#mobile-ban-open').before(buttons[1]);
     buttons.forEach((button, position) => button.addEventListener('click', () => {
       if (position) setMobileNav(false);
-      about.showModal();
-      schedule();
-      about.addEventListener('close', () => {
-        (position ? document.querySelector('#mobile-menu-open') : button).focus();
-        schedule();
-      }, { once:true });
+      navigate('about', true);
     }));
   }
 
@@ -310,12 +344,9 @@
     document.querySelector('#ban-open-btn').insertAdjacentHTML('afterbegin', '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11"/><path d="M8 4v4m5 2v4m-7 2v4"/></svg>');
     document.querySelector('.mobile-nav-head').after(drawerHome);
     document.body.classList.add('hp-preview');
-    if (neutral) {
-      document.body.classList.add('hp-neutral');
-      setupAbout();
-    }
+    if (neutral) setupAbout();
     setupEvents();
-    if (location.hash !== '#workspace') setSurface(true);
+    setSurface(locationSurface());
   }, { once: true });
   document.head.append(style);
 })();

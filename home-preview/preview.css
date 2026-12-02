@@ -146,7 +146,7 @@ body.hp-show #mobile-nav [data-mobile-group] { display:none; }
   .hp-stage { min-height:clamp(435px,70svh,610px); }
   .hp-copy h1 { font-size:clamp(45px,5.75vw,68px); }
 }
-@media(min-width:769px) and (max-width:900px) {
+@media(orientation: landscape) and (max-width:900px) {
   body.hp-preview > header { gap:11px; padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right)); min-height:calc(67px + env(safe-area-inset-top)); }
   body.hp-preview > header .tabs { gap:2px; }
   .hp-brand { font-size:17px; gap:7px; }
@@ -155,7 +155,13 @@ body.hp-show #mobile-nav [data-mobile-group] { display:none; }
   body.hp-preview #ban-open-btn { gap:5px; }
   body.hp-preview #ban-open-btn svg { width:15px; }
 }
-@media(max-width:768px) {
+@media (orientation: landscape) and (max-width:768px) {
+  body.hp-preview > header { flex-wrap:wrap; gap:0; min-height:0; }
+  body.hp-preview > header .tabs { flex-basis:100%; min-width:0; overflow-x:auto; }
+  body.hp-preview .tabs .tab { flex:none; }
+  .hp-copy h1 { white-space:normal; }
+}
+@media(orientation: portrait) {
   body.hp-preview { --hp-gutter:clamp(17px,5.5vw,42px); }
   body.hp-preview > header { min-height:calc(65px + env(safe-area-inset-top)); gap:10px; padding-left:max(12px,env(safe-area-inset-left)); }
   body.hp-preview > header > .mobile-menu-btn { position:static; flex:none; width:44px; height:44px; border-radius:0; background:var(--hp-deep); border-color:var(--hp-outline); }

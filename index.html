@@ -12,6 +12,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/protocol-180.png">
 <title>卫戍协议：规程 数据库</title>
 <script>
+const siteParams = new URLSearchParams(location.search);
+const siteAppearance = siteParams.get('home') === 'legacy' ? 'legacy'
+  : siteParams.get('home') === 'preview' && siteParams.get('palette') !== 'neutral' ? 'preview' : 'neutral';
+const mobileLayout = window.matchMedia('(orientation: portrait)');
 const CORE_COV_ORDER = ['炎', '萨尔贡', '维多利亚', '谢拉格', '阿戈尔', '叙拉古', '卡西米尔', '乌萨斯', '伊比利亚', '莱塔尼亚'];
 const ATTACH_COV_ORDER = ['精准', '迅捷', '灵巧', '坚守', '助力', '远见', '奇迹', '投资人', '突袭', '不屈', '调和', '协防干员', '独行', '聚合', '奥术'];
 function covIconUrl(name) {
@@ -809,7 +813,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   .gf-cov-grid .cb-chip > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; line-height: 1.1; }
   .gf-cov-grid .cb-chip-icwrap { width: min(52px, 100%); height: auto; aspect-ratio: 1 / 1; border-width: 2px; }
   .gf-cov-grid .cb-chip img { width: 80%; height: 80%; }
-  @media (min-width: 769px) {
+  @media (orientation: landscape) {
     #arch-panel-op .toolbar { padding-left: 4px; }
     .dp-op-head .op-class-tag { height: 39px; padding: 3px 10px; gap: 6px; }
     .dp-op-head .op-class-tag img { width: 30px; height: 30px; -webkit-mask-image: radial-gradient(ellipse, #000 55%, transparent 76%); mask-image: radial-gradient(ellipse, #000 55%, transparent 76%); }
@@ -1355,7 +1359,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
     background: rgba(18, 58, 49, .95);
     border-color: var(--accent);
   }
-  @media (max-width: 768px) {
+  @media (orientation: portrait) {
     .dp-guide-btn { min-height: 42px; }
   }
   .op-card { cursor: pointer; }
@@ -2334,7 +2338,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   .graph-op-row:hover .graph-op-row-bg { fill: rgba(0, 232, 184, 0.2); }
   .graph-op-row:hover text { fill: #eafff9; }
 
-  @media (max-width: 768px) {
+  @media (orientation: portrait) {
     /* 移动端保持原有观感：重置基准字号，不随桌面 1.5x 放大 */
     body { font-size: 14.5px; }
     .app-layout { flex-direction: column; }
@@ -2844,7 +2848,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   }
 
   .mobile-menu-btn, .mobile-nav, .mobile-scrim, .mobile-detail-handle, .mobile-detail-open { display: none; }
-  @media (max-width: 768px) {
+  @media (orientation: portrait) {
     header { min-height: calc(58px + env(safe-area-inset-top)); display: flex; align-items: center; justify-content: center; padding: calc(10px + env(safe-area-inset-top)) 56px 10px; }
     header h1 { font-size: 1.05em; letter-spacing: 1px; text-indent: 0; white-space: nowrap; }
     .mobile-menu-btn { display: grid; place-items: center; position: absolute; left: 12px; top: calc(8px + env(safe-area-inset-top)); width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-panel); color: var(--accent-glow); font-size: 22px; cursor: pointer; }
@@ -2952,7 +2956,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   }
 
   /* 窄屏触摸优化：消除触摸设备残留的 hover / 焦点状态，保留选中与明确反馈动画 */
-  @media (max-width: 768px) {
+  @media (orientation: portrait) {
     button, [role="button"], a { -webkit-tap-highlight-color: transparent; }
     /* 键盘焦点沿用全站焦点环。 */
 
@@ -3044,7 +3048,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   }
 
   /* 窄屏信息密度：保持单行导航、清晰头像与可触控的机变阶段 */
-  @media (max-width: 768px) {
+  @media (orientation: portrait) {
     .tier-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 0 -2px 14px; padding: 5px 2px 9px; scrollbar-width: none; }
     .tier-tabs::-webkit-scrollbar { display: none; }
     .tier-tab { flex: 0 0 auto; min-width: 48px; min-height: 40px; padding: 7px 11px; border-radius: 8px; font-size: .78em; letter-spacing: .03em; }
@@ -3091,7 +3095,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   #op-query-view > .tier-tabs { display: grid; grid-template-columns: 1.45fr repeat(6, minmax(0, 1fr)); gap: 6px; flex-wrap: nowrap; }
   #op-query-view > .tier-tabs .tier-tab { min-width: 0; padding-left: 7px; padding-right: 7px; }
   .oq-tier-desktop { display: none; }
-  @media (min-width: 769px) {
+  @media (orientation: landscape) {
     #tab-guide .lib-card-ops { margin-right: 8px; margin-left: 8px; gap: 3px; }
     #tab-guide .lib-card-foot { border-top: 0; }
     #tab-guide .lib-card-tags { height: 68px; padding: 8px 10px 0; gap: 8px; }
@@ -3123,7 +3127,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
     #tab-guide .lib-sort-btn:not(.on):hover, #tab-guide .lib-sort-dir:hover { color: var(--text); background: var(--bg-hover); }
   }
 
-  @media (max-width: 768px) {
+  @media (orientation: portrait) {
     #op-query-view > .tier-tabs { display: grid; grid-template-columns: 1.5fr repeat(6, minmax(0, 1fr)); gap: 4px; overflow: visible; margin: 0 0 12px; }
     #op-query-view > .tier-tabs .tier-tab { min-width: 0; padding: 8px 0; font-size: .78em; }
     #op-query-view .tier-list { margin: 0 0 26px; scroll-margin-top: 52px; }
@@ -3211,7 +3215,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   #tab-guide .lib-sort-dir { min-width: 58px; }
   #tab-guide .lib-search, #tab-guide .gf-ban-btn { height: 40px; min-height: 40px; }
   #tab-guide .lib-search { appearance: none; margin: 0; min-width: 0; max-width: 240px; width: auto; flex: 1 1 224px; font-size: .95em; }
-  @media (max-width: 768px) { #tab-guide .lib-search { font-size: 16px; } }
+  @media (orientation: portrait) { #tab-guide .lib-search { font-size: 16px; } }
   #tab-guide .lib-search:focus { border-color: var(--accent); }
   #tab-guide .gf-ban-btn { flex: 0 0 auto; font-family: inherit; }
   .guide-article .article-masthead h2 { font-family: var(--font-readout); }
@@ -3293,24 +3297,24 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
     .article-system-grid, .article-gear-list, .article-time-index { grid-template-columns: minmax(0, 1fr); }
     .article-route-row { grid-template-columns: 68px minmax(0, 1fr); }
   }
-  @media (min-width: 769px) and (max-width: 1024px) {
+  @media (orientation: landscape) and (max-width: 1024px) {
     .tabs .tab { padding-inline: 14px; white-space: nowrap; }
   }
-  /* 769–1100px：双栏变窄时压缩列表列数与详情头，避免标题逐字竖排、卡片不可读 */
-  @media (min-width: 769px) and (max-width: 1100px) {
+  /* 1100px 以下桌面双栏：双栏变窄时压缩列表列数与详情头，避免标题逐字竖排、卡片不可读 */
+  @media (orientation: landscape) and (max-width: 1100px) {
     .lib-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .gd-hero { grid-template-columns: 80px minmax(0, 1fr); }
     .gd-hero-ava, .gd-hero-fb { width: 80px; height: 80px; }
     .gd-hero-side { grid-column: 1 / -1; text-align: left; white-space: normal; }
   }
-  @media (min-width: 769px) and (max-width: 900px) {
+  @media (orientation: landscape) and (max-width: 900px) {
     .lib-list { grid-template-columns: minmax(0, 1fr); }
     .tabs { gap: 0; }
     .tabs .tab { padding-inline: 8px; font-size: 0.88em; letter-spacing: 0.5px; }
     .ban-btn { flex-shrink: 0; white-space: nowrap; }
   }
-  /* 触控目标：窄屏下高频控件可点击区域 ≥ 44px（WCAG 2.5.5） */
-  @media (max-width: 768px) {
+  /* 触控目标：手机布局下高频控件可点击区域 ≥ 44px（WCAG 2.5.5） */
+  @media (orientation: portrait) {
     .page-btn { min-height: 44px; padding-block: 10px; }
     #tab-guide .lib-sort-btn,
     #tab-guide .lib-sort-dir,
@@ -8819,7 +8823,7 @@ function renderArchEnemy() {
     </div>`;
   view.querySelectorAll('.enemy-train-card').forEach(card => {
     card.addEventListener('click', event => {
-      if (!window.matchMedia('(min-width: 769px)').matches || event.target.closest('[data-enemy]')) return;
+      if (mobileLayout.matches || event.target.closest('[data-enemy]')) return;
       toggleSelect('enemy', card.querySelector('.enemy-train-card-head').dataset.enemy);
     });
   });
@@ -8853,7 +8857,7 @@ document.querySelectorAll('.arch-subtab').forEach(b => {
     setArchGroup(b.dataset.archGroup);
     resetCrumbForCurrentTab();
     selType = null; selKey = null;
-    if (archGroup === 'map' && !window.matchMedia('(max-width: 768px)').matches) {
+    if (archGroup === 'map' && !mobileLayout.matches) {
       showDetail('map', document.querySelector('#arch-map-list .map-entry').dataset.selkey);
     } else {
       renderDetailPanel();
@@ -8915,7 +8919,7 @@ function detailLabel(type, key) {
   return key;
 }
 function showDetail(type, key, drill, keepMobileClosed) {
-  if (!keepMobileClosed && window.matchMedia('(max-width: 768px)').matches) setMobileDetail(true);
+  if (!keepMobileClosed && mobileLayout.matches) setMobileDetail(true);
   const tab = currentTab();
   const seg = { kind: 'item', type, key, label: detailLabel(type, key), tab };
   crumbFuture = [];
@@ -9039,7 +9043,7 @@ function forwardDetailCrumb() {
 }
 ['mousedown', 'mouseup', 'auxclick'].forEach(eventType => {
   window.addEventListener(eventType, event => {
-    if (!window.matchMedia('(min-width: 769px)').matches || (event.button !== 3 && event.button !== 4)) return;
+    if (mobileLayout.matches || (event.button !== 3 && event.button !== 4)) return;
     event.preventDefault();
     event.stopPropagation();
     if (eventType !== 'mousedown') return;
@@ -10078,7 +10082,7 @@ function _topOverlay() {
 function _syncOverlayInert() {
   const { ban, nav, detail } = _overlayStates;
   const anyOpen = ban.open || nav.open || detail.open;
-  const mobileClosedDetail = window.matchMedia('(max-width: 768px)').matches && !detail.open;
+  const mobileClosedDetail = mobileLayout.matches && !detail.open;
   // 所有需求在此合并。只有最后一个需求解除时才恢复该元素原有的 inert。
   const requirements = [
     [document.querySelector('header'), anyOpen],
@@ -10107,7 +10111,7 @@ function _canOverlayFocus(element) {
       getComputedStyle(element).visibility !== 'visible') return false;
   if (_overlayStates.ban.root.contains(element) && !_overlayStates.ban.open) return false;
   if (_overlayStates.nav.root.contains(element) && !_overlayStates.nav.open) return false;
-  if (window.matchMedia('(max-width: 768px)').matches && !_overlayStates.detail.open &&
+  if (mobileLayout.matches && !_overlayStates.detail.open &&
       _overlayStates.detail.root.contains(element) && element.id !== 'mobile-detail-close') return false;
   return element.tabIndex >= 0 || element.hasAttribute('tabindex');
 }
@@ -10164,7 +10168,7 @@ function _restoreOverlayFocus(name, target, top) {
 function _setOverlay(name, open) {
   const state = _overlayStates[name];
   open = !!open;
-  if (open && name !== 'ban' && !window.matchMedia('(max-width: 768px)').matches) return;
+  if (open && name !== 'ban' && !mobileLayout.matches) return;
   if (state.open === open) return;
   const previousTop = _topOverlay();
   if (open) state.returnTo = document.activeElement;
@@ -10385,7 +10389,7 @@ function renderOpQueryView() {
   const triggerChips = OP_TRIGGER_ORDER.filter(t => triggerCount[t]).map(t => qfChip(t, triggerCount[t], opQueryTriggers.has(t), 'ot')).join('');
 
   let html = `<div class="tier-tabs">
-      <button class="tier-tab" data-filter-jump title="回到顶部，查看盟约 / 技能类型 / 触发效果筛选">条件筛选</button>
+      <button class="tier-tab" data-filter-jump title="回到顶部，查看盟约 / 技能类型 / 触发效果筛选"><span>条件筛选</span></button>
       ${tiers.map(t => `<button class="tier-tab" data-tt="${t}" aria-label="${tierRoman[t]} 阶干员"><span class="oq-tier-mobile">${tierRoman[t]}</span><span class="oq-tier-desktop">${tierRoman[t]} 阶</span></button>`).join('')}
     </div>
     <div class="oq-filter">
@@ -11937,7 +11941,7 @@ document.addEventListener('touchstart', event => {
   mobileTouchStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
 }, { passive: true });
 document.addEventListener('touchend', event => {
-  if (!mobileTouchStart || event.touches.length || !window.matchMedia('(max-width: 768px)').matches ||
+  if (!mobileTouchStart || event.touches.length || !mobileLayout.matches ||
       _foregroundDialogOpen() || (_topOverlay() && _topOverlay() !== 'nav')) { mobileTouchStart = null; return; }
   const dx = event.changedTouches[0].clientX - mobileTouchStart.x;
   const dy = event.changedTouches[0].clientY - mobileTouchStart.y;
@@ -11947,7 +11951,7 @@ document.addEventListener('touchend', event => {
   }
   mobileTouchStart = null;
 }, { passive: true });
-window.matchMedia('(max-width: 768px)').addEventListener('change', event => {
+mobileLayout.addEventListener('change', event => {
   if (!event.matches) { setMobileNav(false); setMobileDetail(false); }
   _syncOverlayInert();
 });
@@ -11958,7 +11962,7 @@ mapList.addEventListener('click', event => {
   const entry = event.target.closest('.map-entry');
   if (!entry) return;
   if (selType !== 'map' || selKey !== entry.dataset.selkey) showDetail('map', entry.dataset.selkey);
-  else if (window.matchMedia('(max-width: 768px)').matches) setMobileDetail(true);
+  else if (mobileLayout.matches) setMobileDetail(true);
 });
   (function () {
     const body = document.getElementById('dp-body');
@@ -12015,6 +12019,7 @@ for (const button of document.querySelectorAll('[data-open-article]')) {
 }
 
 // Init
+document.body.classList.toggle('hp-neutral', siteAppearance === 'neutral');
 renderCovDir();
 renderDetailPanel();
 _syncOverlayInert();
@@ -12040,12 +12045,7 @@ if (savedTabButton && savedTab !== currentTab()) switchTab(savedTab, 'reset');
 <script src="enemy-text-assets.js"></script>
 <script src="enemy-text-shot.js"></script>
 <script src="ban-shot.js"></script>
-<script>
-if (new URLSearchParams(location.search).get('home') === 'preview') {
-  const homePreview = document.createElement('script');
-  homePreview.src = 'home-preview/preview.js';
-  document.head.append(homePreview);
-}
-</script>
+<script src="about-sources.js"></script>
+<script src="home-preview/preview.js"></script>
 </body>
 </html>

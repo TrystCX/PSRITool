@@ -384,7 +384,7 @@ function banShotPick(file, applyImmediately = false) {
 }
 document.getElementById('ban-shot-read').addEventListener('click', async () => {
   clearBanShotPreview();
-  if (window.matchMedia('(max-width: 768px)').matches) {
+  if (mobileLayout.matches) {
     document.getElementById('ban-shot-file').click();
     return;
   }
