@@ -72,7 +72,7 @@ const TacticalMaps = (() => {
     'desert-tutorial': '新手',
   };
   const mapNames = {
-    'desert-swamp': '荒漠沼泽', 'desert-open': '荒漠开阔', 'desert-originium': '原石地板'
+    'desert-swamp': '荒漠沼泽', 'desert-open': '荒漠开阔', 'desert-originium': '源石地板'
 ,    'desert-platform': '荒漠长廊', 'city-vents': '都市气流'
 ,    'snow-open': '雪原开阔', 'snow-stealth': '雪原隐匿', 'palace-cannon': '盐坨子炮', 'palace-module': '加速地板'
 ,  };
@@ -194,7 +194,7 @@ const TacticalMaps = (() => {
 ,        { row: 2, col: 6, operator: '归溟幽灵鲨', facing: 'up' }
 ,      ]
 ,    }
-,            { id: 'opus-40', mapId: 'desert-originium', stage: 'early', title: '原石地板 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/0b3b42d59400545eedc952f55b1ed9743632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 32
+,            { id: 'opus-40', mapId: 'desert-originium', stage: 'early', title: '源石地板 · 道中前期', source: 'https://i0.hdslb.com/bfs/new_dyn/0b3b42d59400545eedc952f55b1ed9743632314179390191.jpg', sourceLabel: '看图文合集原图', videoTime: 32
 ,      placements: [
         { row: 2, col: 2, operator: '华法琳', facing: 'right' }
 ,        { row: 2, col: 3, operator: '水月', facing: 'right' }
@@ -206,7 +206,7 @@ const TacticalMaps = (() => {
 ,        { row: 4, col: 3, operator: '幽灵鲨', facing: 'up' }
 ,      ]
 ,    }
-,    { id: 'opus-41', mapId: 'desert-originium', stage: 'late', title: '原石地板 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/9c548b3651edb878fb875e6ec59266873632314179390191.jpg', sourceLabel: '看图文合集原图'
+,    { id: 'opus-41', mapId: 'desert-originium', stage: 'late', title: '源石地板 · 道中后期', source: 'https://i0.hdslb.com/bfs/new_dyn/9c548b3651edb878fb875e6ec59266873632314179390191.jpg', sourceLabel: '看图文合集原图'
 ,      placements: [
         { row: 2, col: 4, operator: '华法琳', facing: 'right' }
 ,        { row: 2, col: 5, operator: '水月', facing: 'right' }
@@ -4234,7 +4234,7 @@ const TacticalMaps = (() => {
       "id": "small-boss-desert-originium-matrix-left",
       "mapId": "desert-originium",
       "stage": "small",
-      "title": "原石地板 · 矩兽 · 左侧",
+      "title": "源石地板 · 矩兽 · 左侧",
       "bosses": [
         "矩兽"
       ],
@@ -4305,7 +4305,7 @@ const TacticalMaps = (() => {
       "id": "small-boss-desert-originium-fin-left",
       "mapId": "desert-originium",
       "stage": "small",
-      "title": "原石地板 · 假想敌：鳍 · 左侧",
+      "title": "源石地板 · 假想敌：鳍 · 左侧",
       "bosses": [
         "假想敌：鳍"
       ],
@@ -4376,7 +4376,7 @@ const TacticalMaps = (() => {
       "id": "small-boss-desert-originium-gun-left",
       "mapId": "desert-originium",
       "stage": "small",
-      "title": "原石地板 · 假想敌：铳 · 左侧",
+      "title": "源石地板 · 假想敌：铳 · 左侧",
       "bosses": [
         "假想敌：铳"
       ],
@@ -4448,7 +4448,7 @@ const TacticalMaps = (() => {
       "id": "small-boss-desert-originium-fin-right",
       "mapId": "desert-originium",
       "stage": "small",
-      "title": "原石地板 · 假想敌：鳍 · 右侧",
+      "title": "源石地板 · 假想敌：鳍 · 右侧",
       "bosses": [
         "假想敌：鳍"
       ],
@@ -4519,7 +4519,7 @@ const TacticalMaps = (() => {
       "id": "small-boss-desert-originium-gun-right",
       "mapId": "desert-originium",
       "stage": "small",
-      "title": "原石地板 · 假想敌：铳 · 右侧",
+      "title": "源石地板 · 假想敌：铳 · 右侧",
       "bosses": [
         "假想敌：铳"
       ],
@@ -6693,8 +6693,8 @@ const TacticalMaps = (() => {
 ,      { time: 24, mapId: 'desert-open', summon: [2, 4], stage: 'late', title: '荒漠开阔 · 道中后期', note: "幽灵鲨守蓝门。第四排为深巡、安哲拉和乌尔比安。" }
 ,                        { time: 73, mapId: 'desert-platform', stage: 'early', title: '长廊 · 道中前中期' }
 ,      { time: 76, mapId: 'desert-platform', summon: [3, 5], stage: 'late', title: '长廊 · 道中后期' }
-,                        { time: 103, mapId: 'desert-originium', stage: 'early', title: '原石地板 · 道中前中期' }
-,      { time: 114, mapId: 'desert-originium', summon: [3, 6], stage: 'late', title: '原石地板 · 道中后期' }
+,                        { time: 103, mapId: 'desert-originium', stage: 'early', title: '源石地板 · 道中前中期' }
+,      { time: 114, mapId: 'desert-originium', summon: [3, 6], stage: 'late', title: '源石地板 · 道中后期' }
 ,                        { time: 144, mapId: 'city-vents', stage: 'early', title: '气流 · 道中前中期', note: "第1行第4列放归溟幽灵鲨，第2行第4列放幽灵鲨。" }
 ,      { time: 153, mapId: 'city-vents', summon: [2, 5], stage: 'late', title: '气流 · 道中后期' }
 ,      { time: 165, mapId: 'desert-swamp', stage: 'early', title: '荒漠沼泽 · 道中前中期' }
@@ -6722,14 +6722,15 @@ const TacticalMaps = (() => {
     return plans.find(plan => plan.id === id) || plans.find(plan => plan.id === id.split('@')[0]);
   }
 
-  const byId = id => maps.find(map => map.id === id);
+  const protocolMaps = () => typeof Protocol !== 'undefined' ? Protocol.maps.map(map => ({ ...map, file: map.id === 'protocol-m07' ? '都市-回归M07' : '荒漠-回归M08', points: [], cols: 9 })) : [];
+  const byId = id => maps.find(map => map.id === id) || protocolMaps().find(map => map.id === id);
   const name = (map, fallback = map.file.replace('-', '－')) => mapNames[map.id] || fallback;
-  const thumbnail = map => 'map-thumbs/' + encodeURIComponent(map.file + '.webp');
+  const thumbnail = map => map.code ? `protocol-assets/${map.id}-1.webp` : 'map-thumbs/' + encodeURIComponent(map.file + '.webp');
   const text = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function renderList(container) {
     const regions = {};
-    for (const map of maps) { if (map.id === 'formula') continue; (regions[map.file.split('-')[0]] ??= []).push(map); }
+    for (const map of [...maps, ...protocolMaps()]) { if (map.id === 'formula') continue; (regions[map.file.split('-')[0]] ??= []).push(map); }
     container.innerHTML = Object.entries(regions).map(([region, entries]) => `
       <section class="map-region">
         <h3>${region}</h3>
@@ -6916,6 +6917,10 @@ const TacticalMaps = (() => {
 ,  ];
 
   function archiveField(map, field) {
+    if (map.code) {
+      const layout = { normal: 1, 'boss-left': 2, 'boss-right': 3 }[field.id];
+      return `<figure class="protocol-map-reference"><img src="protocol-assets/${map.id}-${layout}.webp" alt="${text(map.name)} · 布局${layout}"><figcaption>${text(map.code)} · sub_0${layout}。来源：${text(Protocol.source)}。本图仅作布局参考，未提供可核实的格位和朝向数据。</figcaption></figure>`;
+    }
     const isBoss = field.variant === 'boss';
     const refSrc = isBoss ? `map-thumbs/boss/${terrain[map.id].field.split('-')[0]}-3.webp` : thumbnail(map);
     return `<div class="map-archive-board" role="group" aria-label="${field.label}坐标示意，${map.points.length} 行 ${map.cols} 列">
@@ -6936,7 +6941,7 @@ const TacticalMaps = (() => {
     return `<section class="map-detail" data-archive-map="${id}">
       <h2>${name(map)}</h2>
       <div class="map-field-controls" role="group" aria-label="选择场地">
-        ${archiveFields.map((field, i) => `<button type="button" data-map-field="${field.id}" aria-pressed="${i === 0}" aria-controls="map-archive-field">${field.label}</button>`).join('')}
+        ${archiveFields.map((field, i) => `<button type="button" data-map-field="${field.id}" aria-pressed="${i === 0}" aria-controls="map-archive-field">${map.code ? '布局 ' + (i + 1) : field.label}</button>`).join('')}
       </div>
       <div class="map-archive-field" id="map-archive-field">${archiveField(map, archiveFields[0])}</div>
     </section>`;
@@ -7037,559 +7042,7 @@ const TacticalMaps = (() => {
     </section>`;
   }
 
-  /* ===================== AEGIR-HP-001 阿戈尔血量面板 =====================
-     白值、模组与潜能数据来源：research/阿戈尔研究/阿戈尔白值及算法.md（维护者实测）。
-     生命值 = (白值 + 模组固定值 + 潜能固定值)
-              × (1 + (幽灵鲨天赋一[只作用于幽灵鲨] + 35 + 层数 + 归溟天赋一[持有归溟幽灵鲨]) / 100，加算) × 练度乘算；
-     模组与潜能固定值只作用于白值段，练度加成在盟约之后乘算，与局内精锐状态无关。
-     能承受吞噬次数 = floor(生命值 / 5000)。 */
-  const AEGIR_OPS = [
-    { id: 'specter', name: '幽灵鲨', tier: 1, hp: [1878, 2380], modules: [['无模组', 0], ['精锐X模组（无效果）', 0]], talent: [12, 5, 2], deploy: [1, 2], deepsea: true }
-,    { id: 'andreana', name: '安哲拉', tier: 2, hp: [1163, 1403], modules: [['无模组', 0], ['精锐X模组', 70]], deepsea: true }
-,    { id: 'skadi', name: '斯卡蒂', tier: 3, hp: [2938, 3553], modules: [['无模组', 0], ['精锐X模组', 200], ['精锐Y模组', 300]], deploy: [4, 8], deepsea: true }
-,    { id: 'gluu', name: '深巡', tier: 3, hp: [2334, 3020], modules: [['无模组', 0], ['精锐X模组（无效果）', 0]] }
-,    { id: 'specter-alter', name: '归溟幽灵鲨', tier: 4, hp: [2214, 2604], modules: [['无模组', 0], ['精锐X模组', 200], ['精锐Y模组', 200], ['精锐特限模组', 240]], deepsea: true }
-,    { id: 'mizuki', name: '水月', tier: 4, hp: [1336, 1336], modules: [['无模组', 0], ['精锐X模组', 120], ['精锐Y模组（无效果）', 0], ['精锐特限模组', 140]] }
-,    { id: 'gladiia', name: '歌蕾蒂娅', tier: 5, hp: [1754, 2122], modules: [['无模组', 0], ['精锐X模组', 110]], deepsea: true }
-,    { id: 'ulpianus', name: '乌尔比安', tier: 5, hp: [4697, 5575], modules: [['无模组', 0], ['精锐X模组', 330], ['精锐Y模组', 360]], potentialHp: [3, 250], deepsea: true }
-,    { id: 'skadi-alter', name: '浊心斯卡蒂', tier: 6, hp: [1202, 1468], modules: [['无模组', 0], ['精锐X模组', 84]] }
-,    { id: 'clementsa', name: '克莱门莎', tier: 6, hp: [2040, 2491], modules: [['无模组', 0]] }
-,  ];
-  const AEGIR_TRAINING = [[0, '无加成', 1], [1, '精二1级+', 1.05], [2, '精二60级+', 1.1]];
-  const AEGIR_STORE_KEY = 'wsxy_aegir_hp_v1';
 
-  function aegirDefaultStore() {
-    return {
-      layers: 0,
-      deploy: false,
-      covenant: true,
-      drawerH: null,
-      kernel: false,
-      temp: 0,
-      ops: Object.fromEntries(AEGIR_OPS.map(op => [op.id, { state: 'normal', module: 0, potential: 1, training: 0 }]))
-,    };
-  }
-
-  function aegirLoadStore() {
-    const fallback = aegirDefaultStore();
-    try {
-      const raw = localStorage.getItem(AEGIR_STORE_KEY);
-      if (!raw) return fallback;
-      const saved = JSON.parse(raw);
-      const store = aegirDefaultStore();
-      store.layers = Math.min(600, Math.max(0, Math.round(Number(saved.layers) || 0)));
-      store.deploy = saved.deploy === true;
-      store.covenant = saved.covenant !== false;
-      store.kernel = saved.kernel === true;
-      if (Number.isFinite(Number(saved.drawerH)) && Number(saved.drawerH) >= 48) store.drawerH = Number(saved.drawerH);
-      store.temp = Math.min(600, Math.max(0, Math.round(Number(saved.temp) || 0)));
-      if (saved.ops && typeof saved.ops === 'object') {
-        for (const op of AEGIR_OPS) {
-          const s = saved.ops[op.id];
-          if (!s) continue;
-          store.ops[op.id] = {
-            state: s.state === 'elite' ? 'elite' : 'normal'
-,            module: Math.min(op.modules.length - 1, Math.max(0, Math.round(Number(s.module) || 0)))
-,            potential: Math.min(6, Math.max(1, Math.round(Number(s.potential) || 1)))
-,            training: [0, 1, 2].includes(s.training) ? s.training : 0
-,          };
-        }
-      }
-      return store;
-    } catch {
-      return fallback;
-    }
-  }
-
-  const aegirStore = typeof window === 'undefined' ? aegirDefaultStore() : aegirLoadStore();
-  function aegirSaveStore() {
-    try { localStorage.setItem(AEGIR_STORE_KEY, JSON.stringify(aegirStore)); } catch { /* 隐私模式下忽略 */ }
-  }
-
-  function aegirTempLayers() {
-    return Math.max(0, Math.round(aegirStore.temp));
-  }
-
-  function aegirCalc(opId, override = {}) {
-    const op = AEGIR_OPS.find(item => item.id === opId);
-    if (!op) return null;
-    const s = { ...aegirStore.ops[opId], ...override };
-    const elite = s.state === 'elite';
-    const module = op.modules[s.module] || op.modules[0];
-    const moduleHp = elite ? module[1] : 0;
-    const potentialHp = op.potentialHp && s.potential >= op.potentialHp[0] ? op.potentialHp[1] : 0;
-    const white = (elite ? op.hp[1] : op.hp[0]) + moduleHp + potentialHp;
-    const talentPct = op.talent ? op.talent[0] + (s.potential >= op.talent[1] ? op.talent[2] : 0) : 0;
-    const layers = Number.isFinite(override.layers) ? override.layers : Math.max(0, Math.round(aegirStore.layers)) + aegirTempLayers();
-    const kernelPct = (override.kernel === undefined ? aegirStore.kernel : override.kernel) && op.deepsea ? 20 : 0;
-    const covOn = override.cov === undefined ? aegirStore.covenant : override.cov;
-    const covMult = 1 + (talentPct + (covOn ? 35 + layers : 0) + kernelPct) / 100;
-    const training = (AEGIR_TRAINING[s.training] || AEGIR_TRAINING[0])[2];
-    const hp = Math.floor(white * covMult * training);
-    return {
-      hp
-,      eat: Math.floor(hp / 5000)
-,      layers
-,      detail: {
-        base: elite ? op.hp[1] : op.hp[0]
-,        moduleHp
-,        potentialHp
-,        opTalent: op.talent
-,        talentPct
-,        covMult
-,        kernelPct
-,        covOn
-,        trainingMult: training
-,        trainingLabel: (AEGIR_TRAINING[s.training] || AEGIR_TRAINING[0])[1]
-,        potential: s.potential
-,      }
-,    };
-  }
-
-  function mountHpDialog(container, ctx) {
-    container.insertAdjacentHTML('beforeend', `
-      <section class="map-hp-view" data-v="bold" hidden tabindex="-1" aria-label="血量计算器" title="">
-        <div class="map-hp-head" data-hp-resize>
-          <span class="map-hp-grip" aria-hidden="true"></span>
-          <button type="button" class="map-hp-close" data-hp-back><span>收起</span></button>
-        </div>
-        <div class="map-hp-body" data-hp-body>
-        <div class="map-hp-panel">
-          <div class="map-hp-controls">
-            <div class="map-hp-layer-group" data-hp-layer-group>
-              <button type="button" class="map-hp-temp" data-hp-cov role="switch" aria-checked="true">
-                <span>阿戈尔：</span><b data-hp-cov-value>0</b>
-              </button>
-              <span class="map-hp-layer-range"><input type="range" min="0" max="600" step="1" data-hp-layer-range aria-label="盟约层数滑条，与阿戈尔气泡联动"></span>
-            </div>
-            <button type="button" class="map-hp-temp" data-hp-temp role="switch" aria-checked="false" aria-description="部署叠加：点亮后悬停滚轮或方向键调整层数，未点亮时不生效">
-              <span>部署叠加：</span><b data-hp-temp-value>+0</b>
-            </button>
-            <button type="button" class="map-hp-tool" data-hp-kernel aria-pressed="false" aria-description="编队拥有归溟幽灵鲨时，深海猎人生命值 +20%">持有归溟幽灵鲨</button>
-            <button type="button" class="map-hp-tool map-hp-tool-strong" data-hp-training>练度设置</button>
-          </div>
-          <div class="map-hp-ops" data-hp-ops role="group" aria-label="阿戈尔干员生命值，点击头像切换普通／精锐">
-            ${AEGIR_OPS.map(op => `
-              <button type="button" class="map-hp-op" data-hp-op="${op.id}">
-                <span class="map-hp-op-avatar"><img src="${avatarUrl(op.name)}" alt="" draggable="false" loading="lazy" onerror="this.hidden=true"></span>
-                <span class="map-hp-op-name">${text(op.name)}<i style="--tier: var(--tier-${op.tier}, currentColor)">${op.tier} 阶</i></span>
-                <span class="map-hp-op-hprow"><b class="map-hp-op-hp" data-hp-hp>0</b><span class="map-hp-op-eat map-hp-eat-0" data-hp-eat>×0</span></span>
-                <span class="map-hp-op-formula" data-hp-formula></span>
-              </button>`).join('')}
-          </div>
-          <p class="map-help">血量按「(白值＋模组＋潜能固定值) × (盟约＋幽灵鲨天赋一＋归溟天赋一，加算) × 练度」计算：幽灵鲨的天赋只作用于幽灵鲨本人，模组只在精锐状态生效；×N 为还能承受的吞噬次数（每次吞噬固定 5000 点伤害）。头像蓝边为普通状态，金边为精锐。「阿戈尔」气泡点亮时盟约加成才生效（含基础 35% 与层数），悬停滚轮或方向键调层数；「部署叠加」点亮后悬停滚轮或方向键调整，未点亮时不生效。</p>
-        </div>
-        </div>
-      </section>
-      <dialog class="map-hp-training" aria-labelledby="aegir-hp-training-title" title="">
-        <header class="map-hp-head">
-          <button type="button" class="map-hp-nav" data-hp-train-back hidden aria-label="返回干员列表">‹</button>
-          <div class="map-hp-title"><h3 id="aegir-hp-training-title" tabindex="-1">练度设置</h3><p data-hp-train-sub></p></div>
-          <button type="button" class="map-open-reference" data-hp-train-close>完成</button>
-        </header>
-        <div class="map-hp-train-body" data-hp-train-body></div>
-      </dialog>`);
-
-    const view = container.querySelector('.map-hp-view');
-    const covChip = view.querySelector('[data-hp-cov]');
-    const covValue = view.querySelector('[data-hp-cov-value]');
-    const tempChip = view.querySelector('[data-hp-temp]');
-    const tempValue = view.querySelector('[data-hp-temp-value]');
-    const layerRange = view.querySelector('[data-hp-layer-range]');
-    const layerGroup = view.querySelector('[data-hp-layer-group]');
-    const viewBody = view.querySelector('[data-hp-body]');
-    const kernelBtn = view.querySelector('[data-hp-kernel]');
-    const opsGrid = view.querySelector('[data-hp-ops]');
-    const trainDialog = container.querySelector('.map-hp-training');
-    const trainBody = trainDialog.querySelector('[data-hp-train-body]');
-    const trainBack = trainDialog.querySelector('[data-hp-train-back]');
-    const trainSub = trainDialog.querySelector('[data-hp-train-sub]');
-    let currentOps = new Set();
-    let trainOpId = null;
-    let hpOpener = null;
-
-    function eatClass(eat) {
-      return eat >= 5 ? 'map-hp-eat-5' : eat >= 3 ? 'map-hp-eat-3' : eat >= 1 ? 'map-hp-eat-1' : 'map-hp-eat-0';
-    }
-
-    function renderLayer() {
-      covValue.textContent = aegirStore.layers;
-      layerRange.value = String(aegirStore.layers);
-      covChip.setAttribute('aria-checked', String(aegirStore.covenant));
-      const temp = aegirTempLayers();
-      tempValue.textContent = '+' + temp;
-      tempChip.setAttribute('aria-checked', String(aegirStore.deploy));
-      covChip.setAttribute('aria-description', aegirStore.covenant
-        ? `阿戈尔盟约加成：基础 35%＋层数 ${aegirStore.layers}%${temp > 0 ? '，含部署叠加 ' + temp : ''}；点击熄灭后无盟约加成`
-        : '盟约气泡已熄灭：无基础与层数加成；点击点亮');
-      kernelBtn.setAttribute('aria-pressed', String(aegirStore.kernel));
-    }
-
-    function opFormula(op, res) {
-      const d = res.detail;
-      const whiteParts = [String(d.base)];
-      if (d.moduleHp) whiteParts.push('＋' + d.moduleHp);
-      if (d.potentialHp) whiteParts.push('＋' + d.potentialHp);
-      const whiteText = whiteParts.join('');
-      const factors = [['白值 ' + whiteParts[0], ...whiteParts.slice(1)],
-        ['× 盟约 ' + d.covMult.toFixed(2), '（' + res.layers + ' 层）'], ['× 练度 ' + d.trainingMult.toFixed(2)]];
-      const covBits = [];
-      if (d.talentPct) covBits.push(`幽灵鲨天赋一 ${d.talentPct}%（只作用于幽灵鲨）`);
-      if (d.covOn) {
-        covBits.push('基础 35%');
-        covBits.push(`层数 ${res.layers}%`);
-      } else {
-        covBits.push('盟约气泡未点亮，无基础与层数加成');
-      }
-      if (d.kernelPct) covBits.push('归溟天赋一 20%');
-      const tipBits = ['白值 ' + whiteText + (d.moduleHp || d.potentialHp ? '（基础白值＋模组＋潜能固定值）' : '')];
-      tipBits.push(`盟约 ${d.covMult.toFixed(2)}（${covBits.join('＋')}，各部分加算）`);
-      tipBits.push(`练度 ${d.trainingMult.toFixed(2)}（${d.trainingLabel}）`);
-      return { factors, tip: tipBits.join('；') };
-    }
-
-    function renderOps() {
-      for (const op of AEGIR_OPS) {
-        const cell = opsGrid.querySelector(`[data-hp-op="${op.id}"]`);
-        if (!cell) continue;
-        const res = aegirCalc(op.id);
-        cell.classList.toggle('elite', aegirStore.ops[op.id].state === 'elite');
-        cell.classList.toggle('in-plan', currentOps.has(op.name));
-        cell.querySelector('[data-hp-hp]').textContent = res.hp.toLocaleString('en-US');
-        const eat = cell.querySelector('[data-hp-eat]');
-        eat.textContent = '×' + res.eat;
-        eat.className = 'map-hp-op-eat ' + eatClass(res.eat);
-        const { factors, tip } = opFormula(op, res);
-        const formulaEl = cell.querySelector('[data-hp-formula]');
-        formulaEl.innerHTML = factors.map(parts => `<span>${parts.map(part => `<span>${text(part)}</span>`).join('<wbr>')}</span>`).join(' ');
-        cell.setAttribute('aria-description', '点击切换普通／精锐；' + tip);
-      }
-    }
-
-    function setLayers(value) {
-      aegirStore.layers = Math.min(600, Math.max(0, Math.round(value)));
-      aegirSaveStore();
-      renderLayer();
-      renderOps();
-    }
-
-    function adjustTemp(delta) {
-      aegirStore.temp = Math.min(600, Math.max(0, aegirStore.temp + delta));
-      aegirSaveStore();
-      renderLayer();
-      renderOps();
-    }
-
-    covChip.addEventListener('click', () => {
-      aegirStore.covenant = !aegirStore.covenant;
-      aegirSaveStore();
-      renderLayer();
-      renderOps();
-    });
-    layerGroup.addEventListener('wheel', event => {
-      event.preventDefault();
-      event.stopPropagation();
-      const step = event.shiftKey ? 10 : 1;
-      setLayers(aegirStore.layers + (event.deltaY < 0 ? step : -step));
-    }, { passive: false });
-    covChip.addEventListener('keydown', event => {
-      if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-        event.preventDefault();
-        setLayers(aegirStore.layers + (event.key === 'ArrowUp' ? 1 : -1) * (event.shiftKey ? 10 : 1));
-      }
-    });
-    layerRange.addEventListener('input', () => setLayers(Number(layerRange.value)));
-
-    tempChip.addEventListener('click', () => {
-      aegirStore.deploy = !aegirStore.deploy;
-      aegirSaveStore();
-      renderLayer();
-    });
-    tempChip.addEventListener('wheel', event => {
-      if (!aegirStore.deploy) return;
-      event.preventDefault();
-      event.stopPropagation();
-      adjustTemp((event.deltaY < 0 ? 1 : -1) * (event.shiftKey ? 10 : 1));
-    }, { passive: false });
-    tempChip.addEventListener('keydown', event => {
-      if (!aegirStore.deploy) return;
-      if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-        event.preventDefault();
-        adjustTemp((event.key === 'ArrowUp' ? 1 : -1) * (event.shiftKey ? 10 : 1));
-      }
-    });
-
-    kernelBtn.addEventListener('click', () => {
-      aegirStore.kernel = !aegirStore.kernel;
-      aegirSaveStore();
-      renderLayer();
-      renderOps();
-    });
-
-    opsGrid.addEventListener('click', event => {
-      const cell = event.target.closest('[data-hp-op]');
-      if (!cell) return;
-      const s = aegirStore.ops[cell.dataset.hpOp];
-      s.state = s.state === 'elite' ? 'normal' : 'elite';
-      aegirSaveStore();
-      renderOps();
-    });
-
-    function trainSummary(op) {
-      const s = aegirStore.ops[op.id];
-      return `${AEGIR_TRAINING[s.training][1]} · 潜能 ${s.potential} · ${(op.modules[s.module] || op.modules[0])[0]}`;
-    }
-
-    function renderTrainGrid() {
-      trainOpId = null;
-      trainBack.hidden = true;
-      trainSub.textContent = '点击头像进入干员，设置练度、潜能与模组。练度加成与盟约乘算，外部养成与局内普通／精锐无关。';
-      trainBody.innerHTML = `<div class="map-hp-train-grid">${AEGIR_OPS.map(op => `
-        <button type="button" class="map-hp-train-card" data-hp-train-op="${op.id}">
-          <span class="map-hp-op-avatar${aegirStore.ops[op.id].state === 'elite' ? ' elite' : ''}"><img src="${avatarUrl(op.name)}" alt="" loading="lazy" onerror="this.hidden=true"></span>
-          <span class="map-hp-train-name">${text(op.name)}</span>
-          <small>${text(trainSummary(op))}</small>
-        </button>`).join('')}</div>`;
-    }
-
-    function renderTrainEditor() {
-      const op = AEGIR_OPS.find(item => item.id === trainOpId);
-      if (!op) { renderTrainGrid(); return; }
-      trainBack.hidden = false;
-      trainSub.textContent = `${op.tier} 阶 · 普通白值 ${op.hp[0]} · 精锐白值 ${op.hp[1]}`;
-      const s = aegirStore.ops[op.id];
-      const group = (field, options, current) => options.map(([value, label, note]) =>
-        `<button type="button" class="map-hp-train-opt${current === value ? ' active' : ''}" data-hp-train-set="${field}:${value}">${text(label)}${note ? `<small>${text(note)}</small>` : ''}</button>`).join('');
-      const modules = op.modules.map(([label, hp], index) => [index, label, hp ? '+' + hp : null]);
-      const potentials = [1, 2, 3, 4, 5, 6].map(value => [value, String(value), op.potentialHp && value === op.potentialHp[0] ? '+' + op.potentialHp[1] : null]);
-      trainBody.innerHTML = `
-        <div class="map-hp-train-editor">
-          <div class="map-hp-train-op">
-            <span class="map-hp-op-avatar${s.state === 'elite' ? ' elite' : ''}"><img src="${avatarUrl(op.name)}" alt="" onerror="this.hidden=true"></span>
-            <b>${text(op.name)}</b>
-          </div>
-          <div class="map-hp-train-row" role="group" aria-label="练度">
-            <h4>练度 <small>乘算，与盟约加成无关</small></h4>
-            ${group('training', AEGIR_TRAINING.map(([value, label]) => [value, label]), s.training)}
-          </div>
-          <div class="map-hp-train-row" role="group" aria-label="潜能">
-            <h4>潜能</h4>
-            ${group('potential', potentials, s.potential)}
-          </div>
-          <div class="map-hp-train-row" role="group" aria-label="模组">
-            <h4>模组 <small>仅精锐状态生效</small></h4>
-            ${group('module', modules, s.module)}
-          </div>
-          ${op.talent ? `<p class="map-help">天赋一：生命上限 +${op.talent[0]}%，潜能五起额外 +${op.talent[2]}%（与盟约加算，只作用于幽灵鲨本人）。</p>` : ''}
-          ${op.potentialHp ? `<p class="map-help">潜能 ${op.potentialHp[0]}：生命 +${op.potentialHp[1]}。</p>` : ''}
-          ${op.deploy ? `<p class="map-help">部署时叠加阿戈尔层数：普通 +${op.deploy[0]}，精锐 +${op.deploy[1]}（主面板「部署叠加」气泡）。</p>` : ''}
-        </div>`;
-    }
-
-    view.querySelector('[data-hp-training]').addEventListener('click', () => {
-      renderTrainGrid();
-      trainDialog.showModal();
-    });
-    trainDialog.querySelector('[data-hp-train-close]').addEventListener('click', () => trainDialog.close());
-    trainBack.addEventListener('click', renderTrainGrid);
-    trainDialog.addEventListener('click', event => { if (event.target === trainDialog) trainDialog.close(); });
-    trainBody.addEventListener('click', event => {
-      const card = event.target.closest('[data-hp-train-op]');
-      if (card) { trainOpId = card.dataset.hpTrainOp; renderTrainEditor(); return; }
-      const opt = event.target.closest('[data-hp-train-set]');
-      if (!opt || !trainOpId) return;
-      const [field, value] = opt.dataset.hpTrainSet.split(':');
-      aegirStore.ops[trainOpId][field] = Number(value);
-      aegirSaveStore();
-      renderTrainEditor();
-      renderOps();
-    });
-
-    let drawerAnimation = null;
-    let drawerClosing = false;
-    let dragState = null;
-    let suppressClickUntil = 0;
-    const drawerStyle = getComputedStyle(view);
-    const drawerMinHeight = () => parseFloat(drawerStyle.getPropertyValue('--hp-min-height'));
-    let expandedHeight = drawerMinHeight();
-    const drawerMaxHeight = () => expandedHeight;
-    const setDrawerHeight = height => {
-      const bounded = Math.max(drawerMinHeight(), Math.min(drawerMaxHeight(), height));
-      view.style.height = bounded + 'px';
-      return bounded;
-    };
-    const sizeDrawer = (expand = false) => {
-      if (view.hidden) return;
-      const readingArea = view.closest('.dp-body');
-      const filters = container.querySelector('.map-filters');
-      if (!readingArea || !filters) return;
-      const wasExpanded = view.offsetHeight >= expandedHeight - 1;
-      const bodyStyle = getComputedStyle(viewBody);
-      const contentHeight = view.querySelector('.map-hp-panel').offsetHeight +
-        parseFloat(bodyStyle.paddingTop) + parseFloat(bodyStyle.paddingBottom);
-      const readingBounds = readingArea.getBoundingClientRect();
-      const available = Math.min(readingBounds.bottom, window.innerHeight) -
-        Math.max(readingBounds.top, filters.getBoundingClientRect().bottom) -
-        parseFloat(drawerStyle.getPropertyValue('--hp-edge-gap'));
-      expandedHeight = Math.max(drawerMinHeight(), Math.min(available,
-        view.firstElementChild.offsetHeight + contentHeight +
-        parseFloat(drawerStyle.borderTopWidth) + parseFloat(drawerStyle.borderBottomWidth)));
-      view.style.setProperty('--hp-expanded-height', expandedHeight + 'px');
-      view.style.setProperty('--hp-bottom-inset', getComputedStyle(readingArea).paddingBottom);
-      setDrawerHeight(expand || wasExpanded ? expandedHeight : aegirStore.drawerH || expandedHeight);
-    };
-    const stopDrawerAnimation = () => {
-      if (drawerAnimation) drawerAnimation.cancel();
-      drawerAnimation = null;
-    };
-    const animateDrawer = (closing, complete, startTop = view.getBoundingClientRect().top) => {
-      stopDrawerAnimation();
-      const bounds = view.getBoundingClientRect();
-      const offset = startTop === null ? bounds.height : startTop - bounds.top;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { complete(); return; }
-      const animation = view.animate([
-        { transform: `translateY(${offset}px)` },
-        { transform: closing ? 'translateY(100%)' : 'translateY(0)' }
-      ], { duration: closing ? 180 : 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-      drawerAnimation = animation;
-      animation.onfinish = () => {
-        if (drawerAnimation !== animation) return;
-        drawerAnimation = null;
-        complete();
-      };
-    };
-    function back() {
-      if (view.hidden || drawerClosing) return;
-      drawerClosing = true;
-      dragState = null;
-      view.classList.remove('is-dragging');
-      animateDrawer(true, () => {
-        view.hidden = true;
-        if (hpOpener && hpOpener.isConnected) hpOpener.focus();
-        hpOpener = null;
-      });
-    }
-
-    function open(planId, opener) {
-      const startTop = view.hidden ? null : view.getBoundingClientRect().top;
-      drawerClosing = false;
-      hpOpener = opener || null;
-      if (planId) {
-        const base = resolvePlan(planId);
-        currentOps = new Set(base && base.placements ? base.placements.map(unit => unit.operator) : []);
-      } else {
-        currentOps = new Set();
-      }
-      if (document.getSelection) document.getSelection().removeAllRanges();
-      view.hidden = false;
-      renderLayer();
-      renderOps();
-      sizeDrawer(true);
-      aegirStore.drawerH = setDrawerHeight(drawerMaxHeight());
-      aegirSaveStore();
-      animateDrawer(false, () => {}, startTop);
-    }
-    function toggle() {
-      if (view.hidden || drawerClosing || (!drawerAnimation && view.getBoundingClientRect().height <= drawerMinHeight() + 0.01)) open(null, null);
-      else back();
-    }
-    view.querySelector('[data-hp-back]').addEventListener('click', back);
-    view.addEventListener('keydown', event => {
-      if (trainDialog.open || event.target.matches('input')) return;
-      if (event.key === 'Escape') { event.preventDefault(); back(); }
-    });
-    view.addEventListener('focusin', event => {
-      if (!view.hidden && event.target.getBoundingClientRect().bottom > view.getBoundingClientRect().bottom) {
-        setDrawerHeight(drawerMaxHeight());
-      }
-    });
-    view.addEventListener('wheel', event => {
-      if (event.ctrlKey || event.metaKey || event.target.closest('[data-hp-layer-group], [data-hp-temp]')) return;
-      event.preventDefault();
-      viewBody.scrollTop += event.deltaY;
-    }, { passive: false });
-    view.addEventListener('dragstart', event => event.preventDefault());
-    view.addEventListener('click', event => {
-      if (event.detail && performance.now() < suppressClickUntil) {
-        event.stopImmediatePropagation();
-        event.preventDefault();
-      }
-    }, true);
-    view.addEventListener('pointerdown', event => {
-      if (view.hidden || event.button !== 0 || !event.isPrimary) return;
-      if (event.target.closest('input, a, summary, [data-hp-layer-range]')) return;
-      suppressClickUntil = 0;
-      const startTop = view.getBoundingClientRect().top;
-      stopDrawerAnimation();
-      const bounds = view.getBoundingClientRect();
-      setDrawerHeight(bounds.height - (startTop - bounds.top));
-      drawerClosing = false;
-      dragState = {
-        x: event.clientX, y: event.clientY, h: view.getBoundingClientRect().height,
-        moved: false, id: event.pointerId, samples: [{ y: event.clientY, t: event.timeStamp }],
-        touchBody: event.pointerType === 'touch' && viewBody.contains(event.target),
-        scrollTop: viewBody.scrollTop, mode: null
-      };
-      // Capture on the original target so a stationary press still clicks its button.
-      event.target.setPointerCapture(event.pointerId);
-    });
-    const samplePointer = event => {
-      const samples = dragState.samples;
-      samples.push({ y: event.clientY, t: event.timeStamp });
-      while (samples.length > 2 && samples[1].t < event.timeStamp - 120) samples.shift();
-    };
-    view.addEventListener('pointermove', event => {
-      if (!dragState || event.pointerId !== dragState.id) return;
-      const dx = event.clientX - dragState.x;
-      const dy = event.clientY - dragState.y;
-      samplePointer(event);
-      if (!dragState.moved && Math.hypot(dx, dy) > 6) {
-        dragState.moved = true;
-        dragState.mode = Math.abs(dy) >= Math.abs(dx) ? 'drawer' : 'horizontal';
-        // Long content can be swiped only when fully open; the header always drags the drawer.
-        if (dragState.mode === 'drawer' && dragState.touchBody && dragState.h >= drawerMaxHeight() - 1 &&
-            (dragState.scrollTop > 0 || dy < 0)) dragState.mode = 'content';
-        view.classList.add('is-dragging');
-      }
-      if (!dragState.moved) return;
-      event.preventDefault();
-      if (dragState.mode === 'content') viewBody.scrollTop = dragState.scrollTop - dy;
-      if (dragState.mode === 'drawer') setDrawerHeight(dragState.h - dy);
-    });
-    const endDrawerDrag = event => {
-      if (!dragState || event.pointerId !== dragState.id) return;
-      const state = dragState;
-      if (event.type === 'pointerup') samplePointer(event);
-      dragState = null;
-      view.classList.remove('is-dragging');
-      if (!state.moved) return;
-      // The compatibility click arrives after pointerup, including on dragged operator buttons.
-      suppressClickUntil = performance.now() + 400;
-      if (state.mode !== 'drawer') return;
-      const first = state.samples[0];
-      const last = state.samples[state.samples.length - 1];
-      const distance = last.y - first.y;
-      const velocity = distance / Math.max(1, last.t - first.t);
-      if (event.type === 'pointerup' && distance > 28 && velocity > 0.75 &&
-          event.timeStamp - state.samples[state.samples.length - 2].t < 100) {
-        back();
-      } else {
-        aegirStore.drawerH = Math.round(view.getBoundingClientRect().height);
-        aegirSaveStore();
-      }
-    };
-    view.addEventListener('pointerup', endDrawerDrag);
-    view.addEventListener('pointercancel', endDrawerDrag);
-    view.addEventListener('lostpointercapture', endDrawerDrag);
-    const drawerResize = new ResizeObserver(() => sizeDrawer());
-    drawerResize.observe(view.querySelector('.map-hp-panel'));
-    drawerResize.observe(document.getElementById('dp-body'));
-
-    renderLayer();
-    renderOps();
-
-    return { open, back, toggle };
-  }
   function mountReferenceViewer(container) {
     container.insertAdjacentHTML('beforeend', `<dialog class="map-image-dialog" aria-labelledby="aegir-image-title">
       <header><h3 id="aegir-image-title"></h3><button type="button" class="map-open-reference" data-image-close autofocus>关闭</button></header>
@@ -7634,14 +7087,8 @@ const TacticalMaps = (() => {
   function mountArticle(container) {
     const preview = document.body.classList.contains('hp-neutral');
     mountReferenceViewer(container);
-    const hpPanel = mountHpDialog(container, {
-      selectedMapId: () => selectedMapId
-,      squad: () => squadSwitch.getAttribute('aria-checked') === 'true' ? 'pith' : 'standard'
-,      isMirrored: id => mirroredPlans.has(id)
-,    });
     const mapChoice = container.querySelector('#aegir-map');
     const squadSwitch = container.querySelector('#aegir-squad');
-    container.querySelector('#aegir-hp-open').addEventListener('click', hpPanel.toggle);
     const results = container.querySelector('#aegir-results');
     const summary = container.querySelector('#aegir-result-count');
     const mapTitle = container.querySelector('#aegir-map-title');
@@ -7742,18 +7189,13 @@ const TacticalMaps = (() => {
       if (section) section.outerHTML = planCard(byId(selectedMapId), plan, mirroredPlans.has(rawId), preview);
       results.querySelector(`[data-plan-mirror="${rawId}"]`)?.focus();
     });
-    results.addEventListener('dblclick', event => {
-      const section = event.target.closest('.map-plan');
-      if (!section || event.target.closest('button, a, summary, input, dialog')) return;
-      hpPanel.open(section.dataset.planId, section);
-    });
     update();
   }
 
   const editorMaps = () => maps.map(map => ({ id: map.id, name: name(map) }));
   const editorTerrain = (mapId, variant) => terrain[mapId]?.[variant]?.slice();
 
-  return { portraitGeometry, covenantBadge, editorMaps, editorTerrain, byId, name, renderList, detail, switchArchiveField, mountArticle, aegirHp: { ops: AEGIR_OPS, training: AEGIR_TRAINING, calc: aegirCalc, tempLayers: aegirTempLayers } };
+  return { portraitGeometry, covenantBadge, editorMaps, editorTerrain, byId, name, renderList, detail, switchArchiveField, mountArticle };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = TacticalMaps;

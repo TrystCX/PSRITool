@@ -422,7 +422,7 @@ document.getElementById('ban-overlay').addEventListener('click', event => {
 });
 document.addEventListener('paste', event => {
   if (event.target.closest('input, textarea, [contenteditable="true"]')) return;
-  if (currentTab() === 'enemy' && roomGroup === 'bounty' && !document.getElementById('ban-overlay').classList.contains('open')) return;
+  if (currentTab() === 'bounty' && !document.getElementById('ban-overlay').classList.contains('open')) return;
   const file = [...event.clipboardData.items].find(item => item.type.startsWith('image/'))?.getAsFile();
   if (file) { event.preventDefault(); banShotPick(file, true); }
 });

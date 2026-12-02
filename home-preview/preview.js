@@ -14,14 +14,43 @@
   const artwork = name => `<img src="home-preview/assets/${name}.svg" alt="" draggable="false" decoding="async" width="${name === 'terrain' ? 1080 : 720}" height="${name === 'terrain' ? 760 : 480}">`;
   const link = (target, label, kind = '') => `<button type="button" class="hp-link ${kind}" data-hp-target="${target}">${label}</button>`;
   const row = (target, label, text) => link(target, `<span><strong>${label}</strong><small>${text}</small></span><span aria-hidden="true">→</span>`, 'hp-row');
+  const aegirTarget = 'articles/aegir-positioning';
+  const featuredMap = 'palace-module';
+  const mapLinks = TacticalMaps.editorMaps().filter(({ id }) => !['formula', 'desert-tutorial', featuredMap].includes(id));
+  const palaceArt = `<svg class="hp-palace-art" viewBox="0 0 380 196" aria-hidden="true" focusable="false">
+    <path fill="#294340" d="M0 0h380v196H0z"/>
+    <path d="M20 147 174 13m-154 161L205 13M31 196 258 13m-192 183L305 13M116 196 350 13M166 196 380 25M217 196 380 66M268 196 380 107" stroke="#678578" opacity=".45"/>
+    <path d="M28 56V27h23m281 0h21v29M28 147v24h23m281 0h21v-24" fill="none" stroke="#b9cab8"/>
+    <g transform="matrix(.93 -.18 .46 .72 29 86)" stroke="#b7c9b9" stroke-width=".8">
+      ${TacticalMaps.editorTerrain(featuredMap, 'normal').flatMap((tiles, rowIndex) => [...tiles].map((tile, colIndex) => {
+        const fills = { '#':'#203a35', g:'#a3ad98', r:'#ded8b7', u:'#a6cfb8', f:'#657e70', H:'#f0e7ca', B:'#8ec9bc', R:'#c09279' };
+        return `<rect x="${colIndex * 32}" y="${rowIndex * 32}" width="32" height="32" fill="${fills[tile]}"/>`;
+      })).join('')}
+      <path d="M176 104l8 8-8 8-8-8zm0-64 8 8-8 8-8-8z" fill="#294340" stroke="#f9f1d8" stroke-width="1.4"/>
+    </g>
+  </svg>`;
+  const aegirArt = `<svg class="hp-aegir-art" viewBox="0 0 720 480" aria-hidden="true" focusable="false">
+    <path d="M174 54h372l90 82v224l-82 66H166l-82-66V136Z" fill="#172c2a" stroke="#476e62"/>
+    <path d="M86 303Q200 178 337 270T636 225M86 326Q200 201 337 293T636 248M86 349Q200 224 337 316T636 271M106 370Q212 254 351 343T616 303M152 393Q251 292 381 368T580 344" stroke="#426f65" fill="none"/>
+    <circle cx="360" cy="221" r="144" fill="none" stroke="#769d8c" stroke-dasharray="3 9"/>
+    <path d="M360 81v39m0 206v41M216 221h66m156 0h66" fill="none" stroke="#84b9a7"/>
+    <path d="m177 276 162-114 200 104-160 115z" fill="#24473e" stroke="#96b0a0" stroke-width="2"/>
+    <path d="m177 276v13l202 105v-13zm202 105 160-115v13L379 394z" fill="#102721" stroke="#729487"/>
+    <path d="m217 248 202 104m-161-132 201 103m-161-132 201 104M227 302l162-115M278 328l161-115M328 355l162-115" fill="none" stroke="#abc5b0" opacity=".63"/>
+    <path d="m289 277 39-28 50 26-38 28zm51 26 38-28 50 26-38 28z" fill="#6fa38f" stroke="#d1d9bc"/>
+    <path d="m339 141 26 66-65-18zm43 0 39 48-65 18z" fill="#a9cdb9"/>
+    <path d="m360 96 14 33-14 39-14-39z" fill="#e6e5c8"/>
+    <path d="m360 150 12 44 41 14-41 10-12 45-12-45-41-10 41-14z" fill="#e8ead3"/>
+    <path d="M92 174v-34h34m468 0h34v34M92 323v34h34m468 0h34v-34M167 54h43m302 0h43m-388 372h43m302 0h43" fill="none" stroke="#89b2a1" stroke-width="2"/>
+  </svg>`;
   const pictures = [
-    ['网站总览', 'terrain', '<h1 id="hp-title" tabindex="-1">卫戍协议规程<em>数据库</em></h1><p>《明日方舟》卫戍协议「规程」玩法资料站。<br>查盟约、看站位，准备下一局。</p>', [['articles','浏览攻略文章'], ['covenant','盟约一览']]],
+    ['网站总览', 'terrain', '<h1 id="hp-title" tabindex="-1">卫戍协议规程<em>数据库</em></h1><p>《明日方舟》卫戍协议「规程」玩法资料站。<br>查盟约、看站位，准备下一局。</p>', [['articles','浏览专栏文章'], ['covenant','盟约一览']]],
     ['干员查询', 'filter', '<h2>按盟约<br>查干员</h2><p>按盟约、技能类型和触发效果筛选。应用本局 Ban 位后，可用干员数会随之更新。</p>', [['op-query','进入干员查询'], ['setup','配置本局']]],
-    ['完整资料库', 'archive', '<h2>完整资料库</h2><p>查代理人、装备、敌人、机变阶段和地图，也可直接查看敌人悬赏。</p>', [['all','浏览档案库'], ['enemy/bounty','敌人悬赏']]],
+    ['完整资料库', 'archive', '<h2>完整资料库</h2><p>查干员、装备、机变阶段和地图，也可直接查看敌人悬赏。</p>', [['all','浏览档案库'], ['bounty','敌人悬赏']]],
     ['森空岛精选攻略', 'folios', '<h2>森空岛<br>精选攻略</h2><p>集中浏览已整理的社区攻略。按盟约、代理人或干员筛选，查看阵容与各回合打法。</p>', [['guide','查找对局方案']]],
-    ['攻略文章专栏', 'fieldbook', '<h2>攻略文章专栏</h2><div class="hp-topics">' + row('articles/aegir-positioning','阿戈尔站位一图流','按地图、分队和战斗阶段查站位') + row('articles/gladiia-strategy','代理人策略','从歌蕾蒂娅「猎人战法」读起') + '</div>', [['articles','浏览全部攻略文章']]],
+    ['专栏文章', 'fieldbook', '<h2>专栏文章</h2><div class="hp-topics">' + row(aegirTarget,'阿戈尔站位一图流','按地图、分队和战斗阶段查站位') + row('articles/gladiia-strategy','代理人策略','从歌蕾蒂娅「猎人战法」读起') + '</div>', [['articles','浏览全部专栏文章']]],
   ];
-  if (neutral) pictures.push(['阿戈尔站位一图流', 'aegir', '<h2>阿戈尔<br>站位一图流</h2><p>选地图和分队，查道中与 Boss 战的部署格位、朝向和原图。</p>', [['articles/aegir-positioning', '打开站位一图流']]]);
+  if (neutral) pictures.push(['阿戈尔站位一图流', 'aegir', '<h2>阿戈尔<br>站位一图流</h2><p>选地图和分队，查道中与 Boss 战的部署格位、朝向和原图。</p>', [[aegirTarget, '打开站位一图流']]]);
 
   home.innerHTML = `
     <section class="hp-banner" aria-label="站点特色" aria-roledescription="轮播">
@@ -29,7 +58,7 @@
         <div class="hp-stage">${pictures.map(([label, image, text, actions], index) => `
           <div class="hp-slide hp-${image}${index === 0 ? ' hp-active' : ''}" role="group" aria-roledescription="宣传画面" aria-label="${index + 1} / ${pictures.length} ${label}" ${index ? 'inert aria-hidden="true"' : ''}>
             <div class="hp-copy">${text}<div class="hp-actions">${actions.map(([target, name], position) => link(target, name, position ? 'hp-secondary' : 'hp-primary')).join('')}</div></div>
-            <figure>${image === 'aegir' ? '<img src="home-preview/assets/aegir-banner.webp" alt="" draggable="false" decoding="async" width="1030" height="870">' : artwork(image)}${index === 0 ? '<figcaption>场景示意 · 非游戏地图</figcaption>' : ''}</figure>
+            <figure>${image === 'aegir' ? aegirArt : artwork(image)}${index === 0 ? '<figcaption>场景示意 · 非游戏地图</figcaption>' : ''}</figure>
           </div>`).join('')}
         </div>
         <div class="hp-under">
@@ -42,15 +71,16 @@
       <div class="hp-wrap hp-directory-wrap">
         <div class="hp-directory-main">
           <div class="hp-section-head"><h2 id="hp-index-title">功能索引</h2><p>读专题、找对局方案，或核对本局信息。</p></div>
-          ${link('articles', '<span><strong>攻略文章</strong><small>查站位，也读机制、阵容与代理人策略。</small><span class="hp-read">浏览文章 <span aria-hidden="true">→</span></span></span><img src="home-preview/assets/field-plan.svg" alt="" width="380" height="235" loading="lazy">', 'hp-feature')}
+          ${link(`${aegirTarget}/${featuredMap}`, '<span><strong>阿戈尔站位一图流</strong><small>按地图、分队和战斗阶段查看部署。右侧为金殿·优化模块示意。</small><span class="hp-read">查看金殿 · 优化模块 <span aria-hidden="true">→</span></span></span>' + palaceArt, 'hp-feature')}
+          <nav class="hp-map-links" aria-label="其他站位地图">${mapLinks.map(({id, name}) => link(`${aegirTarget}/${id}`, name)).join('')}</nav>
           <div class="hp-shelves">
-            <section><h3>实战与社区</h3>${row('guide','森空岛攻略','找具体对局方案、成型阵容和各回合打法。')}${row('enemy/room','对局信息','核对本局敌人、回合出怪。')}${row('enemy/bounty','敌人悬赏','按阶段查看敌人和悬赏信息。')}</section>
-            <section><h3>盟约与干员</h3>${row('covenant','盟约一览','查效果、激活条件与关联干员。')}${row('op-query','干员查询','按盟约、技能与触发效果筛选。')}${row('setup','配置本局','打开局内信息，设置 Ban 位和敌人分组。')}</section>
-            <section class="hp-archive-index"><h3>图鉴与地图</h3><div>${row('all/op','干员图鉴','按条件查阅干员档案。')}${row('all/enemy','敌人图鉴','按敌群查看敌人条目。')}${row('all/strategy','代理人图鉴','查询代理人和策略。')}${row('all/gear','装备图鉴','按关键词或阶级查装备。')}${row('all/mutation','机变阶段','查看阶段、事件和联合增益。')}${row('all/map','地图','按区域看常规与 Boss 场地。')}</div></section>
+            <section><h3>实战与社区</h3>${row('guide','森空岛攻略','找具体对局方案、成型阵容和各回合打法。')}${row('enemy','敌人查询','查全部敌人，本局分组优先。')}${row('bounty','敌人悬赏','按阶段查看敌人和悬赏信息。')}${row('articles','专栏文章','浏览站位、机制和阵容专题。')}</section>
+            <section><h3>盟约与干员</h3>${row('covenant','盟约一览','查效果、激活条件与关联干员。')}${row('op-query','干员查询','按盟约、技能与触发效果筛选。')}${row('strategy','策略查询','查代理人及泛用型、盟约型策略。')}${row('setup','配置本局','打开局内信息，设置 Ban 位和敌人分组。')}</section>
+            <section class="hp-archive-index"><h3>图鉴与地图</h3><div>${row('all/op','干员图鉴','按条件查阅干员档案。')}${row('all/gear','装备图鉴','按关键词或阶级查装备。')}${row('all/mutation','机变阶段','查看阶段、事件和联合增益。')}${row('all/map','地图','按区域看常规与 Boss 场地。')}</div></section>
           </div>
         </div>
         <aside class="hp-rail" aria-labelledby="hp-rail-title"><h3 id="hp-rail-title">实战速查</h3>
-          ${row('articles/aegir-positioning','阿戈尔站位一图流','按地图、分队和阶段查站位。')}${row('all/map','地图坐标','进入地图档案。')}${row('enemy/bounty','敌人悬赏','查看分期悬赏与详情。')}${row('setup','局内信息','设置 Ban 位和敌人分组。')}
+          ${row(aegirTarget,'阿戈尔站位一图流','按地图、分队和阶段查站位。')}${row('all/map','地图坐标','进入地图档案。')}${row('bounty','敌人悬赏','查看分期悬赏与详情。')}${row('setup','局内信息','设置 Ban 位和敌人分组。')}
         </aside>
       </div>
     </section>
@@ -62,10 +92,9 @@
   brand.type = 'button';
   brand.setAttribute('aria-label', '卫戍协议规程数据库，返回首页');
   brand.innerHTML = mark + '<span>卫戍协议规程<small>数据库</small></span>';
-  const drawerHome = document.createElement('button');
-  drawerHome.type = 'button';
-  drawerHome.className = 'mobile-nav-item hp-drawer-home';
-  drawerHome.textContent = '首页';
+  const drawerHome = brand.cloneNode(true);
+  drawerHome.classList.add('hp-drawer-home');
+  drawerHome.querySelector('span').textContent = '卫戍协议';
 
   const slides = [...home.querySelectorAll('.hp-slide')];
   const dots = [...home.querySelectorAll('[data-hp-slide]')];
@@ -144,7 +173,7 @@
   function setSurface(surface, focus = false) {
     const isHome = surface === true;
     const isAbout = surface === 'about' && !!about;
-    if (isHome || isAbout) {
+    if (isHome || isAbout || focus) {
       if (_overlayStates.ban.open) closeBanModal();
       if (_overlayStates.nav.open) setMobileNav(false);
       if (_overlayStates.detail.open) setMobileDetail(false);
@@ -164,7 +193,6 @@
     else brand.removeAttribute('aria-current');
     if (isHome) {
       document.querySelector('.tab.active')?.removeAttribute('aria-current');
-      document.querySelector('[data-mobile-tab][aria-current="page"]')?.removeAttribute('aria-current');
       drawerHome.setAttribute('aria-current', 'page');
       over = false;
       manualUntil = 0;
@@ -174,8 +202,8 @@
     } else {
       document.querySelector('.tab.active')?.setAttribute('aria-current', 'page');
       drawerHome.removeAttribute('aria-current');
-      syncMobileNav();
     }
+    syncMobileNav();
     if (isAbout) {
       about.scrollTop = 0;
       if (focus) about.focus({ preventScroll: true });
@@ -186,10 +214,11 @@
     schedule();
   }
 
-  function navigate(surface, focus = false) {
+  function navigate(surface, focus = false, target = currentTab()) {
     const next = new URL(location.href);
     next.hash = surface === 'about' ? 'about' : surface ? '' : 'workspace';
-    if (next.href !== location.href) history.pushState(null, '', next);
+    const state = surface === false ? { wsxyTarget: target } : null;
+    if (next.href !== location.href || (state && history.state?.wsxyTarget !== target)) history.pushState(state, '', next);
     setSurface(surface, focus);
   }
 
@@ -201,31 +230,47 @@
       schedule();
       return;
     }
-    const [tab, sub] = target.split('/');
-    navigate(false);
-    if (currentTab() !== tab) switchTab(tab, 'reset');
-    if (tab === 'all' && sub) document.querySelector(`[data-arch-group="${sub}"]`)?.click();
-    if (tab === 'enemy' && sub) document.querySelector(`[data-room-group="${sub}"]`)?.click();
-    if (tab === 'articles' && sub) {
-      articleIndex.querySelector(`[data-open-article="${sub}"]`)?.click();
-      return;
-    }
+    navigate(false, false, target);
+    showTarget(target);
+    if (target.startsWith('articles/')) return;
     scroller.tabIndex = -1;
     scroller.focus({ preventScroll: true });
+  }
+
+  function showTarget(target) {
+    const [tab, sub, map] = target.split('/');
+    if (currentTab() !== tab) switchTab(tab, 'reset');
+    if (tab === 'all' && sub) document.querySelector(`[data-arch-group="${sub}"]`)?.click();
+    if (tab === 'articles' && sub) {
+      articleIndex.querySelector(`[data-open-article="${sub}"]`)?.click();
+      if (map) document.querySelector(`#aegir-map [data-map-choice="${map}"]`)?.click();
+    }
+  }
+
+  function restoreLocation(focus = false) {
+    const surface = locationSurface();
+    setSurface(surface, focus);
+    if (surface !== false) return;
+    const target = history.state?.wsxyTarget;
+    if (target) showTarget(target);
+    else history.replaceState({ wsxyTarget: currentTab() }, '');
   }
 
   function setupEvents() {
     for (const button of [brand, drawerHome]) button.addEventListener('click', () => navigate(true, true));
     document.addEventListener('click', event => {
-      if ((home.hidden && (!about || about.hidden)) || !event.target.closest('.tab[data-tab], [data-mobile-tab]')) return;
-      navigate(false);
+      const button = event.target.closest('.tab[data-tab]');
+      if (!button) return;
+      const target = button.dataset.tab;
+      if (home.hidden && (!about || about.hidden) && target === currentTab()) return;
+      navigate(false, false, target);
     }, true);
     document.addEventListener('keydown', event => {
       if ((!home.hidden || (about && !about.hidden)) && ['q','e','a','d'].includes(event.key.toLowerCase()) && !_topOverlay() && !event.target.closest?.('input,textarea,select,[contenteditable]')) {
         event.preventDefault();
       }
     }, true);
-    window.addEventListener('popstate', () => setSurface(locationSurface(), true));
+    window.addEventListener('popstate', () => restoreLocation(true));
     home.addEventListener('click', event => {
       const target = event.target.closest('[data-hp-target]');
       if (target) openTarget(target.dataset.hpTarget);
@@ -242,8 +287,8 @@
     new MutationObserver(schedule).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
     stage.addEventListener('dragstart', event => event.preventDefault());
-    stage.addEventListener('pointerdown', event => {
-      if (!event.isPrimary || event.button !== 0) return;
+    banner.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0 || event.target.closest('.hp-under')) return;
       suppressClick = 0;
       pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, drag:0 };
       schedule();
@@ -252,7 +297,7 @@
       if (pointer?.id !== event.pointerId) return;
       const dx = event.clientX - pointer.x;
       const dy = event.clientY - pointer.y;
-      if (!pointer.horizontal && (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy) * 1.3)) return;
+      if (!pointer.horizontal && (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy) * 1.15)) return;
       if (!pointer.horizontal) {
         pointer.horizontal = true;
         stage.setPointerCapture(event.pointerId);
@@ -277,7 +322,8 @@
       pointer = null;
       stage.classList.remove('hp-dragging');
       if (horizontal) suppressClick = performance.now() + 300;
-      if (event.type === 'pointerup' && Math.abs(dx) >= 54 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      const threshold = event.pointerType === 'touch' ? 38 : 54;
+      if (event.type === 'pointerup' && Math.abs(dx) >= threshold && (horizontal || Math.abs(dx) > Math.abs(dy) * 1.15)) {
         suppressClick = performance.now() + 300;
         showSlide(index + (dx < 0 ? 1 : -1), true, drag);
       } else {
@@ -309,7 +355,8 @@
     about.tabIndex = -1;
     about.setAttribute('aria-labelledby', 'hp-about-title');
     about.innerHTML = `<article class="hp-about-body"><div class="hp-about-head"><h1 id="hp-about-title">关于与资料来源</h1></div>
-        ${sources ? `<p class="hp-about-intro">${escape(sources.introduction)}</p>
+        ${sources ? `<section class="hp-about-authors" aria-labelledby="hp-authors-title"><h2 id="hp-authors-title">网站作者</h2><p class="hp-about-author-names">${escape(sources.authors)}</p><p class="hp-about-assisting">辅助作者：${escape(sources.assisting_authors)}</p></section>
+        <p class="hp-about-intro">${escape(sources.introduction)}</p>
         <p class="hp-about-date">本说明核对日期：${escape(sources.checked_on)} · 以本地留档为依据</p>
         <div class="hp-source-groups">${sources.groups.map(group => `<section class="hp-source-group" aria-labelledby="hp-source-${escape(group.id)}"><h2 id="hp-source-${escape(group.id)}">${escape(group.title)}</h2><div class="hp-source-content"><p class="hp-source-scope">${escape(group.scope)}</p><ul>${group.entries.map(entry => `<li><h3>${entry.url ? `<a href="${escape(entry.url)}" target="_blank" rel="noopener noreferrer">${escape(entry.label)}<span class="hp-source-external">（原始来源，新窗口）</span></a>` : escape(entry.label)}</h3><p>${escape(entry.note)}</p></li>`).join('')}</ul></div></section>`).join('')}</div>
         <p class="hp-about-conditions">${escape(sources.closing)}</p>
@@ -342,11 +389,11 @@
     nav.setAttribute('role', 'navigation');
     nav.setAttribute('aria-label', '网站栏目');
     document.querySelector('#ban-open-btn').insertAdjacentHTML('afterbegin', '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11"/><path d="M8 4v4m5 2v4m-7 2v4"/></svg>');
-    document.querySelector('.mobile-nav-head').after(drawerHome);
+    document.querySelector('.mobile-nav-head > span').replaceWith(drawerHome);
     document.body.classList.add('hp-preview');
     if (neutral) setupAbout();
     setupEvents();
-    setSurface(locationSurface());
+    restoreLocation();
   }, { once: true });
   document.head.append(style);
 })();

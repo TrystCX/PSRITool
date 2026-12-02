@@ -1,0 +1,3 @@
+.protocol-map-reference img { display: block; width: 100%; height: auto; }
+.protocol-map-reference { margin-top: 16px; }
+.protocol-map-reference figcaption { color: var(--text-dim); font-size: .8em; }

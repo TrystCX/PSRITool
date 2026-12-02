@@ -89,10 +89,6 @@ function bountyDetailHtml(index) {
   </article>`;
 }
 
-new ResizeObserver(([{ target }]) => {
-  document.getElementById('enemy-view').style.setProperty('--bounty-toolbar-height', `${target.getBoundingClientRect().height}px`);
-}).observe(document.querySelector('#tab-enemy > .enemy-toolbar'), { box: 'border-box' });
-
 function renderBountyPrizeGroups(entries, renderGrid) {
   const groups = new Map();
   for (const record of entries) {
@@ -137,7 +133,7 @@ function renderBountyView(view) {
 }
 
 function updateBountyPhaseSpy() {
-  if (currentTab() !== 'enemy' || roomGroup !== 'bounty') return;
+  if (currentTab() !== 'bounty') return;
   const tabs = document.querySelector('.bounty-tabs');
   if (!tabs) return;
   const bottom = tabs.getBoundingClientRect().bottom;

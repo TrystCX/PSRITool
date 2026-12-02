@@ -9,13 +9,16 @@ body.hp-neutral #ban-count { display:none; }
   color:var(--hp-light); background:#222629; scrollbar-color:#778c86 #222629;
 }
 .hp-about[hidden], body.hp-reading > .container, body.hp-reading #mobile-detail-open { display:none; }
-body.hp-reading #mobile-nav [data-mobile-group] { display:none; }
-body.hp-neutral.hp-reading .tabs .tab.active, body.hp-reading #mobile-nav [data-mobile-tab].active { background:transparent; color:var(--hp-dim); border-color:transparent; }
-body.hp-neutral.hp-reading .tabs [data-about-sources], body.hp-reading #mobile-nav [data-about-sources] { background:var(--bg-panel); color:var(--hp-mint); border-bottom-color:var(--hp-mint); }
+body.hp-neutral.hp-reading .tabs .tab.active { background:transparent; color:var(--hp-dim); border-color:transparent; }
+body.hp-neutral.hp-reading .tabs [data-about-sources] { background:var(--bg-panel); color:var(--hp-mint); border-bottom-color:var(--hp-mint); }
 .hp-about-head { margin-bottom:24px; padding-bottom:24px; border-bottom:1px solid #4c565b; }
 .hp-about-head h1 { margin:0; color:var(--hp-light); font-size:clamp(26px,3vw,36px); line-height:1.4; letter-spacing:0; }
 .hp-about-body { box-sizing:border-box; max-width:840px; margin-inline:auto; padding:48px 32px 64px; line-height:1.85; font-size:16px; }
 .hp-about-body p { margin:0 0 16px; }
+.hp-about-authors { margin-bottom:28px; padding:16px 20px; border-left:3px solid var(--hp-mint); background:#2b3034; }
+.hp-about-authors h2 { margin:0 0 8px; color:var(--hp-light); font-size:16px; }
+.hp-about-authors .hp-about-author-names { margin:0 0 8px; color:var(--hp-mint); font-size:20px; font-weight:600; overflow-wrap:anywhere; }
+.hp-about-authors .hp-about-assisting { margin:0; color:#cbd6d2; overflow-wrap:anywhere; }
 .hp-about-body a { color:var(--hp-mint); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
 .hp-about-body a:hover { color:#fff; }
 .hp-about-body a:focus-visible { outline:2px solid var(--hp-mint); outline-offset:3px; }
@@ -41,11 +44,9 @@ body.hp-reading:is(.mobile-nav-open, .ban-open) .hp-about { overflow:hidden; }
 .hp-neutral .hp-stage.hp-dragging { cursor:grabbing; }
 .hp-neutral .hp-stage .hp-slide { transition:none; }
 .hp-neutral .hp-stage .hp-sliding { visibility:visible; opacity:1; }
-.hp-neutral .hp-feature > img { object-fit:contain; align-self:center; background:#294340; }
 .hp-aegir { grid-template-columns:44% 56%; }
 .hp-aegir h2 { color:#d5e8dc; }
-.hp-aegir figure { margin-inline:clamp(8px,2.5vw,45px) 0; }
-.hp-aegir figure img { max-height:clamp(300px,55svh,560px); }
+.hp-aegir-art { display:block; width:100%; height:auto; max-height:clamp(300px,55svh,560px); }
 
 @media (orientation: landscape) and (max-width:1080px) {
   body.hp-neutral > header { gap:12px; padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right)); }
@@ -58,12 +59,13 @@ body.hp-reading:is(.mobile-nav-open, .ban-open) .hp-about { overflow:hidden; }
 @media (orientation: portrait) {
   body.hp-neutral > header { gap:10px; }
   .hp-aegir { grid-template-columns:minmax(0,1fr); }
-  .hp-aegir figure img { height:clamp(158px,26svh,245px); }
+  .hp-aegir-art { height:clamp(158px,26svh,245px); }
 }
 
 
-/* Match workspace palette shared by all preview content and controls. */
-body.hp-neutral:not(.hp-show) > :is(.container, .mobile-nav, .ban-overlay, .mobile-detail-open) {
+/* The navigation drawer keeps its palette on both home and workspace. */
+body.hp-neutral > .mobile-nav,
+body.hp-neutral:not(.hp-show) > :is(.container, .ban-overlay, .mobile-detail-open) {
   --bg: #222629;
   --bg-deep: #171b1e;
   --bg-card: #2b3034;
@@ -86,8 +88,8 @@ body.hp-neutral:not(.hp-show) > .container {
 
 .hp-neutral > .container :is(.detail-panel, .article-masthead) { border-top-color:var(--border-strong); }
 .hp-neutral > .container .dp-crumbs { background:var(--bg-panel); }
-.hp-neutral > .container :is(.cov-block-header,.tier-section-title,.cb-sec-title,.enemy-train-card,.spawn-group,.lib-card,.strategy-card,.map-entry) { background:var(--bg-card); }
-.hp-neutral > .container :is(.enemy-train-card:hover,.lib-card:hover,.strategy-card:hover,.map-entry:hover) { background:var(--bg-hover); }
+.hp-neutral > .container :is(.cov-block-header,.tier-section-title,.cb-sec-title,.enemy-train-card,.spawn-group,.lib-card,.map-entry) { background:var(--bg-card); }
+.hp-neutral > .container :is(.enemy-train-card:hover,.lib-card:hover,.map-entry:hover) { background:var(--bg-hover); }
 .hp-neutral > .container :is(.map-entry.selected,.lib-card.selected,.article-card[aria-current="true"]) { background:var(--bg-card); border-color:var(--accent-dim); box-shadow:inset 3px 0 var(--accent); }
 .hp-neutral > .container :is(.search-box,.lib-search,.filter-select,.ms-toggle) { background:var(--bg-card); border-color:var(--border-strong); color:var(--text); }
 .hp-neutral > .container :is(input,textarea)::placeholder { color:var(--text-mute); opacity:1; }
@@ -137,7 +139,7 @@ body.hp-neutral:not(.hp-show) > .container {
 }
 
 @media (orientation: portrait) {
-  body.hp-neutral:not(.hp-show) > .mobile-nav { background:var(--bg-card); }
+  body.hp-neutral > .mobile-nav { background:var(--bg-card); }
   .hp-neutral .detail-panel .mobile-detail-handle { background:var(--bg-card); color:var(--text-dim); }
 
 }
@@ -175,10 +177,10 @@ body.hp-neutral:not(.hp-show) > .container {
 }
 @media (prefers-reduced-motion:reduce) { .hp-neutral #op-query-view > .tier-tabs::before { transition:none; } }
 
-.hp-neutral #enemy-view .bounty-card { background:none; border:0; box-shadow:none; }
-.hp-neutral #enemy-view .bounty-group + .bounty-group { margin-top:18px; }
-.hp-neutral #enemy-view .bounty-group > h4 {
+.hp-neutral #bounty-view .bounty-card { background:none; border:0; box-shadow:none; }
+.hp-neutral #bounty-view .bounty-group + .bounty-group { margin-top:18px; }
+.hp-neutral #bounty-view .bounty-group > h4 {
   display:flex; align-items:baseline; gap:8px; margin:0 0 10px; padding:7px 10px;
   background:var(--bg-card); border-inline-start:2px solid var(--border-strong); color:var(--gold); font-size:.86em;
 }
-.hp-neutral #enemy-view .bounty-group > h4 small { color:var(--text-mute); font-size:.84em; font-weight:500; }
+.hp-neutral #bounty-view .bounty-group > h4 small { color:var(--text-mute); font-size:.84em; font-weight:500; }

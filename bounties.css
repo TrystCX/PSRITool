@@ -10,10 +10,9 @@
 .bounty-card-label strong { display: block; font-size: .81rem; }
 .bounty-card-label small { display: block; margin-top: 3px; font-size: .65rem; color: var(--text-dim); }
 .bounty-prize { flex: none; color: var(--gold); font-size: .79rem; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-#tab-enemy > .enemy-toolbar:has(> [data-room-group="bounty"].active) { margin-bottom: 0; }
-.bounty-tabs { gap: 6px; top: var(--bounty-toolbar-height, 0px); }
+.bounty-tabs { gap: 6px; }
 .bounty-tabs .tier-tab { min-width: 0; padding-inline: 16px; }
-.bounty-list { margin-block-end: 28px; scroll-margin-top: calc(64px + var(--bounty-toolbar-height, 0px)); }
+.bounty-list { margin-block-end: 28px; scroll-margin-top: 64px; }
 .bounty-list .tier-list-header { margin-bottom: 16px; padding-top: 11px; }
 .bounty-list .tier-list-header h3 { font-size: 1.05em; }
 .bounty-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 17px 7px; }

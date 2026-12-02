@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { execFile } = require('node:child_process');
+const { createHash } = require('node:crypto');
 const ROOT = __dirname;
 const rejectionFile = path.join(ROOT, '..', 'modules', 'guide-workbench', 'main-site-rejections.json');
 
@@ -86,6 +87,7 @@ const server = http.createServer((req, res) => {
       '.webp': 'image/webp',
       '.svg': 'image/svg+xml',
       '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+      '.woff2': 'font/woff2',
       '.json': 'application/json; charset=utf-8',
       '.webmanifest': 'application/manifest+json; charset=utf-8',
       '.js': 'text/javascript; charset=utf-8',
@@ -93,7 +95,21 @@ const server = http.createServer((req, res) => {
       '.md': 'text/markdown; charset=utf-8',
     };
     const guidePack = /^\/guide-data\/(index|detail)-[a-f0-9]{20}\.js$/.test(p);
-    res.writeHead(200, { 'Content-Type': types[ext] || 'application/octet-stream', 'Cache-Control': guidePack ? 'public, max-age=31536000, immutable' : 'no-store' });
+    const type = types[ext] || 'application/octet-stream';
+    const headers = { 'Content-Type': type, 'Cache-Control': guidePack ? 'public, max-age=31536000, immutable' : 'no-store' };
+    if (/^(image|font)\//.test(type) && (req.method === 'GET' || req.method === 'HEAD')) {
+      const etag = `"${createHash('sha256').update(data).digest('base64url')}"`;
+      headers['Cache-Control'] = 'private, max-age=86400';
+      headers.ETag = etag;
+      if (req.headers['if-none-match']?.split(',').some(value => {
+        const tag = value.trim();
+        return tag === '*' || tag.replace(/^W\//, '') === etag;
+      })) {
+        res.writeHead(304, headers).end();
+        return;
+      }
+    }
+    res.writeHead(200, headers);
     res.end(data);
   });
 });

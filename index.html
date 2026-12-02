@@ -11,6 +11,7 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="home-preview/assets/mark.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/protocol-180.png">
 <title>卫戍协议：规程 数据库</title>
+<script src="protocol-data.js"></script>
 <script>
 const siteParams = new URLSearchParams(location.search);
 const siteAppearance = siteParams.get('home') === 'legacy' ? 'legacy'
@@ -1036,7 +1037,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   .lib-card-ava { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: var(--bg-deep); }
   .lib-card-ava-fb { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.86em; color: var(--text-mute); background: var(--bg-panel); }
   .lib-card-head .lib-card-title { flex: 1; min-width: 0; position: relative; z-index: 1; }
-  .lib-card-wm { position: absolute; top: 2px; right: 7px; font-size: 1.08em; font-weight: 900; line-height: 1.2; letter-spacing: 0.05em; color: rgba(230, 233, 225, 0.032); pointer-events: none; user-select: none; }
+  .lib-card-version { color: var(--text-dim); font-size: 0.75em; white-space: nowrap; }
   .lib-card-tags .lib-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 0.68em; line-height: 1.5; padding: 0; border: 0; background: none; color: var(--text-dim); letter-spacing: 0.02em; white-space: nowrap; }
   .lib-card-tags { gap: 6px 12px; height: 68px; flex-shrink: 0; align-content: flex-start; overflow: hidden; }
   .lib-card-tags .lib-tag-more { color: #7e8a84; }
@@ -1657,8 +1658,8 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   /* 成员头像：仅图片 + 名字，无外框 */
   .enemy-mini-grid { display: flex; flex-wrap: wrap; gap: 12px 10.5px; }
   .enemy-mini { width: 60px; cursor: pointer; text-align: center; }
-  :is(#enemy-view, #arch-enemy-view, #dp-body) .enemy-mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 90px), 1fr)); }
-  :is(#enemy-view, #arch-enemy-view, #dp-body) .enemy-mini { width: 100%; min-width: 0; }
+  :is(#enemy-view, #dp-body) .enemy-mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 90px), 1fr)); }
+  :is(#enemy-view, #dp-body) .enemy-mini { width: 100%; min-width: 0; }
   .enemy-mini-avatar {
     display: block;
     width: 100%;
@@ -1688,8 +1689,8 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   .enemy-mini.selected .enemy-mini-name { color: var(--accent-glow); }
   .enemy-mini-grid.large .enemy-mini { width: 78px; }
   .enemy-mini-grid.large .enemy-mini-name { font-size: 0.68em; }
-  :is(#enemy-view, #arch-enemy-view, #dp-body) .enemy-mini-name { white-space: normal; line-height: 1.4; text-wrap: balance; }
-  :is(#enemy-view, #arch-enemy-view, #dp-body) .enemy-mini-avatar { max-width: 68px; margin-inline: auto; }
+  :is(#enemy-view, #dp-body) .enemy-mini-name { white-space: normal; line-height: 1.4; text-wrap: balance; }
+  :is(#enemy-view, #dp-body) .enemy-mini-avatar { max-width: 68px; margin-inline: auto; }
   .enemy-train-badge {
     width: 100%;
     aspect-ratio: 1;
@@ -1725,25 +1726,6 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   /* 评级字母定宽 + 后缀占位，保证 A / A+ / SS 三类都能按字母列对齐 */
   .enemy-stat-letter { display: inline-block; width: 0.68em; text-align: center; }
   .enemy-stat-mod { display: inline-block; width: 0.6em; text-align: center; }
-  /* 对局信息顶部切换（无外框，仅下划线指示） */
-  .enemy-toolbar { display: flex; align-items: stretch; margin-bottom: 21px; border-bottom: 1.5px solid var(--line); }
-  .enemy-filter-btn {
-    appearance: none;
-    background: none;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    margin-bottom: -1.5px;
-    padding: 10.5px 27px;
-    font-family: inherit;
-    font-size: 0.94em;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--text-mute);
-    cursor: pointer;
-    transition: color 0.16s, border-color 0.16s;
-  }
-  .enemy-filter-btn:hover { color: var(--text-dim); }
-  .enemy-filter-btn.active { color: var(--accent-glow); border-bottom-color: var(--accent); }
   /* 具体敌人详情：编号 + 名字 + 攻击方式/伤害类型 */
   .enemy-dp-head { display: flex; align-items: center; gap: 15px; margin-bottom: 21px; padding-bottom: 15px; border-bottom: 1.5px solid var(--line); }
   .enemy-dp-code {
@@ -1997,7 +1979,6 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
     position: relative;
   }
   /* 固定筛选条：随 app-main 滚动时吸附顶部，不跟随内容滚走 */
-  .sticky-bar { position: sticky; top: 0; z-index: 30; background: var(--bg); }
   .tier-tabs { position: sticky; top: 0; z-index: 30; background: var(--bg); padding: 6px 0 15px; border-bottom: 1.5px solid var(--line); }
   .gear-toolbar { position: sticky; top: 0; z-index: 30; background: var(--bg-card); }
   .dp-crumbs {
@@ -2783,8 +2764,8 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   .ban-overlay { background: rgba(9, 16, 22, .78); }
   .ban-switch .track { border-radius: 999px; background: var(--bg-deep); }
   .ban-switch .track::after { border-radius: 50%; }
-  .arch-subtab, .enemy-filter-btn { border-radius: var(--radius-control) var(--radius-control) 0 0; }
-  .arch-subtab.active, .enemy-filter-btn.active { background: rgba(118, 212, 190, .06); }
+  .arch-subtab { border-radius: var(--radius-control) var(--radius-control) 0 0; }
+  .arch-subtab.active { background: rgba(118, 212, 190, .06); }
   .spawn-round { font-family: inherit; font-size: .78em; }
   .spawn-round:hover { border-color: var(--accent-dim); color: var(--text); }
   .spawn-round.active { background: var(--accent-soft); }
@@ -2796,6 +2777,8 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   tbody tr:nth-child(even) { background: rgba(188, 205, 208, .025); }
   tbody tr:hover { background: var(--bg-hover); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .strategy-card:focus-visible { outline: none; }
+  .strategy-card:focus-visible .strategy-avatar-box { outline: 2px solid var(--accent); outline-offset: 3px; }
   .ban-switch input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 3px; }
   ::selection { background: var(--accent-soft); color: var(--text); }
   header { background: var(--bg-deep); }
@@ -2812,11 +2795,11 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   .lib-card.selected { border-color: var(--accent-dim); border-left-color: var(--accent); background: var(--accent-soft); }
   .lib-card-foot { border-top-color: var(--line); }
 
-  :is(.tab, .arch-subtab, .enemy-filter-btn, .tier-tab, .page-btn, .gd-ptab, .dp-guide-btn, .qf-chip, .oq-reset, .ms-action, .lib-sort-btn, .lib-sort-dir, .lib-fav-filter, .room-enemy-chip, .ban-btn, .ban-close, .ban-reset-btn, .ban-shot-apply, .ban-shot-read, .spawn-round) {
+  :is(.tab, .arch-subtab, .tier-tab, .page-btn, .gd-ptab, .dp-guide-btn, .qf-chip, .oq-reset, .ms-action, .lib-sort-btn, .lib-sort-dir, .lib-fav-filter, .room-enemy-chip, .ban-btn, .ban-close, .ban-reset-btn, .ban-shot-apply, .ban-shot-read, .spawn-round) {
     transition: color .14s, background-color .14s, border-color .14s,
                 box-shadow .14s, transform .12s ease-out;
   }
-  :is(.tab, .arch-subtab, .enemy-filter-btn, .tier-tab, .page-btn, .gd-ptab, .dp-guide-btn, .qf-chip, .oq-reset, .ms-action, .lib-sort-btn, .lib-sort-dir, .lib-fav-filter, .room-enemy-chip, .ban-btn, .ban-close, .ban-reset-btn, .ban-shot-apply, .ban-shot-read, .spawn-round):not(:disabled):active {
+  :is(.tab, .arch-subtab, .tier-tab, .page-btn, .gd-ptab, .dp-guide-btn, .qf-chip, .oq-reset, .ms-action, .lib-sort-btn, .lib-sort-dir, .lib-fav-filter, .room-enemy-chip, .ban-btn, .ban-close, .ban-reset-btn, .ban-shot-apply, .ban-shot-read, .spawn-round):not(:disabled):active {
     transform: translateY(1px);
     transition-duration: .06s;
   }
@@ -2866,12 +2849,11 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
     .mobile-nav-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 8px 18px; color: var(--text); font-weight: 700; letter-spacing: .08em; }
     .mobile-nav-close { border: 0; background: none; color: var(--text-mute); font-size: 25px; width: 44px; height: 44px; cursor: pointer; }
     .mobile-nav-item, .mobile-nav-sub { width: 100%; text-align: left; font: inherit; cursor: pointer; border: 0; color: var(--text-dim); background: transparent; }
-    .mobile-nav-item { padding: 12px 14px; border-radius: 9px; font-weight: 600; }
-    .mobile-nav-item.active { color: var(--accent-glow); background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent); }
-    .mobile-nav-subgroup { display: none; padding: 4px 0 8px 20px; }
-    .mobile-nav-subgroup.active { display: block; }
+    .mobile-nav-item { padding: 12px 14px; font-weight: 600; }
+    .mobile-nav-subgroup { padding: 4px 0 8px 20px; }
     .mobile-nav-sub { padding: 8px 14px; min-height: 40px; font-size: .92em; border-left: 1px solid var(--border); }
-    .mobile-nav-sub.active { color: var(--accent-glow); border-left: 2px solid var(--accent); }
+    .mobile-nav :is(.mobile-nav-item, .mobile-nav-sub):active { color: var(--accent-glow); }
+    .mobile-nav :is(.mobile-nav-item, .mobile-nav-sub):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
     .mobile-detail-open { display: none; }
     .detail-panel { position: fixed; z-index: 201; left: 0; right: 0; bottom: 0; width: 100%; height: calc(100vh - 12px - env(safe-area-inset-top)); height: calc(100dvh - 12px - env(safe-area-inset-top)); max-height: none; background: transparent; border-top-color: transparent; border-radius: 18px 18px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.35); transform: translateY(calc(100% - 46px - env(safe-area-inset-bottom))); visibility: visible; transition: transform .25s ease; }
     body:not(.mobile-detail-expanded) .detail-panel { border-color: transparent; box-shadow: 0 -3px 14px rgba(9, 17, 20, .16); }
@@ -2891,7 +2873,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 
     .dp-crumbs { padding: 9px 16px; }
     .dp-body { padding: 15px 14px calc(22px + env(safe-area-inset-bottom)); overscroll-behavior: contain; background: var(--bg-card); }
-    .arch-subtabs, #tab-enemy > .enemy-toolbar { display: none; }
+    .arch-subtabs { display: none; }
     .cov-dir-list { padding-left: 4px; padding-right: 4px; }
     .gear-grid { grid-template-columns: minmax(0, 1fr); }
 
@@ -2962,7 +2944,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 
     .room-enemy-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
     .room-enemy-chip { min-width: 0; min-height: 38px; padding: 4px 0; letter-spacing: 0; }
-    .tab:not(.active):hover, .mobile-menu-btn:hover, .mobile-nav-item:not(.active):hover, .mobile-nav-sub:not(.active):hover, .page-btn:not(.active):hover, .enemy-filter-btn:not(.active):hover, .enemy-group-link:hover, .room-enemy-chip:not(.on):hover, .spawn-round:not(.active):hover, .ban-shot-apply:not(:disabled):hover, .ban-shot-read:hover, .lib-sort-btn:not(.on):hover, .lib-sort-dir:hover, .lib-fav-filter:hover, .gd-ptab:not(.on):hover {
+    .tab:not(.active):hover, .mobile-menu-btn:hover, .page-btn:not(.active):hover, .enemy-group-link:hover, .room-enemy-chip:not(.on):hover, .spawn-round:not(.active):hover, .ban-shot-apply:not(:disabled):hover, .ban-shot-read:hover, .lib-sort-btn:not(.on):hover, .lib-sort-dir:hover, .lib-fav-filter:hover, .gd-ptab:not(.on):hover {
       color: inherit;
       background: inherit;
       border-color: inherit;
@@ -3022,8 +3004,8 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
     .enemy-mini-grid.large .enemy-mini { width: 100%; min-width: 0; }
     .enemy-mini-avatar { border-radius: 8px; border-width: 1px; }
     .enemy-mini-name { margin-top: 4px; font-size: .7em; }
-    :is(#enemy-view, #arch-enemy-view, #dp-body) .enemy-mini-name { font-size: 13px; }
-    :is(#enemy-view, #arch-enemy-view, #dp-body) .enemy-mini-avatar { max-width: 56px; }
+    :is(#enemy-view, #dp-body) .enemy-mini-name { font-size: 13px; }
+    :is(#enemy-view, #dp-body) .enemy-mini-avatar { max-width: 56px; }
 
     /* 局内敌人回合预览：横向浏览回合，四列展示敌方单位 */
     .spawn-preview { padding: 2px 0 20px; }
@@ -3103,12 +3085,8 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
     #tab-guide .lib-tag-ic { width: 38px; height: 38px; padding: 3px; }
     .gd-hero-ava.agent-portrait, .gd-hero-fb.agent-portrait { border-radius: 50%; }
     .agent-portrait, .gf-agent img, .strategy-card-avatar { object-view-box: inset(4%); }
-    #arch-enemy-view .enemy-train-card { cursor: pointer; }
-    #arch-enemy-view .enemy-train-card:hover .enemy-train-card-name { color: var(--accent-glow); }
-    #arch-enemy-view .enemy-mini { position: relative; }
-    #arch-enemy-view .enemy-mini::before { content: ''; position: absolute; inset: -6px -5.25px; }
-    #arch-enemy-view .enemy-mini-avatar { transition: border-color .16s, background .16s, box-shadow .16s; }
-    #arch-enemy-view .enemy-mini:hover .enemy-mini-avatar { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+    #enemy-view .enemy-train-card { cursor: pointer; }
+    #enemy-view .enemy-train-card:hover .enemy-train-card-name { color: var(--accent-glow); }
     #op-query-view .oq-tier-desktop { display: inline; }
     #op-query-view .oq-tier-mobile { display: none; }
     #op-query-view .tier-list-header { gap: 11px; margin-bottom: 16px; padding-top: 11px; }
@@ -3210,6 +3188,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   #tab-guide .guide-search-row { flex-wrap: nowrap; }
   #tab-guide .guide-search-row .lib-fav-filter { flex: 0 0 auto; height: 40px; min-height: 40px; }
   #tab-guide .lib-head-meta { margin-top: 8px; }
+  #tab-guide .lib-version-filter { min-height: 38px; padding: 5px 8px; }
   #tab-guide .lib-head-meta .lib-sort { margin-left: auto; }
   #tab-guide .lib-sort-btn { min-width: 48px; }
   #tab-guide .lib-sort-dir { min-width: 58px; }
@@ -3356,34 +3335,32 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 <link rel="stylesheet" href="tactical-maps.css">
 <link rel="stylesheet" href="bounties.css">
 <link rel="stylesheet" href="guide-features.css">
+<link rel="stylesheet" href="protocol.css">
 </head>
 <body>
 <header>
   <button class="mobile-menu-btn" id="mobile-menu-open" type="button" aria-label="打开导航" aria-expanded="false">☰</button>
   <h1>卫戍协议：规程 数据库</h1>
 </header>
-
 <div class="mobile-scrim" id="mobile-scrim"></div>
 <nav class="mobile-nav" id="mobile-nav" aria-label="页面导航" tabindex="-1">
   <div class="mobile-nav-head"><span>卫戍协议</span><button class="mobile-nav-close" id="mobile-menu-close" type="button" aria-label="关闭导航">×</button></div>
   <button class="mobile-nav-item" data-mobile-tab="covenant">盟约一览</button>
-  <button class="mobile-nav-item" data-mobile-tab="enemy">对局信息</button>
-  <div class="mobile-nav-subgroup" data-mobile-group="enemy">
-    <button class="mobile-nav-sub" data-mobile-room="room">局内敌人</button>
-    <button class="mobile-nav-sub" data-mobile-room="bounty">敌人悬赏</button>
-  </div>
+  <button class="mobile-nav-item" data-mobile-tab="enemy">敌人查询</button>
+  <button class="mobile-nav-item" data-mobile-tab="bounty">敌人悬赏</button>
   <button class="mobile-nav-item" data-mobile-tab="op-query">干员查询</button>
+  <button class="mobile-nav-item" data-mobile-tab="strategy">策略查询</button>
   <button class="mobile-nav-item" data-mobile-tab="guide">森空岛攻略</button>
-  <button class="mobile-nav-item" data-mobile-tab="articles">攻略文章</button>
-  <button class="mobile-nav-item" data-mobile-tab="all">档案库</button>
-  <div class="mobile-nav-subgroup" data-mobile-group="all">
-    <button class="mobile-nav-sub" data-mobile-arch="op">干员</button>
-    <button class="mobile-nav-sub" data-mobile-arch="enemy">敌人</button>
-    <button class="mobile-nav-sub" data-mobile-arch="strategy">代理人图鉴</button>
-    <button class="mobile-nav-sub" data-mobile-arch="gear">装备图鉴</button>
-    <button class="mobile-nav-sub" data-mobile-arch="mutation">机变阶段</button>
-    <button class="mobile-nav-sub" data-mobile-arch="map">地图</button>
-  </div>
+  <button class="mobile-nav-item" data-mobile-tab="articles">专栏文章</button>
+  <details id="mobile-nav-archive">
+    <summary class="mobile-nav-item" tabindex="0">档案库</summary>
+    <div class="mobile-nav-subgroup">
+      <button class="mobile-nav-sub" data-mobile-arch="op">干员</button>
+      <button class="mobile-nav-sub" data-mobile-arch="gear">装备图鉴</button>
+      <button class="mobile-nav-sub" data-mobile-arch="mutation">机变阶段</button>
+      <button class="mobile-nav-sub" data-mobile-arch="map">地图</button>
+    </div>
+  </details>
   <button class="mobile-nav-item" id="mobile-ban-open" type="button">局内信息</button>
 </nav>
 <button class="mobile-detail-open" id="mobile-detail-open" type="button"><span>查看详情</span><span>⌃</span></button>
@@ -3391,10 +3368,12 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 <div class="container">
   <div class="tabs">
     <button class="tab active" data-tab="covenant" aria-current="page">盟约一览</button>
-    <button class="tab" data-tab="enemy">对局信息</button>
+    <button class="tab" data-tab="enemy">敌人查询</button>
+    <button class="tab" data-tab="bounty">敌人悬赏</button>
     <button class="tab" data-tab="op-query">干员查询</button>
+    <button class="tab" data-tab="strategy">策略查询</button>
     <button class="tab" data-tab="guide">森空岛攻略</button>
-    <button class="tab" data-tab="articles">攻略文章</button>
+    <button class="tab" data-tab="articles">专栏文章</button>
     <button class="tab" data-tab="all">档案库</button>
     <button class="ban-btn" id="ban-open-btn" title="局内信息设置（Ban 位 / 本局敌人）">
       局内信息<span class="ban-count" id="ban-count"></span>
@@ -3404,12 +3383,10 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   <div class="app-layout">
     <main class="app-main">
 
-  <!-- Tab: 档案库（干员 / 敌人 / 机变阶段） -->
+  <!-- Tab: 档案库 -->
   <div class="tab-content" id="tab-all">
     <div class="arch-subtabs" id="arch-subtabs">
       <button class="arch-subtab active" data-arch-group="op" aria-current="true">干员</button>
-      <button class="arch-subtab" data-arch-group="enemy">敌人</button>
-      <button class="arch-subtab" data-arch-group="strategy">代理人图鉴</button>
       <button class="arch-subtab" data-arch-group="gear">装备图鉴</button>
       <button class="arch-subtab" data-arch-group="mutation">机变阶段</button>
       <button class="arch-subtab" data-arch-group="map">地图</button>
@@ -3443,8 +3420,6 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
       </div>
       <div class="arch-op-grid" id="ops-grid"></div>
     </div>
-    <div class="arch-panel" id="arch-panel-enemy" hidden><div id="arch-enemy-view"></div></div>
-    <div class="arch-panel" id="arch-panel-strategy" hidden><div id="strategy-view"></div></div>
     <div class="arch-panel" id="arch-panel-gear" hidden>
       <div class="tier-tabs" id="gear-tabs"></div>
       <input type="text" class="search-box" id="gear-search" aria-label="搜索装备" placeholder="搜索装备名称 / 阵营 / 效果...">
@@ -3491,6 +3466,11 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
         <div class="lib-head-meta">
           <span class="lib-head-title"></span>
           <span class="lib-head-count" aria-live="polite"></span>
+          <select id="guide-version-filter" class="filter-select lib-version-filter" aria-label="按规程版本筛选攻略">
+            <option value="1.0">1.0</option>
+            <option value="2.0">2.0</option>
+            <option value="" selected>全时段</option>
+          </select>
           <div class="lib-sort" role="group" aria-label="攻略排序">
             <button class="lib-sort-btn" type="button" data-sort="time">时间</button>
             <button class="lib-sort-btn" type="button" data-sort="like">点赞</button>
@@ -3503,10 +3483,10 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
     </div>
   </div>
 
-  <section class="tab-content" id="tab-articles" aria-label="攻略文章">
+  <section class="tab-content" id="tab-articles" aria-label="专栏文章">
     <nav id="guide-article-index" aria-label="文章列表">
       <div class="article-masthead">
-        <h2>攻略文章</h2>
+        <h2>专栏文章</h2>
         <p>卫戍协议「规程」的阵容、站位与运营笔记。</p>
       </div>
       <div class="article-grid">
@@ -3575,7 +3555,6 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
               <span class="map-switch-option map-switch-option-left">泛用阿戈尔</span>
               <span class="map-switch-option map-switch-option-right">Pith 阿戈尔</span>
             </button>
-            <button type="button" id="aegir-hp-open" class="map-open-reference" aria-haspopup="dialog">血量计算器</button>
           </div>
           <h2 id="aegir-map-title" class="map-selected-title">基本公式</h2>
           <details class="map-reference-toggle" id="aegir-map-reference">
@@ -4241,14 +4220,11 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
     </div>
   </section>
 
-  <!-- Tab 5: 对局信息（局内敌人 / 敌人悬赏） -->
   <div class="tab-content" id="tab-enemy">
-    <div class="enemy-toolbar sticky-bar">
-      <button class="enemy-filter-btn active" data-room-group="room" aria-pressed="true">局内敌人</button>
-      <button class="enemy-filter-btn" data-room-group="bounty" aria-pressed="false">敌人悬赏</button>
-    </div>
     <div id="enemy-view"></div>
   </div>
+  <div class="tab-content" id="tab-bounty"><div id="bounty-view"></div></div>
+  <div class="tab-content" id="tab-strategy"><div id="strategy-view"></div></div>
 
 
     </main><!-- /app-main -->
@@ -5326,7 +5302,7 @@ const DATA = {
                   ]
 };
 /* GUIDE_LIB:START */
-const GUIDE_SOURCE = {"index":"index-1e14ef0936bffcc6790b.js","details":["detail-a5a1342d5fcb1f5ca2c6.js","detail-e7a0a3028b03f760d266.js","detail-98f22db0732e0c69d4f7.js","detail-3993d9602c3deeb1574a.js","detail-cdb41d91758a0fd1a137.js","detail-30379766dd26ab784a77.js","detail-9ab5d01b009d10b65bce.js","detail-7c61adbd7d70163c5a2b.js","detail-922ecc59b4e8c830933f.js","detail-4bec92c9d4b9f09a7d8c.js","detail-c16e12b71adfd736acea.js","detail-e421976a5353cb135aa3.js","detail-e811fd9cb33f7e0d82bc.js","detail-babc1f6b353ce3da1120.js","detail-299e82405a958abafaaf.js","detail-2bf62b09228e5274dee5.js","detail-4442226efc8dc7bae549.js","detail-45f687209cf2ce207021.js","detail-b5578c665030c68a09cf.js","detail-a254d5b679703699b999.js","detail-cce8c2dc01ffab216c7b.js","detail-bd860f45f01a582d8585.js","detail-2e9aef24f7d9becac1d1.js","detail-cf29ef219af5fde2c1ab.js","detail-7b227ce25a669d369a85.js","detail-54e56e54cdc02ecd18c9.js","detail-4d53375d6ece34c88508.js","detail-95a0500739d60f4e296b.js","detail-b338d361be02c404540e.js","detail-7ec4fb5803e3ddaaf270.js","detail-35776dc667f498b3d594.js","detail-d70a0735dfb87adaebb9.js","detail-10a14afb3cfffb25c1b9.js","detail-4718f994dce5ee6fda91.js","detail-053a274793b4e34c1b0a.js","detail-564ffcff5ecff3af3100.js","detail-3abe6eb9924d8209681b.js","detail-8ac1b5beccb482aa6320.js","detail-f5449dec7d0cebec1c01.js","detail-af69df2fe8970f499e92.js","detail-32e0a30dac99f8d4cd14.js","detail-fed4057ebc8551075d91.js","detail-788a8a56a35c37de7339.js","detail-3e3f62e8ddb6d57e9b2d.js","detail-c4d0568cc60890dc605f.js","detail-2dbe57efb1cab1f9f1ce.js","detail-df5a33932a27c23d7cba.js","detail-8b6c4ed51cbda9220b7d.js","detail-b287211d0cedf9f3c4c7.js","detail-889d11cf489da894cfa7.js","detail-0c4f135e346acd1c7070.js","detail-601536e19288c9529300.js","detail-15659002a815d3eea4e6.js","detail-5b84a664633cb9f1eba2.js","detail-1059181db23a0ce4227a.js","detail-8d198500733a826e6d50.js","detail-48b30676e653468936fd.js","detail-3067f871f394472226aa.js","detail-9cd9dcd4f816daae7e85.js","detail-3ae5b97fd0d6ea5a7c2c.js","detail-28c24d0b5409e6e4c31a.js","detail-276a98a4c5f46be6fdfa.js","detail-b11e2f7816dd52293a40.js","detail-feed93034fd836399445.js","detail-9e2d66396ef87383da75.js","detail-9c5885c2f034bf980f7e.js","detail-f212aeb35ea2e2ae58db.js","detail-ef0a1946ae5d7c020b66.js","detail-1b2e7ec78104481df46f.js","detail-1062244df6394ba86a47.js","detail-3fbdd45861ed182fb55e.js","detail-1c96f99f1df0ffcb13ac.js","detail-fa9ad1ebe03d90c68381.js"],"chunkSize":64,"covenants":["伊比利亚","奥术","聚合","精准","绝技","谢拉格","灵巧","迅捷","远见","莱塔尼亚","乌萨斯","协防干员","阿戈尔","助力","坚守","炎","投资人","卡西米尔","不屈","突袭","奇迹","萨尔贡","维多利亚","独行","叙拉古","调和"]};
+const GUIDE_SOURCE = {"index":"index-c30178e4a9df40b2f878.js","details":["detail-011e1a7056afd7b24cb9.js","detail-c845f65ef49a581e1657.js","detail-682ff6243c4c603716cd.js","detail-1f775b412d809cc83996.js","detail-4078d0ce42be5f9d0886.js","detail-d47fdcd93595299db541.js","detail-3338e3321be2f347bf98.js","detail-1c97c913005b9639d189.js","detail-3400614b4e103f4f78d9.js","detail-d425f643fcf00d9323d2.js","detail-bce17ecd0254be9e3d3d.js","detail-2f01e09672906c913480.js","detail-9f83ad55c090f611a448.js","detail-d2db9709c902eb7320ea.js","detail-8a02a70a13587ce70d1a.js","detail-9aaca3c99cf295a96fdd.js","detail-4e431b8f7fdd717f6265.js","detail-22d423d434aab57d83e7.js","detail-8e135af2ffb0d31297f5.js","detail-a3247193490e9c462b09.js","detail-e874449e510cdddac6f3.js","detail-5c4edbdcaf84bacf2e49.js","detail-5f76f7e484baec4b057d.js","detail-0534827bae22863ba14f.js","detail-10971d4e644dee00de30.js","detail-6ea4eae9ce54986dfdc2.js","detail-fbe7f142293588012f24.js","detail-92fd1ef675590bcdd921.js","detail-2f5c1340cdf26ba34c6a.js","detail-40e9421771481669350e.js","detail-4f00227379fdd48c010d.js","detail-3b6daf7ce4312a26ddab.js","detail-a41adccff17a17f04cfa.js","detail-55868b219029020c9e91.js","detail-3766c880be2136603cde.js","detail-7bbc3e99e29d178bb2a4.js","detail-ffc31b1a19700d9d7495.js","detail-dfd308e7470b3aa5c63b.js","detail-f72757a166497bac5d8d.js","detail-49eaf90a77a8a38fa6e6.js","detail-1a1189ba5bb177069040.js","detail-ea94ed8b894565ed3f45.js","detail-2945a0f9d33ab6c92827.js","detail-ad5ca7c8fbfb4000db1b.js","detail-ac8c1ee52c3e42dcff6d.js","detail-713d77eb55cd7e665d41.js","detail-6f80b174bd80d4186c20.js","detail-f63319a2618189d5af59.js","detail-10648bc1e241ded6a8f1.js","detail-9637faa3d67199b6b809.js","detail-9d093e562e5cb2318332.js","detail-b2307d5c088103159f8b.js","detail-4335b3d563c16f949067.js","detail-ba70d04424d8ca1762f4.js","detail-16d6a972b1b889538274.js","detail-f0e05b91f065f4210b75.js","detail-3acbb46574db5d7c7cec.js","detail-221f64020006dedf2213.js","detail-2d9d35c673a4bf0f3ac4.js","detail-970f1259808ae7ad4b7b.js","detail-6a59531d3bafc6c75fbf.js","detail-fcaff590f2f4b0609b60.js","detail-1da36ba82c20a073f018.js","detail-888bf122a1388493157b.js","detail-b40eaa9a670990c550ea.js","detail-c8cb581eef11429c390a.js","detail-141eac0e7384f57c88d9.js","detail-492703edd90d0352df57.js","detail-3fa68411600b1aec1afb.js","detail-4fe0b5c5df287e82f977.js","detail-1445a3c5e84ccb274b1a.js","detail-e72cfb541965bea53c54.js","detail-c8f1e9d3251164199891.js","detail-fbaa281dd6cb3dbcf308.js","detail-ea70efb5bec36e43f2dc.js","detail-2f714f0b80469a1a2325.js"],"chunkSize":64,"covenants":["伊比利亚","奥术","聚合","精准","绝技","谢拉格","灵巧","迅捷","远见","莱塔尼亚","乌萨斯","协防干员","阿戈尔","助力","坚守","炎","投资人","卡西米尔","不屈","突袭","奇迹","萨尔贡","维多利亚","独行","叙拉古","调和"]};
 /* GUIDE_LIB:END */
 let GUIDE_LIB = null;
 const GUIDE_LIB_BY_ID = Object.create(null);
@@ -5334,6 +5310,17 @@ const guideDetailsById = new Map();
 const guidePackLoads = new Map();
 const guidePublishedCovenants = new Set(GUIDE_SOURCE.covenants);
 let guideFiltersReady = false;
+const GUIDE_OPERATOR_NAMES = new Map([['char_455_nothin', '乌有'], ['char_4221_ju', '矩']]);
+
+function normalizeGuideOperatorNames(guide) {
+  for (const group of guideOperatorGroups(guide)) {
+    for (const member of group) {
+      const name = GUIDE_OPERATOR_NAMES.get(member[0]);
+      if (name) member[0] = name;
+    }
+  }
+  return guide;
+}
 
 function receiveGuideData(payload) {
   document.currentScript.guidePayload = payload;
@@ -5356,7 +5343,7 @@ function loadGuidePack(file, consume) {
   return guidePackLoads.get(file);
 }
 function installGuideIndex(payload) {
-  payload.guides.forEach((guide, index) => { guide.x = index; GUIDE_LIB_BY_ID[guide.i] = guide; });
+  payload.guides.forEach((guide, index) => { guide.x = index; GUIDE_LIB_BY_ID[guide.i] = normalizeGuideOperatorNames(guide); });
   GUIDE_LIB = payload;
 }
 if (GUIDE_SOURCE.preview) {
@@ -8199,6 +8186,7 @@ const GEAR_WIKI = {"维式重锤":{"basic":"攻击力+15%","adv":"攻击力+25%"
 const tierRoman = { '1': 'Ⅰ', '2': 'Ⅱ', '3': 'Ⅲ', '4': 'Ⅳ', '5': 'Ⅴ', '6': 'Ⅵ' };
 const tierColors = { '1': 'tier-1', '2': 'tier-2', '3': 'tier-3', '4': 'tier-4', '5': 'tier-5', '6': 'tier-6' };
 
+Protocol.apply(DATA, EXTRA_DATA, ENEMY_DATA, ENEMY_EXTRA);
 const operators = DATA.operators;
 const covenants = DATA.covenants;
 SUB_COVENANT_GUIDES.forEach(category => {
@@ -8505,6 +8493,8 @@ const OP_TRIGGER = {
 };
 
 
+Protocol.applyTraits(OP_TRAIT, OP_TRIGGER);
+
 // ===== 头像与区分度辅助 =====
 function avatarUrl(name) {
   return 'avatars/' + encodeURIComponent('头像_' + name + '.png');
@@ -8619,8 +8609,8 @@ document.getElementById('cov-clear').addEventListener('click', () => {
 // Tabs —— 顶部标签点击=路径从头计算；仅浮窗内点击才累积路径
 const ROOT_NAMES = {
   covenant: '盟约一览', 'op-query': '干员查询',
-  guide: '森空岛攻略', articles: '攻略文章', enemy: '对局信息', gear: '装备图鉴',
-  strategy: '代理人图鉴', all: '档案库'
+  guide: '森空岛攻略', articles: '专栏文章', enemy: '敌人查询', bounty: '敌人悬赏', gear: '装备图鉴',
+  strategy: '策略查询', all: '档案库'
 };
 function currentTab() {
   return document.querySelector('.tab.active')?.dataset.tab || 'covenant';
@@ -8681,17 +8671,8 @@ function switchTab(t, mode, opt) {
   if (t === 'op-query') renderOpQueryView();
   if (t === 'guide') renderGuideView();
   if (t !== prev) document.querySelector('.app-main').scrollTop = 0;
-  if (t === 'enemy') {
-    if (prev !== 'enemy' && mode !== 'preserve') {
-      roomGroup = 'room';
-      document.querySelectorAll('.enemy-filter-btn[data-room-group]').forEach(button => {
-        const on = button.dataset.roomGroup === roomGroup;
-        button.classList.toggle('active', on);
-        button.setAttribute('aria-pressed', String(on));
-      });
-    }
-    renderRoomEnemyView();
-  }
+  if (t === 'enemy') renderEnemyView();
+  if (t === 'bounty') renderBountyView(document.getElementById('bounty-view'));
   if (t === 'gear') renderGearView();
   if (t === 'strategy') renderStrategyView();
   if (t === 'all') renderArchView();
@@ -8753,9 +8734,9 @@ function sortOps() {
 }
 
 
-// ===== 档案库：子栏（干员 / 敌人 / 机变阶段） =====
+// ===== 档案库：子栏 =====
 let archGroup = 'op';
-const ARCH_PANELS = { op: 'arch-panel-op', enemy: 'arch-panel-enemy', strategy: 'arch-panel-strategy', gear: 'arch-panel-gear', mutation: 'arch-panel-mutation', map: 'arch-panel-map' };
+const ARCH_PANELS = { op: 'arch-panel-op', gear: 'arch-panel-gear', mutation: 'arch-panel-mutation', map: 'arch-panel-map' };
 function setArchGroup(g) {
   const changed = g !== archGroup;
   archGroup = g;
@@ -8774,8 +8755,6 @@ function setArchGroup(g) {
     if (scroller) scroller.scrollTop = 0;
   }
   if (g === 'op') applyFilters();
-  if (g === 'enemy') renderArchEnemy();
-  if (g === 'strategy') renderStrategyView();
   if (g === 'gear') renderGearView();
   if (g === 'mutation') renderArchMutation();
   if (g === 'map' && !mapList.firstElementChild) TacticalMaps.renderList(mapList);
@@ -8801,11 +8780,14 @@ function renderTable() {
   });
   syncSelection();
 }
-// 档案库「敌人」：领袖 · Boss + 战术特训 · 敌方分组
-function renderArchEnemy() {
-  const view = document.getElementById('arch-enemy-view');
-  if (!view) return;
-  view.innerHTML = `<div class="enemy-section">
+function renderEnemyView() {
+  const view = document.getElementById('enemy-view');
+  const selected = roomEnemyGroups();
+  const groups = (title, entries) => `<div class="enemy-section">
+      <div class="enemy-section-title">${title}</div>
+      <div class="enemy-train-grid">${entries.map(enemyTrainCardHtml).join('')}</div>
+    </div>`;
+  view.innerHTML = groups('本局优先', selected) + groups('其他敌方分组', EXTRA_DATA.enemies.training.filter(group => !selected.includes(group))) + `<div class="enemy-section">
       <div class="enemy-section-title">领袖 · Boss</div>
       <div class="enemy-leader-grid">
         ${EXTRA_DATA.enemies.leaders.map(l => `
@@ -8814,13 +8796,8 @@ function renderArchEnemy() {
             <div class="enemy-leader-name">${l.name}</div>
           </div>`).join('')}
       </div>
-    </div>
-    <div class="enemy-section">
-      <div class="enemy-section-title">战术特训 · 敌方分组</div>
-      <div class="enemy-train-grid">
-        ${EXTRA_DATA.enemies.training.map(enemyTrainCardHtml).join('')}
-      </div>
     </div>`;
+  view.insertAdjacentHTML('beforeend', `<section class="enemy-section"><h3 class="enemy-section-title">规程2.0 · 召唤物、敌人增益与规则</h3><div class="mut-joint-grid">${Protocol.supplements.map(entry => `<button type="button" class="mut-joint" data-enemy="P:${escapeTxt(entry.code)}">${escapeTxt(entry.name)}</button>`).join('')}</div></section>`);
   view.querySelectorAll('.enemy-train-card').forEach(card => {
     card.addEventListener('click', event => {
       if (mobileLayout.matches || event.target.closest('[data-enemy]')) return;
@@ -8901,6 +8878,7 @@ function detailLabel(type, key) {
   if (type === 'gear') return '装备：' + key;
   if (type === 'map') return '地图：' + TacticalMaps.name(TacticalMaps.byId(key));
   if (type === 'enemy') {
+    if (key.indexOf('P:') === 0) return Protocol.supplements.find(entry => entry.code === key.slice(2))?.name || '规程补充资料';
     if (key.indexOf('T:') === 0) return '敌方分组：' + key.slice(2);
     if (key.indexOf('E:') === 0) return '敌人：' + key.slice(2);
     if (key.indexOf('J:') === 0) return '联合增益：' + key.slice(2);
@@ -8941,8 +8919,8 @@ function showDetail(type, key, drill, keepMobileClosed) {
 function renderDetailPanel() {
   const crumbs = document.getElementById('dp-crumbs');
   const body = document.getElementById('dp-body');
-  if (currentTab() === 'enemy' && roomGroup === 'room' && !crumbTrail.length) {
-    crumbs.innerHTML = '<span class="dp-crumb root">对局信息</span>' + crumbSep() + '<span class="dp-crumb cur">回合出怪预览</span>';
+  if (currentTab() === 'enemy' && !crumbTrail.length) {
+    crumbs.innerHTML = '<span class="dp-crumb root">敌人查询</span>' + crumbSep() + '<span class="dp-crumb cur">回合出怪预览</span>';
     body.innerHTML = spawnPreviewHtml(roomEnemyGroups());
     return;
   }
@@ -8973,7 +8951,7 @@ function renderDetailPanel() {
       ? '<div class="dp-empty">选择地图，查看常规和 Boss 场地。</div>'
       : currentTab() === 'articles'
       ? '<div class="dp-empty">在列表中选择一篇攻略，即可阅读详情。</div>'
-      : currentTab() === 'enemy' && roomGroup === 'bounty'
+      : currentTab() === 'bounty'
       ? '<div class="dp-empty">选择一名悬赏敌人，即可查看数值、机制和打法备注。</div>'
       : currentTab() === 'guide'
       ? `<div class="dp-empty">在列表中选择核心盟约 / 附属盟约 / 代理人<br>此处将显示对应盟约攻略与攻略详情。</div>`
@@ -9007,7 +8985,7 @@ function renderDetailPanel() {
       const stillOpen = () => crumbTrail.at(-1) === cur;
       guideLoadStatus(body, false, true);
       const file = GUIDE_SOURCE.details[Math.floor(summary.x / GUIDE_SOURCE.chunkSize)];
-      loadGuidePack(file, records => records.forEach(guide => guideDetailsById.set(guide.i, guide))).then(() => {
+      loadGuidePack(file, records => records.forEach(guide => guideDetailsById.set(guide.i, normalizeGuideOperatorNames(guide)))).then(() => {
         if (!stillOpen()) return;
         if (guideDetailsById.has(cur.key)) renderDetailPanel();
         else guideLoadStatus(body, true, true, renderDetailPanel);
@@ -9043,7 +9021,7 @@ function forwardDetailCrumb() {
 }
 ['mousedown', 'mouseup', 'auxclick'].forEach(eventType => {
   window.addEventListener(eventType, event => {
-    if (mobileLayout.matches || (event.button !== 3 && event.button !== 4)) return;
+    if (siteAppearance !== 'legacy' || mobileLayout.matches || (event.button !== 3 && event.button !== 4)) return;
     event.preventDefault();
     event.stopPropagation();
     if (eventType !== 'mousedown') return;
@@ -10045,7 +10023,7 @@ function refreshBanViews() {
   if (t === 'strategy') renderStrategyView();
   if (t === 'guide') { syncGuideFilters(); renderGuideView(); }
   if (t === 'all') renderArchView();
-  if (t === 'enemy') renderRoomEnemyView();
+  if (t === 'enemy') renderEnemyView();
   renderDetailPanel();
   syncBanBtn();
 }
@@ -10245,7 +10223,7 @@ document.addEventListener('focusin', event => {
     saveRoomEnemies();
     renderRoomEnemyPicker();
     document.getElementById('ban-reset-btn').disabled = banCovs.size === 0 && roomEnemies.size === 0;
-    if (currentTab() === 'enemy') { renderRoomEnemyView(); if (roomGroup === 'room') renderDetailPanel(); }
+    if (currentTab() === 'enemy') { renderEnemyView(); renderDetailPanel(); }
   });
   // 点击遮罩空白处关闭
   overlay.addEventListener('click', e => {
@@ -10952,8 +10930,19 @@ function libGearBtnHtml(it) {
     </span>
   </button>`;
 }
+const guideVersionFilter = document.getElementById('guide-version-filter');
+function guideVersion(guide) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(guide.d)) return '';
+  return guide.d < '2026-12-02' ? '1.0' : '2.0';
+}
+function guideVersionLabel(guide) {
+  const version = guideVersion(guide);
+  return version ? `规程 ${version}` : '版本未标注';
+}
+
 // 当前筛选是否命中某篇攻略（干员组内取交集，其他组内取并集，组间取交集）
 function guideFilterMatch(g) {
+  if (guideVersionFilter.value && guideVersion(g) !== guideVersionFilter.value) return false;
   const activeCovs = guideActiveCovs(g);
   if (guideCoreSel.size && !activeCovs.some(c => guideCoreSel.has(c))) return false;
   if (guideSmallSel.size && !activeCovs.some(c => guideSmallSel.has(c))) return false;
@@ -10988,7 +10977,7 @@ function guideCardHtml(g) {
     <div class="lib-card-head">
       ${guideAvaHtml(hero.name, hero.strategy, 'lib-card-ava', 'lib-card-ava-fb')}
       <div class="lib-card-title">${escapeTxt(g.t)}</div>
-      ${g.sea ? `<span class="lib-card-wm">${escapeTxt(g.sea)}</span>` : ''}
+      <span class="lib-card-version">${guideVersionLabel(g)}</span>
     </div>
     <div class="lib-card-tags">${tags}</div>
     <div class="lib-card-ops">${ops}</div>
@@ -11054,7 +11043,7 @@ function renderGuideView() {
   if (guideSmallSel.size) bits.push(guideSmallPicked.join(' / '));
   if (guideAgentSel.size) bits.push('代理人 ' + guideAgentSel.size + ' 位');
   if (guideOpApplied.size) bits.push('干员 ' + [...guideOpApplied].join(' / '));
-  const head = bits.length ? bits.join(' · ') : '全部攻略';
+  const head = bits.length ? bits.join(' · ') : guideVersionFilter.value ? `规程 ${guideVersionFilter.value} 攻略` : '全部攻略';
   view.querySelector('.lib-head-title').textContent = head;
   view.querySelector('.lib-head-count').textContent = list.length + ' 篇';
   updateGuideToggle(view.querySelector('.lib-fav-filter'), guideFavOnly);
@@ -11065,7 +11054,7 @@ function renderGuideView() {
   document.getElementById('guide-ban-filter').setAttribute('aria-pressed', String(guideBanFilter));
   let results = pageList.length
     ? `<div class="lib-list">${pageList.map(guideCardHtml).join('')}</div>`
-    : '<div class="lib-empty">没有符合当前筛选的攻略</div>';
+    : `<div class="lib-empty">${!GUIDE_LIB.guides.length ? '暂无攻略' : '没有符合当前筛选的攻略'}</div>`;
   if (totalPages > 1) results += guidePagerHtml(totalPages);
   document.getElementById('guide-results').innerHTML = results;
   view.querySelectorAll('.lib-card').forEach(card => {
@@ -11110,6 +11099,10 @@ document.getElementById('guide-ban-filter').addEventListener('click', () => {
 });
 document.querySelector('#guide-view .lib-fav-filter').addEventListener('click', () => {
   guideFavOnly = !guideFavOnly;
+  guidePage = 1;
+  renderGuideView();
+});
+guideVersionFilter.addEventListener('change', () => {
   guidePage = 1;
   renderGuideView();
 });
@@ -11256,6 +11249,7 @@ function guideDetailHtml(id) {
     ${guideAvaHtml(hero.name, hero.strategy, 'gd-hero-ava', 'gd-hero-fb')}
     <div>
       <div class="gd-hero-title">${escapeTxt(g.t)}</div>
+      <div class="gd-hero-author">${guideVersionLabel(g)}${g.sea ? ' · ' + escapeTxt(g.sea) : ''}</div>
       <div class="gd-hero-author"><b>${escapeTxt(g.a)}</b></div>
     </div>
     <div class="gd-hero-side">
@@ -11376,7 +11370,7 @@ ENEMY_DATA.forEach(e => { ENEMY_BY_NAME[e.n] = e; });
 function mutationIconUrl(icon) { return 'mutation-icons/' + encodeURIComponent(icon); }
 function enemyMiniHtml(name) {
   const e = ENEMY_BY_NAME[name];
-  const img = e ? `<img src="${enemyAvatarUrl(e.icon)}" alt="${name}" loading="lazy" onerror="this.style.opacity=0">` : '';
+  const img = e && e.icon ? `<img src="${enemyAvatarUrl(e.icon)}" alt="${name}" loading="lazy" onerror="this.style.opacity=0">` : '';
   return `<div class="enemy-mini" data-enemy="E:${name}" data-seltype="enemy" data-selkey="E:${name}" title="${name}">
     <span class="enemy-mini-avatar">${img}</span><span class="enemy-mini-name">${name}</span></div>`;
 }
@@ -11419,8 +11413,7 @@ function mutationViewHtml() {
     <button type="button" class="enemy-section-title mut-section-toggle" aria-expanded="true" aria-controls="mutation-rotation-body">机变阶段 · 敌人轮选</button>
     <div class="mut-section-body" id="mutation-rotation-body">${bountyArchiveHtml()}</div></div>`;
 }
-// ===== 对局信息：局内敌人 / 敌人悬赏 =====
-let roomGroup = 'room';
+// ===== 敌人查询：本局分组与回合预览 =====
 // 特异固定显示；存储和手选名额只包含另外三个分组。
 function normalizeRoomEnemies(groups) {
   return new Set([...new Set(Array.isArray(groups) ? groups : [])]
@@ -11435,7 +11428,7 @@ function saveRoomEnemies() {
   roomEnemies = normalizeRoomEnemies([...roomEnemies]);
   storageSet('wsxy_room_enemies', JSON.stringify([...roomEnemies]));
 }
-// 敌方分组卡（档案库「敌人」与「对局信息 · 局内敌人」共用同一套样式）
+// 敌方分组卡
 function enemyTrainCardHtml(g) {
   return `<div class="enemy-train-card">
       <div class="enemy-train-card-head" data-enemy="T:${g.group}" data-seltype="enemy" data-selkey="T:${g.group}">
@@ -11459,69 +11452,16 @@ function renderRoomEnemyPicker() {
   const hint = document.getElementById('room-enemy-hint');
   if (hint) hint.textContent = `手选 ${roomEnemies.size} / 3 · 特异固定显示`;
 }
-let spawnRound = 1;
-const SPAWN_TYPE_NAMES = { SPECIAL:'特异', FLY:'飞行', TIMES:'频次', ELEMENT:'元素', DOT:'持续', INVISIBLE:'隐匿', REFLECTION:'折射', REBORN:'复苏', CRITIC:'致命' };
 function spawnPreviewHtml(groups) {
   if (!groups.length) return '';
-  if (typeof SPAWN_DATA === 'undefined') return '<div class="spawn-preview">出怪数据未加载，请检查 spawn-data.js 是否存在。</div>';
-  const roundGroups = SPAWN_DATA.rounds[spawnRound] || [];
-  const content = groups.map(group => {
-    const candidates = roundGroups.filter(item => SPAWN_TYPE_NAMES[item.type] === group.group);
-    const total = candidates.reduce((sum, item) => sum + item.prob, 0);
-    return `<div class="spawn-type"><div class="spawn-type-title">特训敌人 · ${escapeTxt(group.group)}</div>${candidates.map(item => {
-      const units = new Map();
-      item.acts.forEach(act => { const name = SPAWN_DATA.enemies[act.enemy] || act.enemy; const key = `${act.gate}|${name}`; units.set(key, (units.get(key) || 0) + act.count); });
-      return `<div class="spawn-group"><div class="spawn-group-title">${escapeTxt(item.name)}<span>该类型内约 ${(total ? item.prob / total * 100 : 0).toFixed(1)}%</span></div><div class="spawn-units">${[...units].map(([key, count]) => { const [gate, name] = key.split('|'); const enemy = ENEMY_BY_NAME[name]; const icon = enemy?.icon || ({'源石虫':'敌人_源石虫.png','深池方阵步兵':'深池方阵步兵.webp'})[name]; const avatar = icon ? `<img src="${enemyAvatarUrl(icon)}" alt="" loading="lazy" onerror="this.style.display='none'">` : escapeTxt(name.slice(0, 1)); return `<button type="button" class="spawn-unit" data-spawn-enemy="${escapeTxt(name)}" title="${escapeTxt(name)} · ${gate === 'upper' ? '上路' : '下路'} · ${count} 个"><span class="spawn-unit-avatar">${avatar}<span class="spawn-unit-count">×${count}</span></span><span class="spawn-unit-name">${escapeTxt(name)}</span><span class="spawn-unit-gate">${gate === 'upper' ? '上路' : '下路'}</span></button>`; }).join('')}</div></div>`;
-    }).join('') || '<div class="spawn-note">本回合没有可用怪组数据。</div>'}</div>`;
-  }).join('');
-  return `<section class="spawn-preview"><div class="spawn-heading"><strong>回合出怪预览</strong><span class="spawn-note">联机 · 绝境 / 终极模拟 · 规程序列 I</span></div><div class="spawn-note">每回合可能从本局敌人类型中出现一组。百分比为已出现该类型时的怪组概率，实际出怪以游戏为准。数据来源：路标档案馆；资料整理：StrongholdAssistant。</div><div class="spawn-rounds">${Array.from({length:13}, (_, index) => `<button type="button" class="spawn-round${spawnRound === index + 1 ? ' active' : ''}" data-spawn-round="${index + 1}" aria-pressed="${spawnRound === index + 1}">${index + 1}</button>`).join('')}</div>${content}</section>`;
+  return '<section class="spawn-preview"><div class="spawn-heading"><strong>回合出怪预览待更新</strong></div><div class="spawn-note">规程2.0的敌人池及特殊敌人变更可在敌人查询中查看；完整回合配置、数量与概率尚未核实。</div></section>';
 }
-function renderRoomEnemyView() {
-  const view = document.getElementById('enemy-view');
-  if (!view) return;
-  if (roomGroup === 'bounty') {
-    renderBountyView(view);
-    return;
-  }
-  const groups = roomEnemyGroups();
-  view.innerHTML = `<div class="enemy-section"><div class="enemy-section-title">局内敌人</div><div class="enemy-train-grid">${groups.map(enemyTrainCardHtml).join('')}</div></div>`;
-  view.querySelectorAll('[data-enemy]').forEach(el => {
-    el.addEventListener('click', () => toggleSelect('enemy', el.dataset.enemy));
-  });
-  syncSelection();
-}
-
-  document.getElementById('dp-body').addEventListener('click', event => {
-  const enemy = event.target.closest('[data-spawn-enemy]');
-  if (enemy) { showDetail('enemy', 'E:' + enemy.dataset.spawnEnemy, true); return; }
-  const button = event.target.closest('[data-spawn-round]');
-  if (!button) return;
-  spawnRound = Number(button.dataset.spawnRound);
-  renderDetailPanel();
-});
-document.querySelectorAll('.enemy-filter-btn[data-room-group]').forEach(ch => {
-  ch.addEventListener('click', () => {
-    const changed = roomGroup !== ch.dataset.roomGroup;
-    roomGroup = ch.dataset.roomGroup;
-    document.querySelectorAll('.enemy-filter-btn[data-room-group]').forEach(c => {
-      const on = c.dataset.roomGroup === roomGroup;
-      c.classList.toggle('active', on);
-      c.setAttribute('aria-pressed', String(on));
-    });
-    resetCrumbForCurrentTab();
-    selType = null; selKey = null;
-    renderRoomEnemyView();
-    renderDetailPanel();
-    syncMobileNav();
-    if (changed) {
-      const scroller = document.querySelector('.app-main');
-      if (scroller) scroller.scrollTop = 0;
-    }
-  });
-});
-
 
 function enemyDetailHtml(key) {
+  if (key.startsWith('P:')) {
+    const entry = Protocol.supplements.find(item => item.code === key.slice(2));
+    return entry ? `<h2>${escapeTxt(entry.name)}</h2><div class="dp-sec"><h4>规程 2.0</h4><div class="dp-text">${escapeTxt(entry.text)}</div></div><div class="enemy-dp-note">${escapeTxt(Protocol.source)}</div>` : '<div class="dp-empty">没有找到资料。</div>';
+  }
   if (key.indexOf('T:') === 0) {
     const group = key.slice(2);
     const g = EXTRA_DATA.enemies.training.find(x => x.group === group);
@@ -11580,12 +11520,13 @@ function enemyDetailHtml(key) {
       </div>
       <div class="enemy-stats-layout">
         <div class="enemy-stats-left">
-          <img class="enemy-dp-big-avatar" src="${enemyAvatarUrl(e.icon)}" alt="${e.n}" onerror="this.style.display='none'">
+          ${e.icon ? `<img class="enemy-dp-big-avatar" src="${enemyAvatarUrl(e.icon)}" alt="${e.n}" onerror="this.style.display='none'">` : ''}
           <div class="enemy-weight">重量 ${w != null ? w : '-'}</div>
         </div>
         <div class="enemy-stats-right">${enemyGradeHtml(e.g || {}, x && x.lv[0])}</div>
       </div>
       ${enemyLevelHtml(x, e.n)}
+      ${x && x.protocolNote ? `<div class="dp-sec"><h4>规程 2.0</h4><div class="dp-text">${escapeTxt(x.protocolNote)}</div></div>` : ''}
       ${enemyResistHtml(x)}
       ${desc ? `<div class="dp-sec"><h4>描述</h4><div class="dp-text enemy-dp-desc">${desc}</div></div>` : ''}
       ${(e.ab && e.ab.length) ? `<div class="dp-sec"><h4>能力</h4><ul class="enemy-ability-list">${e.ab.map(a => `<li>${a.replace(/^·\s*/, '')}</li>`).join('')}</ul></div>` : ''}
@@ -11622,6 +11563,7 @@ function enemyDetailHtml(key) {
         </tbody>
       </table>
       <div class="enemy-dp-note"><span style="color:#ff9a9a;font-weight:bold;">红色数值</span>为「隐秘核心」的生命值。</div>
+      ${l.protocolRatios ? `<div class="enemy-dp-note">规程2.0：来源所示其他难度相对11.8生命值倍率 ${l.protocolRatios[0].map(value => '×' + value).join(' / ')}；终极模拟倍率 ${l.protocolRatios[1].map(value => '×' + value).join(' / ')}。同一领袖的不同关卡／阶段按原顺序列出；上表按旧快照乘来源倍率取整，旧快照是否完全对应11.8基数尚未核实，数值仅供估算。</div>` : ''}
     </div>
   `;
 }
@@ -11810,27 +11752,19 @@ function setMobileNav(open) {
   _setOverlay('nav', open);
 }
 function mobileDetailLabel() {
-  return currentTab() === 'enemy' ? ({ room: '回合出怪预览', bounty: '悬赏详情' })[roomGroup] || '查看详情' : '查看详情';
+  return ({ enemy: '回合出怪预览', bounty: '悬赏详情' })[currentTab()] || '查看详情';
 }
 function syncMobileNav() {
-  const tab = currentTab();
+  const tab = document.body.matches('.hp-show, .hp-reading') ? null : currentTab();
   document.querySelectorAll('[data-mobile-tab]').forEach(button => {
-    const on = button.dataset.mobileTab === tab;
-    button.classList.toggle('active', on);
-    if (on) button.setAttribute('aria-current', 'page');
+    if (button.dataset.mobileTab === tab) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
-  document.querySelectorAll('[data-mobile-group]').forEach(group => group.classList.toggle('active', group.dataset.mobileGroup === tab));
+  document.getElementById('mobile-nav-archive').open = tab === 'all';
   document.querySelectorAll('[data-mobile-arch]').forEach(button => {
-    const on = !!document.querySelector('.arch-subtab.active[data-arch-group="' + button.dataset.mobileArch + '"]');
-    button.classList.toggle('active', on);
+    const on = tab === 'all' && !!document.querySelector('.arch-subtab.active[data-arch-group="' + button.dataset.mobileArch + '"]');
     if (on) button.setAttribute('aria-current', 'true');
     else button.removeAttribute('aria-current');
-  });
-  document.querySelectorAll('[data-mobile-room]').forEach(button => {
-    const on = button.dataset.mobileRoom === roomGroup;
-    button.classList.toggle('active', on);
-    button.setAttribute('aria-pressed', String(on));
   });
   const detailLabel = mobileDetailLabel();
   document.querySelector('#mobile-detail-open span').textContent = detailLabel;
@@ -11888,14 +11822,14 @@ document.querySelectorAll('[data-mobile-tab]').forEach(button => button.addEvent
   document.querySelector('.tab[data-tab="' + tab + '"]').click();
   setMobileDetail(false);
   syncMobileNav();
-  if (tab !== 'all' && tab !== 'enemy') setMobileNav(false);
+  setMobileNav(false);
 }));
 document.querySelectorAll('[data-mobile-arch]').forEach(button => button.addEventListener('click', () => {
+  if (currentTab() !== 'all' || document.body.matches('.hp-show, .hp-reading')) {
+    document.querySelector('.tab[data-tab="all"]').click();
+  }
   document.querySelector('.arch-subtab[data-arch-group="' + button.dataset.mobileArch + '"]').click();
-  syncMobileNav(); setMobileNav(false);
-}));
-document.querySelectorAll('[data-mobile-room]').forEach(button => button.addEventListener('click', () => {
-  document.querySelector('.enemy-filter-btn[data-room-group="' + button.dataset.mobileRoom + '"]').click();
+  setMobileDetail(false);
   syncMobileNav(); setMobileNav(false);
 }));
 document.getElementById('mobile-ban-open').addEventListener('click', () => { setMobileNav(false); document.getElementById('ban-open-btn').click(); });
@@ -11910,7 +11844,7 @@ document.addEventListener('keydown', event => {
   }
 });
 const subnavButtons = {
-  enemy: '#tab-enemy [data-room-group]',
+  bounty: '#tab-bounty [data-bounty-jump]',
   'op-query': '#op-query-view > .tier-tabs button',
   all: '#arch-subtabs button'
 };
@@ -11938,7 +11872,7 @@ document.addEventListener('keydown', event => {
 });
 let mobileTouchStart = null;
 document.addEventListener('touchstart', event => {
-  mobileTouchStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+  mobileTouchStart = event.touches.length === 1 && !event.target.closest('.hp-banner') ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
 }, { passive: true });
 document.addEventListener('touchend', event => {
   if (!mobileTouchStart || event.touches.length || !mobileLayout.matches ||
@@ -11970,7 +11904,7 @@ mapList.addEventListener('click', event => {
     let pan = null;
     body.addEventListener('pointerdown', event => {
       if (event.button !== 0) return;
-      if (event.target.closest('button, a, input, select, textarea, summary, label, .map-switch, .map-switch-bar, .map-hp-view, dialog')) return;
+      if (event.target.closest('button, a, input, select, textarea, summary, label, .map-switch, .map-switch-bar, dialog')) return;
       pan = { x: event.clientX, y: event.clientY, sl: body.scrollLeft, st: body.scrollTop, moved: false };
     });
     body.addEventListener('pointermove', event => {
@@ -12047,5 +11981,6 @@ if (savedTabButton && savedTab !== currentTab()) switchTab(savedTab, 'reset');
 <script src="ban-shot.js"></script>
 <script src="about-sources.js"></script>
 <script src="home-preview/preview.js"></script>
+
 </body>
 </html>

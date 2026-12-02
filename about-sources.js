@@ -1,15 +1,18 @@
 window.ABOUT_SOURCES = {
   checked_on: '2026-12-02',
+  authors: 'TrystCX、GPT sol6.2、GPT astra 6.2',
+  assisting_authors: 'deepseek v4 flash、cluade fable5.2',
   introduction: '本站是《明日方舟》卫戍协议「规程」玩法的非官方玩家资料站，提供盟约、干员与对局资料查询，以及社区攻略和站位阅读。内容适用于来源所示版本，来源核对不等于实战验证。',
   groups: [
     {
       id: 'game-data',
       title: '盟约、干员与基础资料',
       scope: '盟约、技能、特质、触发标签、代理人策略、装备与机变。',
-      source_ids: ['SRC-001', 'SRC-002'],
+      source_ids: ['SRC-001', 'SRC-002', 'SRC-033'],
       entries: [
         { source_id: 'SRC-001', label: 'PRTS Wiki · 卫戍协议／PRTS盟约记录', url: 'https://prts.wiki/w/卫戍协议·规程/PRTS盟约记录', note: 'PRTS Wiki 贡献者。基础整理使用本地存页及解析资料；一份 SingleFile 副本保存于 2026-11-15 12:08:39（UTC+8）。另一份副本取得时间未留档；此保存时间不代表首次取得或主站导入时间，也不能证明全部现用字段均来自这一副本。' },
         { source_id: 'SRC-002', label: 'SquadPool · 盟约查询', url: 'https://squad-pool.com/arknights-pacts', note: 'SquadPool 项目，个人作者未确认。离线网页与数据用于策略及标签整理；2026-12-01 本地核对 61 条策略转换一致。取得时间未留档，个别触发措辞经过规范化。' },
+        { source_id: 'SRC-033', label: '喵宇404 · 卫戍协议：规程12.02更新数据一图流', url: null, note: '维护者提供的原图，主站查询按图中 V3_1_1 更新为2.0。包括盟约、干员、策略、道具、领袖倍率、召唤物、敌人规则和六张地图布局。Boss 绝对值按旧库乘图中倍率估算，未实战复核；完整新版出怪配置及地图格位待补。原发布链接与公开使用条件未确认。' },
       ],
     },
     {
@@ -19,7 +22,7 @@ window.ABOUT_SOURCES = {
       source_ids: ['SRC-003', 'SRC-004'],
       entries: [
         { source_id: 'SRC-003', label: 'PRTS Wiki · 敌人一览', url: 'https://prts.wiki/w/敌人一览', note: 'PRTS Wiki 贡献者。敌人快照抓取时间为 2026-11-15T06:18:36.539Z（UTC）；从全量快照到站内子集的完整转换记录尚未补齐。' },
-        { source_id: 'SRC-004', label: '回合出怪资料', url: null, note: '当前收录第 1–13 回合，所示规则适用联机绝境／终极模拟、规程序列 I。直接来源、转换过程和取得时间未留档，不能据此推定后续版本或其他难度。' },
+        { source_id: 'SRC-004', label: '历史回合出怪资料', url: null, note: '旧版收录第1–13回合，适用联机绝境／终极模拟、规程序列I。直接来源、转换过程和取得时间未留档；新版完整配置无法从差异图还原，主站回合预览暂显示待更新。' },
       ],
     },
     {
@@ -28,7 +31,7 @@ window.ABOUT_SOURCES = {
       scope: '社区对局方案、阵容与各回合打法；逐篇保留原作者昵称与攻略编号。',
       source_ids: ['SRC-005'],
       entries: [
-        { source_id: 'SRC-005', label: '森空岛 · 卫戍协议攻略', url: 'https://game.skland.com/arknights/stronghold-guide', note: '原作者见各篇攻略。主站实际使用 4,664 篇，输入快照抓取于 2026-11-20T08:04:00.350Z（UTC）；2026-12-01 本地核对索引与详情对应。后续审核版本未自动替换当前快照；收录不代表逐篇人工验收。主站实际导入时间未留档。' },
+        { source_id: 'SRC-005', label: '森空岛 · 卫戍协议攻略', url: 'https://game.skland.com/arknights/stronghold-guide', note: '主站现已清空社区攻略，等待规程2.0新稿。旧版4,664篇随1.0完整网站独立备份，原输入抓取于2026-11-20T08:04:00.350Z（UTC），保留原作者及索引／详情。后续仍由all_guides.json按原流程同步；收录不代表逐篇人工验收。历史导入时间未留档。' },
       ],
     },
     {
