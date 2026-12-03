@@ -2865,6 +2865,9 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
     .mobile-nav-close { border: 0; background: none; color: var(--text-mute); font-size: 25px; width: 44px; height: 44px; cursor: pointer; }
     .mobile-nav-item, .mobile-nav-sub { width: 100%; text-align: left; font: inherit; cursor: pointer; border: 0; color: var(--text-dim); background: transparent; }
     .mobile-nav-item { padding: 12px 14px; font-weight: 600; }
+    #mobile-nav-archive > summary { display: flex; align-items: center; gap: 6px; list-style: none; }
+    #mobile-nav-archive > summary::-webkit-details-marker { display: none; }
+    #mobile-nav-archive[open] > summary > svg { transform: rotate(90deg); }
     .mobile-nav-subgroup { padding: 4px 0 8px 20px; }
     .mobile-nav-sub { padding: 8px 14px; min-height: 40px; font-size: .92em; border-left: 1px solid var(--border); }
     .mobile-nav :is(.mobile-nav-item, .mobile-nav-sub):active { color: var(--accent-glow); }
@@ -3370,7 +3373,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   <button class="mobile-nav-item" data-mobile-tab="guide">森空岛攻略</button>
   <button class="mobile-nav-item" data-mobile-tab="articles">专栏文章</button>
   <details id="mobile-nav-archive">
-    <summary class="mobile-nav-item" tabindex="0">档案库</summary>
+    <summary class="mobile-nav-item" tabindex="0"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 1l10 6-10 6z"/></svg>档案库</summary>
     <div class="mobile-nav-subgroup">
       <button class="mobile-nav-sub" data-mobile-arch="op">干员</button>
       <button class="mobile-nav-sub" data-mobile-arch="gear">装备图鉴</button>

@@ -97,9 +97,12 @@ const server = http.createServer((req, res) => {
     const guidePack = /^\/guide-data\/(index|detail)-[a-f0-9]{20}\.js$/.test(p);
     const type = types[ext] || 'application/octet-stream';
     const headers = { 'Content-Type': type, 'Cache-Control': guidePack ? 'public, max-age=31536000, immutable' : 'no-store' };
-    if (/^(image|font)\//.test(type) && (req.method === 'GET' || req.method === 'HEAD')) {
+    const media = /^(image|font)\//.test(type);
+    const stableIcon = type.startsWith('image/') && /^\/(avatars|enemy-icons|cov-icons)\//.test(p);
+    const revalidate = !guidePack && ['.html', '.css', '.js'].includes(ext);
+    if ((media || revalidate) && (req.method === 'GET' || req.method === 'HEAD')) {
       const etag = `"${createHash('sha256').update(data).digest('base64url')}"`;
-      headers['Cache-Control'] = 'private, max-age=86400';
+      headers['Cache-Control'] = stableIcon ? 'private, max-age=86400, immutable' : media ? 'private, max-age=86400' : 'private, no-cache';
       headers.ETag = etag;
       if (req.headers['if-none-match']?.split(',').some(value => {
         const tag = value.trim();
