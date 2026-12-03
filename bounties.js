@@ -55,8 +55,7 @@ function bountyDetailHtml(index) {
   const section = (title, text) => text ? `<section class="dp-sec"><h4>${title}</h4><div class="dp-text">${escapeTxt(text)}</div></section>` : '';
   const rewards = [{ category: record.category || record.name, reward: record.reward || record.desc }, ...(record.extraRewards || [])];
   const stats = record.stats || {};
-  const number = value => value == null ? '—' : value.toLocaleString('zh-CN');
-  const values = Object.fromEntries(ENEMY_GRADE_ROWS.map(([key]) => [key, number(stats[key === 'spd' ? 'speed' : key])]));
+  const values = { ...stats, spd: stats.speed };
   const grades = {};
   for (const [key, thresholds] of Object.entries(BOUNTY_GRADES)) {
     const value = stats[key];
@@ -64,20 +63,10 @@ function bountyDetailHtml(index) {
     const gradeKey = key === 'speed' ? 'spd' : key === 'interval' ? 'aspd' : key;
     grades[gradeKey] = thresholds.find(([minimum]) => (key === 'interval' ? -value : value) >= minimum)?.[1] || 'E';
   }
-  const extra = { interval: stats.interval == null ? '—' : `${number(stats.interval)} 秒`, range: number(stats.range), regen: number(stats.regen) };
-  return `<article class="bounty-detail">
-    <div class="enemy-dp-head">
-      <span class="enemy-dp-code">${phase ? `第 ${phase[1]} 回合` : '旧档案'}</span>
-      <div><h2>${escapeTxt(record.title)}</h2><div class="enemy-dp-sub">${escapeTxt([phase?.[0], record.tags].filter(Boolean).join(' · '))}</div></div>
-    </div>
-    <div class="enemy-stats-layout">
-      <div class="enemy-stats-left">
-        ${bountyAvatar(record, 'enemy-dp-big-avatar')}
-        <div class="enemy-weight">重量 ${number(stats.weight)}</div>
-        <div class="bounty-prize">击倒赏金 ${bountyPrize(record)}</div>
-      </div>
-      <div class="enemy-stats-right" aria-label="基础面板">${enemyGradeHtml(grades, values, true)}</div>
-    </div>
+  const extra = { interval: stats.interval == null ? '—' : `${enemyPanelNumber(stats.interval)} 秒`, range: enemyPanelNumber(stats.range), regen: enemyPanelNumber(stats.regen) };
+  return `<article class="bounty-detail enemy-detail">
+    ${enemyPanelHeadHtml(phase ? `第 ${phase[1]} 回合` : '旧档案', record.title, [phase?.[0], record.tags].filter(Boolean).join(' · '))}
+    ${enemyPanelStatsHtml(bountyAvatar(record, 'enemy-dp-big-avatar'), stats.weight, grades, values, `<div class="bounty-prize">击倒赏金 ${bountyPrize(record)}</div>`)}
     ${record.stats ? `<section class="dp-sec"><h4>基础数值</h4><div class="enemy-num-grid">${enemyNumGridHtml(extra, BOUNTY_EXTRA_STATS)}</div>
       <p class="enemy-dp-note">数值为课件基础值，字母为站内参考评级。课件未列攻击速度数值，评级按攻击间隔计算。</p></section>` : '<p class="bounty-pending">悬赏专用数值待核对，不引用普通敌人的面板。</p>'}
     ${section('机制摘要', record.mechanism)}

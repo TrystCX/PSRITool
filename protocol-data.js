@@ -49,16 +49,6 @@ const Protocol = (() => {
     '维伊': '乌萨斯', '余': '炎', '归溟幽灵鲨': '阿戈尔', '艾丽妮': '伊比利亚、独行',
     '溯光星源': '奥术、迅捷', '铃兰': '叙拉古、聚合', '荒芜拉普兰德': '叙拉古、奥术', '蕾缪安': '精准、迅捷'
   };
-  const supplements = [
-    { name: '“不眠雪山”', code: 'enemy_9024_acsnt', text: '生命值33000，攻击1500；技能2（吸引）技力消耗14；阻挡敌人数5；盟约增益叠层间隔1秒。生命值与攻击力随【谢拉格】层数提升，战斗时在两种形态中转换。' },
-    { name: '“一个小节”', code: 'enemy_9025_aclts', text: '【莱塔尼亚】盟约的召唤物，可以阻挡1名敌人；每秒流失最大生命值的15%。' },
-    { name: '“一个乐部”', code: 'enemy_9026_acltm', text: '【莱塔尼亚】盟约的召唤物，可以阻挡2名敌人；造成3次攻击后下一次攻击进行2连击；每秒流失最大生命值的15%。' },
-    { name: '攻坚装备LVIII', code: 'equipment-lviii', text: '所有敌人攻击力+10%，最大生命值+30%。' },
-    { name: '攻坚装备LIX', code: 'equipment-lix', text: '所有敌人攻击力+10%，最大生命值+25%。' },
-    { name: '攻坚装备LX', code: 'equipment-lx', text: '所有敌人攻击力+10%，最大生命值+10%。' },
-    { name: '敌人池与特殊敌人', code: 'enemy-pools', text: '致命敌人池 CRITIC[23]：无畏掷弹兵替换为联合政府军犬pro；CRITIC[32]：移除神勇的帕拉杜利斯。马特奥的近卫附带普通敌人改为联合政府军犬pro；注能魂灵法骸 isInFirstHalf=False；粹影魂灵法骸随机权重改为0；“左手”泰特斯·白杨移出本版本敌人名单；假想敌：影役附带普通敌人改为宿主士兵；假想敌：丛生附带普通敌人改为联合政府军犬pro、附带精英改为狂暴凶豕兽。' },
-    { name: '赛季商店与地图权重', code: 'world-rules', text: '赛季商店 startTime=1796166000。act3autochess_m09、act3autochess_m12 的地图权重由50改为10。权重不是地图出现概率。' }
-  ];
   const maps = [
     { id: 'protocol-m07', name: '回归地图 M07', code: 'act3autochess_m07' },
     { id: 'protocol-m08', name: '回归地图 M08', code: 'act3autochess_m08' }
@@ -301,5 +291,5 @@ const Protocol = (() => {
       triggers[name] = tags.length ? tags.join('、') : '常驻';
     }
   }
-  return { source, traits, bonds, supplements, maps, leaderHpSource, leaderPanels, leaderNotes, apply, applyTraits };
+  return { source, traits, bonds, maps, leaderHpSource, leaderPanels, leaderNotes, apply, applyTraits };
 })();

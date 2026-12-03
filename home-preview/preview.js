@@ -108,6 +108,7 @@
   let manualUntil = 0;
   let timer;
   let pointer;
+  let touchSwipe;
   let suppressClick = 0;
   let slideAnimations = [];
   let about;
@@ -144,7 +145,7 @@
         document.querySelector('[data-mobile-tab][aria-current="page"]')?.removeAttribute('aria-current');
       }
     }
-    if (home.hidden || !visible || over || pointer || document.hidden || motion.matches ||
+    if (home.hidden || !visible || over || pointer || touchSwipe || document.hidden || motion.matches ||
       banner.querySelector(':focus-visible') || _topOverlay()) return;
     timer = setTimeout(() => showSlide(index + 1), Math.max(5000, manualUntil - performance.now()));
   }
@@ -377,6 +378,40 @@
     new MutationObserver(schedule).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
     stage.addEventListener('dragstart', event => event.preventDefault());
+    const touchDistance = 38;
+    const isTouchSwipe = (dx, dy) => Math.abs(dx) >= touchDistance && Math.abs(dx) > Math.abs(dy) * 1.4;
+    window.addEventListener('touchstart', event => {
+      if (event.touches.length !== 1) {
+        if (!touchSwipe) return;
+        touchSwipe = null;
+        schedule();
+        return;
+      }
+      if (!banner.contains(event.target) || event.target.closest('.hp-under')) return;
+      const touch = event.touches[0];
+      touchSwipe = { id: touch.identifier, x: touch.clientX, y: touch.clientY, maxY: 0, interrupted: false };
+      schedule();
+    }, { passive: true });
+    banner.addEventListener('touchmove', event => {
+      const touch = event.changedTouches[0];
+      if (touchSwipe?.id === touch.identifier) touchSwipe.maxY = Math.max(touchSwipe.maxY, Math.abs(touch.clientY - touchSwipe.y));
+    }, { passive: true });
+    banner.addEventListener('touchend', event => {
+      const touch = event.changedTouches[0];
+      if (touchSwipe?.id !== touch.identifier) return;
+      const { x, y, maxY, interrupted } = touchSwipe;
+      touchSwipe = null;
+      const dx = touch.clientX - x;
+      const dy = Math.max(maxY, Math.abs(touch.clientY - y));
+      if (interrupted && !home.hidden && dy <= 32 && isTouchSwipe(dx, dy)) {
+        suppressClick = performance.now() + 300;
+        showSlide(index + (dx < 0 ? 1 : -1), true);
+      } else schedule();
+    }, { passive: true });
+    banner.addEventListener('touchcancel', () => {
+      touchSwipe = null;
+      schedule();
+    }, { passive: true });
     banner.addEventListener('pointerdown', event => {
       if (!event.isPrimary || event.button !== 0 || event.target.closest('.hp-under')) return;
       suppressClick = 0;
@@ -412,8 +447,10 @@
       pointer = null;
       stage.classList.remove('hp-dragging');
       if (horizontal) suppressClick = performance.now() + 300;
-      const threshold = event.pointerType === 'touch' ? 38 : 54;
-      if (event.type === 'pointerup' && Math.abs(dx) >= threshold && (horizontal || Math.abs(dx) > Math.abs(dy) * 1.15)) {
+      const touch = event.pointerType === 'touch';
+      if (event.type === 'pointercancel' && touch && touchSwipe) touchSwipe.interrupted = true;
+      const swipe = touch ? isTouchSwipe(dx, dy) : Math.abs(dx) >= 54 && (horizontal || Math.abs(dx) > Math.abs(dy) * 1.15);
+      if (event.type === 'pointerup' && swipe) {
         suppressClick = performance.now() + 300;
         showSlide(index + (dx < 0 ? 1 : -1), true, drag);
       } else {

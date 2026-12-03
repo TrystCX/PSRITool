@@ -55,7 +55,7 @@ strong { color: #f4f7f5; font-weight: 650; }
 .figure-actions { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 1.7; }
 .figure-actions a { display: inline-flex; min-height: 44px; align-items: center; }
 .coordinates { margin-top: 2px; color: var(--dim); font-size: 15px; line-height: 1.8; }
-.coordinates summary { width: fit-content; min-height: 44px; display: list-item; align-content: center; cursor: pointer; color: var(--muted); }
+.coordinates summary { width: fit-content; min-height: 44px; align-content: center; cursor: pointer; color: var(--muted); }
 .coordinates ul { padding-left: 1.25em; margin: 8px 0 0; }
 .coordinates li { padding-block: 2px; }
 .glance-ops { display: flex; flex-wrap: wrap; gap: 18px 28px; margin-block: 8px 22px; }
