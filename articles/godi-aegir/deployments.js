@@ -1,0 +1,35 @@
+// Source: research/video-archive/BV1Tisn6iEAi/deployments.json
+const GodiAegirDeployments = {
+  "source": { "bvid": "BV1Tisn6iEAi", "author": "Scalpel_Ark", "url": "https://www.bilibili.com/video/BV1Tisn6iEAi/" },
+  "variant": "normal",
+  "side": "left",
+  "stage": "road",
+  "coordinates": "4×9 左侧蓝门视图，左上为第1行第1列",
+  "placementFields": ["row", "col", "operator", "facing"],
+  "deploymentOrder": null,
+  "plans": [
+    { "id": "godi-103", "mapId": "palace-cannon", "label": "传送炮", "time": 103,
+      "placements": [[2,3,"幽灵鲨","down"],[3,3,"水月","down"],[4,2,"幽灵鲨","right"],[4,3,"归溟幽灵鲨","right"],[4,4,"归溟幽灵鲨","up"]] },
+    { "id": "godi-113", "mapId": "palace-module", "label": "加速地板", "time": 113,
+      "placements": [[2,2,"深巡","down"],[3,2,"归溟幽灵鲨","right"],[3,3,"归溟幽灵鲨","up"],[4,2,"幽灵鲨","up"],[4,3,"水月","up"]],
+      "food": [[1,2],[1,3],[2,3]] },
+    { "id": "godi-123", "mapId": "desert-open", "label": "栏杆", "time": 123,
+      "placements": [[1,5,"深巡","down"],[2,4,"深巡","right"],[2,5,"归溟幽灵鲨","right"],[2,6,"归溟幽灵鲨",null],[3,5,"幽灵鲨","up"]],
+      "food": [[1,6],[1,7],[2,7]], "substitute": ["水月","深巡"], "uncertainty": "第2行第6列的归溟幽灵鲨朝向未确认。图中有两名深巡，替换注未指定换哪一名。" },
+    { "id": "godi-133", "mapId": "city-vents", "label": "喷口", "time": 133,
+      "placements": [[1,6,"深巡","down"],[2,5,"幽灵鲨","right"],[2,6,"归溟幽灵鲨","down"],[3,6,"归溟幽灵鲨","down"]],
+      "substitute": ["水月","深巡"] },
+    { "id": "godi-143", "mapId": "snow-open", "label": "雪原", "time": 143,
+      "placements": [[2,5,"水月","down"],[3,5,"归溟幽灵鲨","right"],[3,6,"归溟幽灵鲨","up"],[4,5,"幽灵鲨","up"]] },
+    { "id": "godi-153", "mapId": "desert-originium", "label": "源石地板", "time": 153,
+      "placements": [[3,2,"深巡","right"],[3,3,"归溟幽灵鲨","right"],[3,4,"归溟幽灵鲨","up"],[4,3,"幽灵鲨","up"]],
+      "substitute": ["水月","深巡"] },
+    { "id": "godi-163", "mapId": "desert-swamp", "label": "沼泽", "time": 163,
+      "placements": [[3,5,"水月","down"],[4,3,"深巡","right"],[4,4,"幽灵鲨","right"],[4,5,"归溟幽灵鲨","right"],[4,6,"归溟幽灵鲨","right"]],
+      "food": [[3,6],[3,7],[4,7]] },
+    { "id": "godi-173", "mapId": "desert-platform", "label": "装置", "time": 173,
+      "placements": [[3,4,"水月","down"],[4,2,"深巡","right"],[4,3,"幽灵鲨","right"],[4,4,"归溟幽灵鲨","right"],[4,5,"归溟幽灵鲨",null]],
+      "food": [[3,5],[3,6],[4,6]], "uncertainty": "第4行第5列的归溟幽灵鲨箭头紧贴食材区标注，朝向未确认。" }
+  ],
+  "endCard": { "time": 183, "mapId": null, "hasDeployment": false }
+};

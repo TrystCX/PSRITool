@@ -11,11 +11,24 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="home-preview/assets/mark.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/protocol-180.png">
 <title>卫戍协议：规程 数据库</title>
-<script src="protocol-data.js"></script>
+<style>
+  html[data-site-starting] { background: #151d22; color: #fff; }
+  html[data-site-starting] > body { opacity: 0; visibility: hidden; }
+  html[data-site-starting="error"]::before { content: "页面资源加载失败，请刷新重试。"; display: block; padding: 24px; }
+</style>
 <script>
 const siteParams = new URLSearchParams(location.search);
 const siteAppearance = siteParams.get('home') === 'legacy' ? 'legacy'
   : siteParams.get('home') === 'preview' && siteParams.get('palette') !== 'neutral' ? 'preview' : 'neutral';
+if (siteAppearance !== 'legacy') {
+  document.documentElement.dataset.siteStarting = '';
+  window.addEventListener('load', () => {
+    if (document.documentElement.hasAttribute('data-site-starting')) document.documentElement.dataset.siteStarting = 'error';
+  }, { once: true });
+}
+</script>
+<script src="protocol-data.js"></script>
+<script>
 const mobileLayout = window.matchMedia('(orientation: portrait)');
 const CORE_COV_ORDER = ['炎', '萨尔贡', '维多利亚', '谢拉格', '阿戈尔', '叙拉古', '卡西米尔', '乌萨斯', '伊比利亚', '莱塔尼亚'];
 const ATTACH_COV_ORDER = ['精准', '迅捷', '灵巧', '坚守', '助力', '远见', '奇迹', '投资人', '突袭', '不屈', '调和', '协防干员', '独行', '聚合', '奥术'];
@@ -1710,6 +1723,8 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   .enemy-hp-table th, .enemy-hp-table td { border: 1.5px solid var(--line); padding: 6px 12px; text-align: center; }
   .enemy-hp-table th { color: var(--text-mute); background: rgba(0, 232, 184, 0.05); font-weight: 600; width: 34%; letter-spacing: 0.05em; }
   .enemy-hp-core { color: var(--red); font-weight: bold; }
+  .leader-fold { margin-top: 10.5px; }
+  .leader-fold summary { cursor: pointer; padding: 9px 0; color: var(--blue); }
   .enemy-dp-avatar { width: 96px; height: 96px; border-radius: 3px; object-fit: cover; border: 1.5px solid var(--border-strong); background: var(--bg-deep); flex-shrink: 0; }
   .enemy-dp-note { font-size: 0.76em; color: var(--text-mute); margin-top: 10.5px; }
   /* Boss 详情：名字 → 左2右7（大头像+重量 | 8词条4+4）→ 各模拟难度生命值 */
@@ -3205,7 +3220,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   .article-masthead > p:not(.article-category) { font-size: clamp(16px, 2vw, 19px); color: var(--text-dim); line-height: 1.7; max-width: 40em; }
   .article-category { color: var(--accent); font-weight: 700; font-size: 13px; }
   .article-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .article-card { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; width: 100%; min-width: 0; padding: 8px; color: var(--text); text-align: left; font: inherit; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-panel); cursor: pointer; }
+  .article-card { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; width: 100%; min-width: 0; padding: 8px; color: var(--text); text-align: left; text-decoration: none; font: inherit; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-panel); cursor: pointer; }
   .article-card:hover { border-color: var(--accent-dim); background: var(--bg-panel); }
   .article-card[aria-current="true"] { border-color: var(--accent); background: var(--accent-soft); }
   .article-cover { position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; background: var(--bg-deep); border-radius: var(--radius-control); }
@@ -3335,6 +3350,8 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 <link rel="stylesheet" href="tactical-maps.css">
 <link rel="stylesheet" href="bounties.css">
 <link rel="stylesheet" href="guide-features.css">
+<link rel="stylesheet" href="articles/snow-open-aegir/panel.css">
+<link rel="stylesheet" href="articles/godi-aegir/panel.css">
 <link rel="stylesheet" href="protocol.css">
 </head>
 <body>
@@ -3344,7 +3361,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 </header>
 <div class="mobile-scrim" id="mobile-scrim"></div>
 <nav class="mobile-nav" id="mobile-nav" aria-label="页面导航" tabindex="-1">
-  <div class="mobile-nav-head"><span>卫戍协议</span><button class="mobile-nav-close" id="mobile-menu-close" type="button" aria-label="关闭导航">×</button></div>
+  <div class="mobile-nav-head"><span>卫戍协议·规程</span><button class="mobile-nav-close" id="mobile-menu-close" type="button" aria-label="关闭导航">×</button></div>
   <button class="mobile-nav-item" data-mobile-tab="covenant">盟约一览</button>
   <button class="mobile-nav-item" data-mobile-tab="enemy">敌人查询</button>
   <button class="mobile-nav-item" data-mobile-tab="bounty">敌人悬赏</button>
@@ -3498,6 +3515,22 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
             <span>按地图、分队和战斗阶段查站位。</span>
           </span>
         </button>
+        <button type="button" class="article-card" data-open-article="snow-open-aegir">
+          <span class="article-cover"><img loading="lazy" src="article-covers/snow-open-aegir.svg?v=2" alt="" width="1600" height="900"></span>
+          <span class="article-card-body">
+            <span class="article-category">阵容站位</span>
+            <strong>雪原图道中站位：阿戈尔阵容与特殊敌人应对</strong>
+            <span>红蒂与魔王体系、对空布阵、次数型敌人与灵巧选择。</span>
+          </span>
+        </button>
+        <button type="button" class="article-card" data-open-article="godi-aegir">
+          <span class="article-cover"><img loading="lazy" src="article-covers/godi-aegir.svg" alt="" width="1600" height="900"></span>
+          <span class="article-card-body">
+            <span class="article-category">阵容站位</span>
+            <strong>歌蒂阿戈尔道中站位：多终端与缓冲带</strong>
+            <span>双鲨、缓冲带与八张地图的非常规站位。</span>
+          </span>
+        </button>
         <button class="article-card" type="button" data-open-article="gladiia-strategy">
           <span class="article-cover article-cover-strategy"><img loading="lazy" src="avatars/卫戍_歌蕾蒂娅.png" alt=""></span>
           <span class="article-card-body">
@@ -3550,11 +3583,11 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
         <section class="article-section" aria-label="查站位">
           <div class="map-filters">
             <div class="map-switch-bar" id="aegir-map" role="group" aria-label="选择地图"></div>
-            <button type="button" id="aegir-squad" class="map-switch" role="switch" aria-checked="false" aria-label="选择分队，泛用阿戈尔或 Pith 阿戈尔">
-              <span class="map-switch-thumb" aria-hidden="true"></span>
-              <span class="map-switch-option map-switch-option-left">泛用阿戈尔</span>
-              <span class="map-switch-option map-switch-option-right">Pith 阿戈尔</span>
-            </button>
+            <div id="aegir-squad" class="map-switch-bar map-squad-switch" role="group" aria-label="选择分队">
+              <button type="button" class="map-switch-opt" data-map-squad="standard" aria-pressed="true">泛用阿戈尔</button>
+              <button type="button" class="map-switch-opt" data-map-squad="pith" aria-pressed="false">Pith 阿戈尔</button>
+              <button type="button" class="map-switch-opt" data-map-squad="godi" aria-pressed="false">歌蒂非常规</button>
+            </div>
           </div>
           <h2 id="aegir-map-title" class="map-selected-title">基本公式</h2>
           <details class="map-reference-toggle" id="aegir-map-reference">
@@ -4217,6 +4250,173 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
           <button class="article-back" type="button" data-open-article="pith-strategy">继续阅读：Pith「优等生」 <span aria-hidden="true">›</span></button>
         </section>
       </article>
+<article id="godi-aegir" class="guide-article video-guide" hidden>
+<div class="article-masthead"><p class="article-category">阵容站位</p><h2 tabindex="-1" data-prose="0"><span class="title-topic">歌蒂阿戈尔道中站位：</span>多终端与缓冲带</h2></div>
+<blockquote class="source">来源为 Scalpel_Ark 的《[卫戍协议:规程] 歌阿非常规站位焚诀》，发布于 2026 年 11 月 15 日。文中讨论歌蕾蒂娅分队，部分构筑思路也适用于泛用阿戈尔。图例仅供参考，适用版本以原视频为准。<a href="https://www.bilibili.com/video/BV1Tisn6iEAi/" target="_blank" rel="noopener noreferrer">观看原视频 ↗</a></blockquote>
+<details class="snow-toc"><summary>目录<span class="toc-current"></span></summary><nav aria-label="专栏章节">
+<a href="#godi-theory">多终端与缓冲带</a>
+<a href="#godi-sharks">双鲨在道中的分工</a>
+<a href="#godi-ending">结局的六阿替换</a>
+<a href="#godi-maps">八张地图的道中站位</a>
+<a href="#godi-palace-cannon">金殿盐坨子炮</a>
+<a href="#godi-palace-module">金殿优化模块</a>
+<a href="#godi-desert-open">荒漠开阔</a>
+<a href="#godi-city-vents">都市源石气流</a>
+<a href="#godi-snow-open">雪原开阔</a>
+<a href="#godi-desert-originium">荒漠活性源石</a>
+<a href="#godi-desert-swamp">荒漠沼泽</a>
+<a href="#godi-desert-platform">荒漠长廊</a>
+</nav></details>
+<section id="godi-theory" class="article-section" tabindex="-1"><h3>多终端与缓冲带</h3>
+<p>阿戈尔的基本做法是凑出高攻击、高阻挡的鱼王。可本家的群攻、攻速和攻击范围很难同时兼顾，敌人走到终端面前才开始承受足够伤害，终端就容易在接敌后突然倒下。多终端早期一度局限在 Pith 的「优等生」分队。归溟幽灵鲨降本以后，其他阿戈尔分队也能较早架起缓冲带。</p>
+<p>站位上要让敌人在攻击范围里多走一段，或者在范围内多停一会儿。缓冲带提供的减速就是用时间换输出窗口，给后方终端争取更多出手机会。歌蕾蒂娅分队在道中尤其依赖这套布阵，结局的输出上限也更高。<a href="https://www.bilibili.com/video/BV1Tisn6iEAi/?t=32" target="_blank" rel="noopener noreferrer">原视频 00:32</a> · <a href="https://www.bilibili.com/video/BV1Tisn6iEAi/?t=50" target="_blank" rel="noopener noreferrer">00:50</a></p>
+</section>
+<section id="godi-sharks" class="article-section" tabindex="-1"><h3>双鲨在道中的分工</h3>
+<p>幽灵鲨是有回血天赋的强攻手，在这套打法里是最强的道中地面终端。归溟幽灵鲨是最优质的缓冲带。傀儡状态的大范围减速和真群攻主要给幽灵鲨争取输出窗口，必要时也能兼任副终端。这两层防线是处理近战高压波次的关键。</p>
+<p>歌蒂阿戈尔道中完全不建议摆成单鱼王。缺少 Pith 的麻痹或埃芒加德的复活兜底时，多终端配缓冲带的优势尤其明显。<a href="https://www.bilibili.com/video/BV1Tisn6iEAi/?t=75" target="_blank" rel="noopener noreferrer">原视频 01:15</a></p>
+</section>
+<section id="godi-ending" class="article-section" tabindex="-1"><h3>结局的六阿替换</h3>
+<p>歌蒂分队的六阿效果改为替换上场，对干员血量、部署顺序和待部署区的管理要求更高。这个效果的调整是为了提高结局输出。打结局时建议囤大量克莱门莎，用歌蒂六阿把她们换上场。<a href="https://www.bilibili.com/video/BV1Tisn6iEAi/?t=75" target="_blank" rel="noopener noreferrer">原视频 01:15</a></p>
+</section>
+<section id="godi-maps" class="article-section" tabindex="-1"><h3>八张地图的道中站位</h3>
+<p>以下都是左侧蓝门视图。八张图展示成型站位，同头像在一张图里重复出现时按原图保留。图示标注成型格位、方向和食材区，部署顺序未注明。尾卡另有一张标注无非常规站位的场景。<a href="https://www.bilibili.com/video/BV1Tisn6iEAi/?t=183" target="_blank" rel="noopener noreferrer">原视频 03:03</a></p>
+</section>
+<section id="godi-palace-cannon" class="article-section godi-map-section" tabindex="-1"><h3>金殿盐坨子炮</h3>
+<p class="godi-map-label">原图标注 传送炮</p>
+<div data-godi-figure="palace-cannon"></div>
+</section>
+<section id="godi-palace-module" class="article-section godi-map-section" tabindex="-1"><h3>金殿优化模块</h3>
+<p class="godi-map-label">原图标注 加速地板</p>
+<div data-godi-figure="palace-module"></div>
+</section>
+<section id="godi-desert-open" class="article-section godi-map-section" tabindex="-1"><h3>荒漠开阔</h3>
+<p class="godi-map-label">原图标注 栏杆</p>
+<div data-godi-figure="desert-open"></div>
+</section>
+<section id="godi-city-vents" class="article-section godi-map-section" tabindex="-1"><h3>都市源石气流</h3>
+<p class="godi-map-label">原图标注 喷口</p>
+<div data-godi-figure="city-vents"></div>
+</section>
+<section id="godi-snow-open" class="article-section godi-map-section" tabindex="-1"><h3>雪原开阔</h3>
+<p class="godi-map-label">原图标注 雪原</p>
+<div data-godi-figure="snow-open"></div>
+</section>
+<section id="godi-desert-originium" class="article-section godi-map-section" tabindex="-1"><h3>荒漠活性源石</h3>
+<p class="godi-map-label">原图标注 源石地板</p>
+<div data-godi-figure="desert-originium"></div>
+</section>
+<section id="godi-desert-swamp" class="article-section godi-map-section" tabindex="-1"><h3>荒漠沼泽</h3>
+<p class="godi-map-label">原图标注 沼泽</p>
+<div data-godi-figure="desert-swamp"></div>
+</section>
+<section id="godi-desert-platform" class="article-section godi-map-section" tabindex="-1"><h3>荒漠长廊</h3>
+<p class="godi-map-label">原图标注 装置</p>
+<div data-godi-figure="desert-platform"></div>
+</section>
+</article>
+<article id="snow-open-aegir" class="guide-article video-guide" hidden>
+<div class="article-masthead"><p class="article-category">阵容站位</p><h2 tabindex="-1" data-prose="0"><span class="title-topic">雪原图道中站位：</span>阿戈尔阵容与特殊敌人应对</h2></div>
+<blockquote class="source" data-prose="1">来源：反物质象姆《阿戈尔站位学｜雪山图道中站位详解》；<a href="https://www.bilibili.com/video/BV1jf1XzkE4q/" target="_blank" rel="noopener noreferrer">观看原视频</a>。适用地图：<code>雪原开阔</code>（常规、左侧蓝门视图），即视频中的“雪山图”。</blockquote>
+<details class="snow-toc"><summary>目录<span class="toc-current"></span></summary><nav aria-label="文章目录"><a href="#snow-section-1">雪原图的站位思路</a>
+<a href="#snow-section-2">无红蒂阵容的站位</a>
+<a href="#snow-section-3">红蒂与魔王体系的站位</a>
+<a href="#snow-section-4">飞机出现时的对空布阵</a>
+<a href="#snow-section-5">应对次数型敌人的站位</a>
+<a href="#snow-section-6">灵巧体系的选择</a>
+<a href="#snow-section-7">干员定位与食材选择</a>
+<a href="#snow-section-8">图示与资料说明</a></nav></details>
+<section class="article-section" id="snow-section-1" tabindex="-1" aria-labelledby="snow-heading-1"><h3 id="snow-heading-1" data-prose="2">雪原图的站位思路</h3>
+<p data-prose="3">雪原图上下两路分散，在蓝门前才会合，对阿戈尔并不友好（00:09–00:31）。有无红蒂或魔王，决定了阵容能如何展开；具体布阵则要分别考虑<strong>对空、对次数怪和对其他敌人</strong>的需求，在战力与发育之间取舍（05:03）。</p>
+</section>
+<section class="article-section" id="snow-section-2" tabindex="-1" aria-labelledby="snow-heading-2"><h3 id="snow-heading-2" data-prose="4">无红蒂阵容的站位</h3>
+<p data-prose="5">无红蒂且采用非 Pith 策略时，阵容需要前置到红圈附近（01:03）。前四本开三阿，理想组合是深巡、幽灵鲨和归溟幽灵鲨：深巡在盾位抗伤，兼顾上路；幽灵鲨在盾侧清杂；归鲨提供减速，形成缓冲带（D01，01:15）。</p>
+<figure class="deployment" id="snow-D01" data-plan="D01">
+<figcaption class="figure-heading"><span class="figure-id">D01</span><span>无红蒂：三阿理想双吃</span></figcaption>
+<a class="diagram-link" href="articles/snow-open-aegir/figures/D01.svg" data-view aria-label="放大查看 D01：无红蒂：三阿理想双吃"><img src="articles/snow-open-aegir/figures/D01.svg" width="946" height="466" alt="无红蒂：三阿理想双吃；雪原开阔，常规，左侧蓝门。格位与朝向见下方列表。"></a>
+<div class="map-plan-actions"><button type="button" class="map-open-reference" data-map-reference="075" aria-haspopup="dialog">查看原图</button><span>视频截图 · 反物质象姆</span></div>
+<details class="coordinates"><summary>格位与朝向</summary><ul><li>幽灵鲨：第 2 行第 5 列，朝下</li>
+<li>归溟幽灵鲨：第 3 行第 5 列，朝右</li>
+<li>深巡：第 4 行第 5 列，朝上</li></ul></details>
+</figure><p data-prose="6">盾位首先要能抗伤，可以换成水月、斯卡蒂或幽灵鲨。非精锐幽灵鲨很脆，不是首选，但能用（01:34–01:52）。盾侧需要快速清杂，水月和幽灵鲨都能承担。归鲨是双吃站位的首选食材，替身也能提供减速。</p>
+<p data-prose="7">三阿缺盾位或盾侧时，可以在蓝门前直接展开。D02 使用幽灵鲨、归鲨和安哲拉（02:15）。</p>
+<figure class="deployment" id="snow-D02" data-plan="D02">
+<figcaption class="figure-heading"><span class="figure-id">D02</span><span>缺盾位或盾侧：蓝门前三阿</span></figcaption>
+<a class="diagram-link" href="articles/snow-open-aegir/figures/D02.svg" data-view aria-label="放大查看 D02：缺盾位或盾侧：蓝门前三阿"><img src="articles/snow-open-aegir/figures/D02.svg" width="946" height="466" alt="缺盾位或盾侧：蓝门前三阿；雪原开阔，常规，左侧蓝门。格位与朝向见下方列表。"></a>
+<div class="map-plan-actions"><button type="button" class="map-open-reference" data-map-reference="135" aria-haspopup="dialog">查看原图</button><span>视频截图 · 反物质象姆</span></div>
+<details class="coordinates"><summary>格位与朝向</summary><ul><li>幽灵鲨：第 4 行第 2 列，朝右</li>
+<li>归溟幽灵鲨：第 4 行第 3 列，朝右</li>
+<li>安哲拉：第 4 行第 4 列，朝右</li></ul></details>
+</figure><p data-prose="8">有可靠抗伤位时，还可以选择幽灵鲨／斯卡蒂分支，或水月／深巡替换分支。拿到克莱门莎后，克莱门莎朝上，上方放一名能抗伤且朝下的干员，构成终端站位。D03 的上方抗伤位是深巡（02:35）。</p>
+<figure class="deployment" id="snow-D03" data-plan="D03">
+<figcaption class="figure-heading"><span class="figure-id">D03</span><span>无红蒂：克莱门莎终端</span></figcaption>
+<a class="diagram-link" href="articles/snow-open-aegir/figures/D03.svg" data-view aria-label="放大查看 D03：无红蒂：克莱门莎终端"><img src="articles/snow-open-aegir/figures/D03.svg" width="946" height="466" alt="无红蒂：克莱门莎终端；雪原开阔，常规，左侧蓝门。格位与朝向见下方列表。"></a>
+<div class="map-plan-actions"><button type="button" class="map-open-reference" data-map-reference="155" aria-haspopup="dialog">查看原图</button><span>视频截图 · 反物质象姆</span></div>
+<details class="coordinates"><summary>格位与朝向</summary><ul><li>深巡：第 2 行第 5 列，朝下</li>
+<li>归溟幽灵鲨：第 3 行第 5 列，朝右</li>
+<li>安哲拉：第 3 行第 6 列，朝右</li>
+<li>克莱门莎：第 4 行第 5 列，朝上</li></ul></details>
+</figure></section>
+<section class="article-section" id="snow-section-3" tabindex="-1" aria-labelledby="snow-heading-3"><h3 id="snow-heading-3" data-prose="9">红蒂与魔王体系的站位</h3>
+<p data-prose="10">有红蒂或魔王后，站位空间会大幅增加，阵容可以更灵活地围绕蓝门展开。支援干员放在蓝门附近的高台，朝下；蓝门前的盾位朝右，之后补食材，第一位最好是归鲨（02:38–02:50）。D04 以红蒂（浊心斯卡蒂）为例。</p>
+<figure class="deployment" id="snow-D04" data-plan="D04">
+<figcaption class="figure-heading"><span class="figure-id">D04</span><span>有红蒂：蓝门前盾位与食材</span></figcaption>
+<a class="diagram-link" href="articles/snow-open-aegir/figures/D04.svg" data-view aria-label="放大查看 D04：有红蒂：蓝门前盾位与食材"><img src="articles/snow-open-aegir/figures/D04.svg" width="946" height="466" alt="有红蒂：蓝门前盾位与食材；雪原开阔，常规，左侧蓝门。格位与朝向见下方列表。"></a>
+<div class="map-plan-actions"><button type="button" class="map-open-reference" data-map-reference="165" aria-haspopup="dialog">查看原图</button><span>视频截图 · 反物质象姆</span></div>
+<details class="coordinates"><summary>格位与朝向</summary><ul><li>浊心斯卡蒂：第 3 行第 3 列，朝下</li>
+<li>深巡：第 4 行第 2 列，朝右</li>
+<li>归溟幽灵鲨：第 4 行第 3 列，朝右</li>
+<li>安哲拉：第 4 行第 4 列，朝右</li></ul></details>
+</figure><p data-prose="11">盾位的选择顺序是：精锐幽灵鲨 &gt; 精锐深巡 &gt; 非精锐幽灵鲨 ≈ 非精锐深巡。遇到远程或隐匿敌人优先深巡，其他情况优先幽灵鲨；有克莱门莎就用克莱门莎（02:50–03:16）。</p>
+</section>
+<section class="article-section" id="snow-section-4" tabindex="-1" aria-labelledby="snow-heading-4"><h3 id="snow-heading-4" data-prose="12">飞机出现时的对空布阵</h3>
+<p data-prose="13">遇到飞机时，常规的蓝门前站位需要向上调整，在图中两个黄圈位置部署防空终端。深巡、安哲拉、歌蕾蒂娅和二技能克莱门莎都可以承担这一位置。有三坚守更好，但不是必需条件。D05 使用深巡和安哲拉（03:20）。</p>
+<figure class="deployment" id="snow-D05" data-plan="D05">
+<figcaption class="figure-heading"><span class="figure-id">D05</span><span>对空：阵线前推与双终端</span></figcaption>
+<a class="diagram-link" href="articles/snow-open-aegir/figures/D05.svg" data-view aria-label="放大查看 D05：对空：阵线前推与双终端"><img src="articles/snow-open-aegir/figures/D05.svg" width="946" height="466" alt="对空：阵线前推与双终端；雪原开阔，常规，左侧蓝门。格位与朝向见下方列表。"></a>
+<div class="map-plan-actions"><button type="button" class="map-open-reference" data-map-reference="200" aria-haspopup="dialog">查看原图</button><span>视频截图 · 反物质象姆</span></div>
+<details class="coordinates"><summary>格位与朝向</summary><ul><li>安哲拉：第 1 行第 3 列，朝下</li>
+<li>深巡：第 2 行第 2 列，朝右</li>
+<li>幽灵鲨：第 2 行第 3 列，朝右</li>
+<li>归溟幽灵鲨：第 2 行第 4 列，朝右</li></ul></details>
+</figure><p data-prose="14">有红蒂或魔王时，下方高台也可以朝上布置。二技能魔王的对空能力高于红蒂，歌蕾蒂娅和安哲拉也可作为候选。D06 下方高台使用的是红蒂（浊心斯卡蒂，03:32）。</p>
+<figure class="deployment" id="snow-D06" data-plan="D06">
+<figcaption class="figure-heading"><span class="figure-id">D06</span><span>对空：下方高台补红蒂</span></figcaption>
+<a class="diagram-link" href="articles/snow-open-aegir/figures/D06.svg" data-view aria-label="放大查看 D06：对空：下方高台补红蒂"><img src="articles/snow-open-aegir/figures/D06.svg" width="946" height="466" alt="对空：下方高台补红蒂；雪原开阔，常规，左侧蓝门。格位与朝向见下方列表。"></a>
+<div class="map-plan-actions"><button type="button" class="map-open-reference" data-map-reference="212" aria-haspopup="dialog">查看原图</button><span>视频截图 · 反物质象姆</span></div>
+<details class="coordinates"><summary>格位与朝向</summary><ul><li>安哲拉：第 1 行第 3 列，朝下</li>
+<li>深巡：第 2 行第 2 列，朝右</li>
+<li>幽灵鲨：第 2 行第 3 列，朝右</li>
+<li>归溟幽灵鲨：第 2 行第 4 列，朝右</li>
+<li>浊心斯卡蒂：第 3 行第 3 列，朝上</li></ul></details>
+</figure></section>
+<section class="article-section" id="snow-section-5" tabindex="-1" aria-labelledby="snow-heading-5"><h3 id="snow-heading-5" data-prose="15">应对次数型敌人的站位</h3>
+<p data-prose="16">应对次数型敌人时，适合减少食材、增加吞噬后仍存活的终端；雪原图本身不方便做三吃（03:36–03:59）。反放深巡是错误站位。</p>
+<p data-prose="17">D07 是几乎牺牲全部发育的极端阵形，必须在<strong>吞噬后</strong>使用（04:10）。第 4 行第 4 列（R4C4）的黄圈为外援位，具体干员未指定。</p>
+<figure class="deployment" id="snow-D07" data-plan="D07">
+<figcaption class="figure-heading"><span class="figure-id">D07</span><span>次数怪：极端吞噬后终端</span></figcaption>
+<a class="diagram-link" href="articles/snow-open-aegir/figures/D07.svg" data-view aria-label="放大查看 D07：次数怪：极端吞噬后终端"><img src="articles/snow-open-aegir/figures/D07.svg" width="946" height="466" alt="次数怪：极端吞噬后终端；雪原开阔，常规，左侧蓝门。格位与朝向见下方列表。"></a>
+<div class="map-plan-actions"><button type="button" class="map-open-reference" data-map-reference="250" aria-haspopup="dialog">查看原图</button><span>视频截图 · 反物质象姆</span></div>
+<details class="coordinates"><summary>格位与朝向</summary><ul><li>幽灵鲨：第 2 行第 4 列，朝右</li>
+<li>深巡：第 2 行第 5 列，朝下</li>
+<li>归溟幽灵鲨：第 3 行第 5 列，朝右</li>
+<li>水月：第 4 行第 5 列，朝上</li>
+<li>浊心斯卡蒂：第 4 行第 6 列，朝左</li></ul></details>
+</figure><p data-prose="18">队友能承担应对任务，或者自己的血量健康时，应优先升本，部署歌蕾蒂娅或帕拉斯等经济／叠层卡。阿戈尔并非专门针对次数怪的盟约，这套极端阵形不应作为默认开局。</p>
+</section>
+<section class="article-section" id="snow-section-6" tabindex="-1" aria-labelledby="snow-heading-6"><h3 id="snow-heading-6" data-prose="19">灵巧体系的选择</h3>
+<p data-prose="20">本图只有在有帕拉斯时才考虑灵巧体系。云迹在阿戈尔中更多承担奇迹叠层。佩佩叠灵巧需要红蒂或魔王，水月位也必须使用水月本人或带灵巧盟约的干员（04:29–04:49）。华法琳用于本图灵巧叠层，会受到站位和水月技能限制，能不用就不用；这一取舍仅针对灵巧叠层。</p>
+</section>
+<section class="article-section" id="snow-section-7" tabindex="-1" aria-labelledby="snow-heading-7"><h3 id="snow-heading-7" data-prose="21">干员定位与食材选择</h3>
+<div class="glance-ops"><figure class="op-fig"><img src="articles/snow-open-aegir/portraits/portrait-深巡.svg" width="72" height="72" alt="深巡"><figcaption>深巡</figcaption></figure><figure class="op-fig"><img src="articles/snow-open-aegir/portraits/portrait-幽灵鲨.svg" width="72" height="72" alt="幽灵鲨"><figcaption>幽灵鲨</figcaption></figure><figure class="op-fig"><img src="articles/snow-open-aegir/portraits/portrait-归溟幽灵鲨.svg" width="72" height="72" alt="归溟幽灵鲨"><figcaption>归溟幽灵鲨</figcaption></figure><figure class="op-fig"><img src="articles/snow-open-aegir/portraits/portrait-安哲拉.svg" width="72" height="72" alt="安哲拉"><figcaption>安哲拉</figcaption></figure></div>
+<p data-prose="22">“鱼头四”指深巡、水月、斯卡蒂和幽灵鲨。除特殊三阿条件外，乌尔比安和歌蕾蒂娅通常作为食材。外援候选包括阿斯卡纶、承曦格雷伊（“电狗”）和维什戴尔（“ew”）。</p>
+</section>
+<section class="article-section" id="snow-section-8" tabindex="-1" aria-labelledby="snow-heading-8"><h3 id="snow-heading-8" data-prose="23">图示与资料说明</h3>
+<p data-prose="24">D01–D07 均为成型站位图，除正文明确的局部关系外，不表示逐人部署顺序。幽灵鲨／斯卡蒂与水月／深巡分支仅作组合示意，格位和朝向未完整确认。</p>
+<p>D04、D06 的高台干员均为浊心斯卡蒂，魔王是文字候选。“超级变换形态”术语尚未确认，不据此延伸机制。</p>
+<p>正文与图旁时间戳可定位原视频。约 04:55.5 后的实战画面对应雪原隐匿外观，与本篇雪原开阔教学图不同；该段没有完整可用的站位图，遮挡处干员身份也未确认。</p>
+</section>
+<dialog class="snow-article-viewer" aria-labelledby="snow-viewer-title"><div class="viewer-header"><h2 id="snow-viewer-title">站位图</h2><div class="viewer-controls"><button type="button" data-zoom aria-pressed="false">放大图示</button><button type="button" data-close autofocus>关闭大图</button></div></div><div class="viewer-stage" tabindex="0" aria-label="站位图查看区域"><img alt="" width="946" height="466"></div></dialog>
+</article>
     </div>
   </section>
 
@@ -4266,7 +4466,9 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 <script src="sub-covenant-guides.js"></script>
 <script src="desert-swamp-art.js"></script>
 <script src="seasonal-map-art.js"></script>
+<script src="articles/godi-aegir/deployments.js"></script>
 <script src="tactical-maps.js"></script>
+<script src="articles/snow-open-aegir/panel.js"></script>
 <script>
 const DATA = {
     "covenants":  {
@@ -7188,23 +7390,15 @@ const EXTRA_DATA = {
     "avatar": "头像_敌人_假想敌：械.png",
     "type": ["远程", "物理"],
     "weight": 9,
-    "stats": { "生命值": "S", "攻击力": "B", "防御力": "B", "法术抗性": "B+", "移动速度": "A", "攻击速度": "E", "元素抗性": "E", "损伤抵抗": "E" },
-    "standard": "239,400",
-    "danger": "798,000 1,254,000",
-    "desperate": "1,995,000 3,135,000",
-    "ultimate": "3,325,000 5,225,000"
+    "stats": { "生命值": "S", "攻击力": "B", "防御力": "B", "法术抗性": "B+", "移动速度": "A", "攻击速度": "E", "元素抗性": "E", "损伤抵抗": "E" }
    },
    {
-    "name": "萨米的意志",
+    "name": "“萨米的意志”",
     "id": "SAM",
     "avatar": "头像_敌人_“萨米的意志”.png",
     "type": ["远程", "物理", "法术"],
     "weight": 10,
     "stats": { "生命值": "S", "攻击力": "B+", "防御力": "B+", "法术抗性": "B+", "移动速度": "A", "攻击速度": "D", "元素抗性": "E", "损伤抵抗": "E" },
-    "standard": "290,880",
-    "danger": "969,600",
-    "desperate": "2,424,000",
-    "ultimate": "4,040,000",
     "desc": "因萨米的一个念想从土石和冰雪中诞生，在这个念想得到满足前，它将在此矗立，阻挡一切生灵的去路。"
    },
    {
@@ -7214,10 +7408,6 @@ const EXTRA_DATA = {
     "type": ["远程", "物理"],
     "weight": 10,
     "stats": { "生命值": "A+", "攻击力": "B+", "防御力": "A", "法术抗性": "B", "移动速度": "E", "攻击速度": "E", "元素抗性": "E", "损伤抵抗": "E" },
-    "standard": "266,400",
-    "danger": "888,000",
-    "desperate": "2,220,000",
-    "ultimate": "3,700,000",
     "desc": "帝国最后的余晖，生锈冠冕下的幽灵。反驳他，反驳维多利亚无上的荣光与权力，他会审视，他可以宽恕。"
    },
    {
@@ -7226,11 +7416,7 @@ const EXTRA_DATA = {
     "avatar": "头像_敌人_盐风主教昆图斯.png",
     "type": ["远程", "物理"],
     "weight": 10,
-    "stats": { "生命值": "S", "攻击力": "C", "防御力": "B", "法术抗性": "A", "移动速度": "E", "攻击速度": "C", "元素抗性": "E", "损伤抵抗": "E" },
-    "standard": "314,640",
-    "danger": "1,048,800",
-    "desperate": "2,622,000",
-    "ultimate": "4,370,000"
+    "stats": { "生命值": "S", "攻击力": "C", "防御力": "B", "法术抗性": "A", "移动速度": "E", "攻击速度": "C", "元素抗性": "E", "损伤抵抗": "E" }
    },
    {
     "name": "假想敌：管",
@@ -7238,11 +7424,7 @@ const EXTRA_DATA = {
     "avatar": "头像_敌人_假想敌：管.png",
     "type": ["远程", "法术"],
     "weight": 7,
-    "stats": { "生命值": "A+", "攻击力": "C", "防御力": "B", "法术抗性": "A", "移动速度": "A", "攻击速度": "B", "元素抗性": "E", "损伤抵抗": "E" },
-    "standard": "302,400",
-    "danger": "1,008,000 1,732,800",
-    "desperate": "2,520,000 4,332,000",
-    "ultimate": "4,200,000 7,220,000"
+    "stats": { "生命值": "A+", "攻击力": "C", "防御力": "B", "法术抗性": "A", "移动速度": "A", "攻击速度": "B", "元素抗性": "E", "损伤抵抗": "E" }
    },
    {
     "name": "假想敌：铳",
@@ -7250,47 +7432,31 @@ const EXTRA_DATA = {
     "avatar": "头像_敌人_假想敌：铳.png",
     "type": ["远程", "物理"],
     "weight": 10,
-    "stats": { "生命值": "S", "攻击力": "B+", "防御力": "A", "法术抗性": "A+", "移动速度": "D", "攻击速度": "C", "元素抗性": "E", "损伤抵抗": "E" },
-    "standard": "162,000",
-    "danger": "540,000 1,435,200",
-    "desperate": "1,350,000 3,588,000",
-    "ultimate": "2,250,000 5,980,000"
+    "stats": { "生命值": "S", "攻击力": "B+", "防御力": "A", "法术抗性": "A+", "移动速度": "D", "攻击速度": "C", "元素抗性": "E", "损伤抵抗": "E" }
    },
    {
-    "name": "假想敌·胄",
+    "name": "假想敌：胄",
     "id": "SP08",
     "avatar": "头像_敌人_假想敌：胄.png",
     "type": ["远程", "物理", "法术"],
     "weight": 10,
-    "stats": { "生命值": "SS", "攻击力": "B", "防御力": "A", "法术抗性": "B", "移动速度": "E", "攻击速度": "C", "元素抗性": "E", "损伤抵抗": "E" },
-    "standard": "283,680",
-    "danger": "945,600 1,641,600",
-    "desperate": "2,364,000 4,104,000",
-    "ultimate": "3,940,000 6,840,000"
+    "stats": { "生命值": "SS", "攻击力": "B", "防御力": "A", "法术抗性": "B", "移动速度": "E", "攻击速度": "C", "元素抗性": "E", "损伤抵抗": "E" }
    },
    {
-    "name": "假想敌·莹",
+    "name": "假想敌：茧",
     "id": "SP29",
     "avatar": "头像_敌人_假想敌：茧.png",
     "type": ["远程", "物理"],
     "weight": 9,
-    "stats": { "生命值": "S", "攻击力": "B", "防御力": "B+", "法术抗性": "B+", "移动速度": "A", "攻击速度": "B+", "元素抗性": "E", "损伤抵抗": "E" },
-    "standard": "298,800",
-    "danger": "996,000 1,892,400",
-    "desperate": "2,490,000 4,731,000",
-    "ultimate": "4,150,000 7,885,000"
+    "stats": { "生命值": "S", "攻击力": "B", "防御力": "B+", "法术抗性": "B+", "移动速度": "A", "攻击速度": "B+", "元素抗性": "E", "损伤抵抗": "E" }
    },
    {
-    "name": "假想敌·鲛",
+    "name": "假想敌：鳍",
     "id": "SP31",
     "avatar": "头像_敌人_假想敌：鳍.png",
     "type": ["近战", "法术"],
     "weight": 9,
-    "stats": { "生命值": "S", "攻击力": "B+", "防御力": "B", "法术抗性": "B+", "移动速度": "B", "攻击速度": "D", "元素抗性": "E", "损伤抵抗": "E" },
-    "standard": "151,200",
-    "danger": "504,000 1,482,000",
-    "desperate": "1,260,000 3,705,000",
-    "ultimate": "2,100,000 6,175,000"
+    "stats": { "生命值": "S", "攻击力": "B+", "防御力": "B", "法术抗性": "B+", "移动速度": "B", "攻击速度": "D", "元素抗性": "E", "损伤抵抗": "E" }
    },
    {
     "name": "矩兽",
@@ -7298,11 +7464,7 @@ const EXTRA_DATA = {
     "avatar": "头像_敌人_矩兽.png",
     "type": ["不攻击", "物理"],
     "weight": 10,
-    "stats": { "生命值": "S+", "攻击力": "A+", "防御力": "A", "法术抗性": "C", "移动速度": "D", "攻击速度": "D", "元素抗性": "E", "损伤抵抗": "E" },
-    "standard": "140,400",
-    "danger": "468,000",
-    "desperate": "1,170,000",
-    "ultimate": "1,950,000"
+    "stats": { "生命值": "S+", "攻击力": "A+", "防御力": "A", "法术抗性": "C", "移动速度": "D", "攻击速度": "D", "元素抗性": "E", "损伤抵抗": "E" }
    }
   ],
   "training": [
@@ -8676,7 +8838,7 @@ function switchTab(t, mode, opt) {
   if (t === 'gear') renderGearView();
   if (t === 'strategy') renderStrategyView();
   if (t === 'all') renderArchView();
-  if (t === 'articles' && mode !== 'preserve' && !TAB_DETAIL_STATE[t]) {
+  if (t === 'articles' && mode !== 'preserve' && !o.skipDefaultArticle && !TAB_DETAIL_STATE[t] && (siteAppearance === 'legacy' || !mobileLayout.matches)) {
     showDetail('article', articleCards[0].dataset.openArticle, false, true);
   } else {
     renderDetailPanel();
@@ -8916,7 +9078,9 @@ function showDetail(type, key, drill, keepMobileClosed) {
   }
   renderDetailPanel();
 }
+let syncSiteRoute = () => {};
 function renderDetailPanel() {
+  syncSiteRoute();
   const crumbs = document.getElementById('dp-crumbs');
   const body = document.getElementById('dp-body');
   if (currentTab() === 'enemy' && !crumbTrail.length) {
@@ -8970,6 +9134,8 @@ function renderDetailPanel() {
       aegirMounted = true;
     }
     body.scrollTop = 0;
+    if (cur.key === 'godi-aegir' && !articleReader.querySelector('.godi-deployment')) TacticalMaps.mountGodiArticle(document.getElementById(cur.key));
+    VideoGuideReaders.get(cur.key)?.refresh();
     syncSelection();
     return;
   }
@@ -11357,12 +11523,21 @@ function guideCard(it, cov, pos) {
 }
 
 // ===== 对局信息 · 敌人 / 机变阶段 =====
-function hpCell(val) {
-  const parts = String(val).split(/\s+/).filter(Boolean);
-  if (parts.length <= 1) return `<td>${parts[0] || '-'}</td>`;
-  return `<td>${parts[0]}<br><span class="enemy-hp-core">${parts[1]}</span></td>`;
+function leaderHpTable(labels, values) {
+  return `<table class="enemy-hp-table">
+    <thead><tr><th scope="col">模式</th><th scope="col">常规</th><th scope="col">隐秘核心</th></tr></thead>
+    <tbody>${values.map(([normal, core], index) => `<tr><th scope="row">${labels[index]}</th><td>${normal.toLocaleString('en-US')}</td><td class="${core == null ? '' : 'enemy-hp-core'}">${core == null ? '—' : core.toLocaleString('en-US')}</td></tr>`).join('')}</tbody>
+  </table>`;
 }
-const ENEMY_HP_ROWS = [['standard', '标准模拟'], ['danger', '险境模拟'], ['desperate', '绝境模拟'], ['ultimate', '终极模拟']];
+const LEADER_HP_MODES = ['标准模拟', '险境模拟', '绝境模拟', '终极模拟'];
+const LEADER_LEVELS = ['极速模拟', ...Array.from({length: 20}, (_, index) => `规程等级 ${index + 1}`)];
+const LEADER_BASE_ROWS = [['hp', '生命上限'], ['atk', '攻击力'], ['def', '防御力'], ['res', '法术抗性'], ['range', '攻击半径'], ['weight', '重量'], ['spd', '移动速度'], ['interval', '攻击间隔（秒）'], ['eres', '元素抗性'], ['dres', '损伤抵抗'], ['taunt', '基础嘲讽等级'], ['lifePoints', '目标价值'], ['regen', '生命自回速度']];
+function leaderBaseGrid(panel, weight) {
+  return `<div class="enemy-num-grid">${enemyNumGridHtml({ ...panel, hp: panel.hp.toLocaleString('en-US'), range: panel.range ?? '—', weight, regen: 0 }, LEADER_BASE_ROWS)}</div>`;
+}
+function leaderAbilities(title, abilities) {
+  return abilities?.length ? `<div class="dp-sec"><h4>${title}</h4><ul class="enemy-ability-list">${abilities.map(ability => `<li>${escapeTxt(ability)}</li>`).join('')}</ul></div>` : '';
+}
 // 评级栏顺序与游戏内一致：生命值/移动速度 · 攻击力/攻击速度 · 防御力/元素抗性 · 法术抗性/损伤抵抗
 const ENEMY_GRADE_ROWS = [['hp', '生命值'], ['spd', '移动速度'], ['atk', '攻击力'], ['aspd', '攻击速度'], ['def', '防御力'], ['eres', '元素抗性'], ['res', '法术抗性'], ['dres', '损伤抵抗']];
 const ENEMY_BY_NAME = {};
@@ -11536,6 +11711,9 @@ function enemyDetailHtml(key) {
   const name = key.replace(/^L:/, '');
   const l = EXTRA_DATA.enemies.leaders.find(x => x.name === name);
   if (!l) return '<div class="dp-empty">未找到该敌人</div>';
+  const panel = Protocol.leaderPanels[l.id];
+  const notes = Protocol.leaderNotes[l.id];
+  const source = `https://prts.wiki/w/${encodeURIComponent(l.name)}?oldid=${panel.revision}`;
   const s = l.stats || {};
   const weight = l.weight != null ? `<div class="enemy-weight">重量 ${l.weight}</div>` : '';
   const types = (l.type || []).map(t => `<span class="skill-type">${t}</span>`).join('');
@@ -11555,16 +11733,22 @@ function enemyDetailHtml(key) {
       </div>
       <div class="enemy-stats-right">${enemyGradeHtml(grades)}</div>
     </div>
-    ${l.desc ? `<div class="dp-sec"><h4>描述</h4><div class="dp-text">${l.desc}</div></div>` : ''}
+    <div class="dp-sec"><h4>简介</h4><div class="dp-text">${escapeTxt(notes.desc || l.desc)}</div></div>
     <div class="dp-sec"><h4>各模拟难度生命值</h4>
-      <table class="enemy-hp-table">
-        <tbody>
-          ${ENEMY_HP_ROWS.map(([k, label]) => `<tr><th>${label}</th>${hpCell(l[k])}</tr>`).join('')}
-        </tbody>
-      </table>
-      <div class="enemy-dp-note"><span style="color:#ff9a9a;font-weight:bold;">红色数值</span>为「隐秘核心」的生命值。</div>
-      ${l.protocolRatios ? `<div class="enemy-dp-note">规程2.0：来源所示其他难度相对11.8生命值倍率 ${l.protocolRatios[0].map(value => '×' + value).join(' / ')}；终极模拟倍率 ${l.protocolRatios[1].map(value => '×' + value).join(' / ')}。同一领袖的不同关卡／阶段按原顺序列出；上表按旧快照乘来源倍率取整，旧快照是否完全对应11.8基数尚未核实，数值仅供估算。</div>` : ''}
+      ${leaderHpTable(LEADER_HP_MODES, panel.hp)}
+      <details class="leader-fold"><summary>极速模拟与规程等级 1–20</summary>${leaderHpTable(LEADER_LEVELS, panel.levelHp)}</details>
+      <div class="enemy-dp-note">规程 2.0 实战生命值。<a href="${Protocol.leaderHpSource}" target="_blank" rel="noopener noreferrer">PRTS 规程敌方资料</a></div>
     </div>
+    ${leaderAbilities('规程模式特例', notes.protocol)}
+    <div class="dp-sec"><h4>基础面板 · 常规 Lv.0</h4>
+      <div class="enemy-dp-note">单体档案原值，不含规程难度或模式修正。<a href="${source}" target="_blank" rel="noopener noreferrer">PRTS 单体档案</a></div>
+      ${leaderBaseGrid(panel.base, l.weight)}
+      ${panel.core ? `<details class="leader-fold"><summary>隐秘核心基础面板</summary>${leaderBaseGrid(panel.core, l.weight)}</details>` : ''}
+      ${panel.other ? `<details class="leader-fold"><summary>其他关卡参考 · Lv.1</summary>${leaderBaseGrid(panel.other, l.weight)}</details>` : ''}
+    </div>
+    ${enemyResistHtml({ r: panel.resists })}
+    ${leaderAbilities('常规机制', notes.abilities)}
+    ${leaderAbilities('隐秘核心机制', notes.core)}
   `;
 }
 // ===== 代理人图鉴（卫戍协议 · 策略卡：网格卡 + 右侧详情面板） =====
@@ -11944,13 +12128,13 @@ const articleIndex = document.getElementById('guide-article-index');
 const articleReader = document.getElementById('guide-article-reader');
 const guideArticles = articleReader.querySelectorAll('.guide-article');
 const articleCards = articleIndex.querySelectorAll('[data-open-article]');
-for (const button of document.querySelectorAll('[data-open-article]')) {
-  button.addEventListener('click', () => {
-    const id = button.dataset.openArticle;
-    showDetail('article', id, articleReader.contains(button));
-    articleReader.querySelector('#' + id + ' h2').focus({ preventScroll: true });
-  });
-}
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-open-article]');
+  if (!button) return;
+  const id = button.dataset.openArticle;
+  showDetail('article', id, articleReader.contains(button));
+  articleReader.querySelector('#' + id + ' h2').focus({ preventScroll: true });
+});
 
 // Init
 document.body.classList.toggle('hp-neutral', siteAppearance === 'neutral');
@@ -11961,7 +12145,7 @@ _syncOverlayInert();
 let savedTab = null;
 try { savedTab = localStorage.getItem('wsxy_active_tab'); } catch { /* 沿用默认栏目 */ }
 const savedTabButton = Array.from(document.querySelectorAll('.tab')).find(tab => tab.dataset.tab === savedTab);
-if (savedTabButton && savedTab !== currentTab()) switchTab(savedTab, 'reset');
+if ((siteAppearance === 'legacy' || location.hash === '#workspace') && savedTabButton && savedTab !== currentTab()) switchTab(savedTab, 'reset');
 
 // 干员查询：滚动时同步阶级按钮高亮（用 rAF 节流）
 (function bindOpTierSpy() {

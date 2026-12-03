@@ -12,16 +12,17 @@ window.ABOUT_SOURCES = {
       entries: [
         { source_id: 'SRC-001', label: 'PRTS Wiki · 卫戍协议／PRTS盟约记录', url: 'https://prts.wiki/w/卫戍协议·规程/PRTS盟约记录', note: 'PRTS Wiki 贡献者。基础整理使用本地存页及解析资料；一份 SingleFile 副本保存于 2026-11-15 12:08:39（UTC+8）。另一份副本取得时间未留档；此保存时间不代表首次取得或主站导入时间，也不能证明全部现用字段均来自这一副本。' },
         { source_id: 'SRC-002', label: 'SquadPool · 盟约查询', url: 'https://squad-pool.com/arknights-pacts', note: 'SquadPool 项目，个人作者未确认。离线网页与数据用于策略及标签整理；2026-12-01 本地核对 61 条策略转换一致。取得时间未留档，个别触发措辞经过规范化。' },
-        { source_id: 'SRC-033', label: '喵宇404 · 卫戍协议：规程12.02更新数据一图流', url: null, note: '维护者提供的原图，主站查询按图中 V3_1_1 更新为2.0。包括盟约、干员、策略、道具、领袖倍率、召唤物、敌人规则和六张地图布局。Boss 绝对值按旧库乘图中倍率估算，未实战复核；完整新版出怪配置及地图格位待补。原发布链接与公开使用条件未确认。' },
+        { source_id: 'SRC-033', label: '喵宇404 · 卫戍协议：规程12.02更新数据一图流', url: null, note: '维护者提供的原图，主站查询按图中 V3_1_1 更新为2.0。包括盟约、干员、策略、道具、领袖倍率、召唤物、敌人规则和六张地图布局。领袖生命值已改用 PRTS 表列值；完整新版出怪配置及地图格位待补。原发布链接与公开使用条件未确认。' },
       ],
     },
     {
       id: 'enemy-rounds',
       title: '敌人与回合出怪',
       scope: '敌人图鉴、补充属性、回合预览与出怪规则。',
-      source_ids: ['SRC-003', 'SRC-004'],
+      source_ids: ['SRC-003', 'SRC-004', 'SRC-035'],
       entries: [
         { source_id: 'SRC-003', label: 'PRTS Wiki · 敌人一览', url: 'https://prts.wiki/w/敌人一览', note: 'PRTS Wiki 贡献者。敌人快照抓取时间为 2026-11-15T06:18:36.539Z（UTC）；从全量快照到站内子集的完整转换记录尚未补齐。' },
+        { source_id: 'SRC-035', label: 'PRTS Wiki · 规程敌方资料', url: 'https://prts.wiki/w/卫戍协议·规程/PRTS盟约记录/敌方资料?oldid=456703#领袖', note: '2026-12-03 核对 10 名领袖的模式生命值，取 12 月 2 日更新后的表列值；规程特例用同页更新记录。简介、基础面板和机制按各领袖详情所链单体档案整理。' },
         { source_id: 'SRC-004', label: '历史回合出怪资料', url: null, note: '旧版收录第1–13回合，适用联机绝境／终极模拟、规程序列I。直接来源、转换过程和取得时间未留档；新版完整配置无法从差异图还原，主站回合预览暂显示待更新。' },
       ],
     },
@@ -61,14 +62,15 @@ window.ABOUT_SOURCES = {
     {
       id: 'positions',
       title: '阿戈尔站位、公式与评论补充',
-      scope: '120 套站位方案，包括道中、大小体型 Boss；示意、通用公式套用与地图实景按图旁说明区分。',
-      source_ids: ['SRC-008', 'SRC-009', 'SRC-010', 'SRC-011', 'SRC-012', 'SRC-013'],
+      scope: '128 套站位方案，包括道中、大小体型 Boss。示意、通用公式套用与地图实景按图旁说明区分。',
+      source_ids: ['SRC-008', 'SRC-009', 'SRC-010', 'SRC-011', 'SRC-012', 'SRC-013', 'SRC-034'],
       entries: [
         { source_id: 'SRC-008', label: '逍遥闲庭 · 阿戈尔摆法图文合集', url: 'https://www.bilibili.com/opus/1270745157787975716', note: '泛用道中方案的图文来源；取得时间未留档。' },
         { source_id: 'SRC-009', label: '总之就是个NPC · 阿戈尔摆法一图流', url: 'https://www.bilibili.com/video/BV1F9s36AEUe/', note: '都市气流道中方案与相关评论参考。维护者于 2026-11-27 提供四张截图，其中旧 Boss 两图已退出当前 Boss 来源；早期视频／评论原件对应及取得时间未完整留档。' },
         { source_id: 'SRC-012', label: '蒙太麟 · Pith 阿戈尔站位教学', url: 'https://www.bilibili.com/video/BV1EusT62EpD/', note: 'Pith 道中方案参考；取得时间未留档。' },
         { source_id: 'SRC-010', label: '反物质象姆 · 大体型 Boss 公式化站位', url: 'https://www.bilibili.com/video/BV1haWq6JEPZ/', note: '视频及作者评论长图；43 条记录中 24 条依据作者明示套用到相应地图。取得时间未留档；套用不表示每张地图已经实战验证。' },
         { source_id: 'SRC-011', label: '反物质象姆 · 小体型 Boss 半公式化站位', url: 'https://www.bilibili.com/video/BV1vZsE6kEtw/', note: '视频、置顶评论和长图取得于 2026-11-29，当前 41 条方案。左右分录与镜像条件按具体来源备注，不能一概视为通用镜像。' },
+        { source_id: 'SRC-034', label: 'Scalpel_Ark · 歌阿非常规站位焚诀', url: 'https://www.bilibili.com/video/BV1Tisn6iEAi/', note: '2026-11-15 发布，2026-12-03 取得。八张道中站位按原视频标注重绘，具体补丁版本未注明。' },
         { source_id: 'SRC-013', label: '里雪りあ · 人型 Boss 行动路线', url: 'https://www.bilibili.com/video/BV1U7sG61EVc/', note: '仅作路线补充参考，不作为现用 Boss 部署公式的主要来源；取得时间未留档。' },
       ],
     },

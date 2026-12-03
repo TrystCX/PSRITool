@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 800 450">
+  <title>歌蒂非常规｜双终端与缓冲带</title>
+  <defs>
+    <radialGradient id="water" cx=".48" cy=".39" r=".71">
+      <stop stop-color="#264e4d"/><stop offset=".56" stop-color="#152f38"/><stop offset="1" stop-color="#111d2b"/>
+    </radialGradient>
+    <linearGradient id="board" x1=".1" y1="1" x2=".86" y2="0">
+      <stop stop-color="#2c5156"/><stop offset=".53" stop-color="#345e60"/><stop offset="1" stop-color="#446e68"/>
+    </linearGradient>
+    <linearGradient id="warm" x2="1" y2="1">
+      <stop stop-color="#fff0bf"/><stop offset="1" stop-color="#bd8a54"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#f6ca88" stop-opacity=".44"/><stop offset="1" stop-color="#e8a969" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0v50" fill="none" stroke="#a0c7b9" stroke-opacity=".42" stroke-width="1.3"/>
+      <path d="M4 9V4h5m37 37v5h-5" fill="none" stroke="#a0c7b9" stroke-opacity=".24"/>
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M-2 2 2-2m-4 12 12-12M6 10l4-4" fill="none" stroke="#dba975" stroke-opacity=".38"/>
+    </pattern>
+    <path id="map" d="M125 65h495v40h37v80h-38v84h-79v55H365v-33H190v-36H83v-55H58v-80h67Z"/>
+    <clipPath id="inside"><use href="#map"/></clipPath>
+    <g id="terminal">
+      <path d="M-27-15 0-29l27 14v29L0 29l-27-15Z" fill="#21383c" stroke="#c99761" stroke-width="1.5"/>
+      <path d="M-22-14 0-25l22 11L0-2Z" fill="#585d50" stroke="#e8c186" stroke-width="1.1"/>
+      <path d="m22-14-22 12v22l22-12Z" fill="#9a724a"/>
+      <path d="m-22-14 22 12v22L-22 8Z" fill="#6c523e"/>
+      <path d="m-17-15 17-8 17 8L0-6Z" fill="url(#warm)"/>
+      <path d="m-9-15 9-4 9 4-9 5Z" fill="#fcf4d8" stroke="#9b7045" stroke-width="1.4"/>
+      <path d="m3 4 15-8M-18 0l15 8m6 3 15-8m-36 4 15 8" fill="none" stroke="#f7d497" stroke-width="1.3"/>
+    </g>
+  </defs>
+
+  <path d="M0 0h800v450H0z" fill="url(#water)"/>
+  <g fill="none" stroke="#86a89b" stroke-opacity=".18" stroke-width="1.2">
+    <path d="M-15 94C84 51 127 88 196 70S292 10 403-18M-9 75C82 33 138 75 192 52S287 3 350-12M-5 56C90 10 134 57 182 34S241 5 296-15M-32 38C14 5 103 5 126-17M-8 115C92 75 136 113 204 91S310 24 447-6"/>
+    <path d="M-33 320c113-4 151 68 205 78 60 11 121-3 178 69M-28 342c113-8 141 63 191 77 60 17 109-1 157 51M-21 365c97-8 122 51 168 73 42 19 74 9 110 28M-16 390c74-8 102 28 137 67"/>
+    <path d="M600 462c20-48 56-70 109-78 45-7 68-25 114-68m-195 148c32-48 54-54 104-66 37-9 57-25 91-60m-163 125c32-48 96-40 159-104m-130 108c41-39 72-23 129-83m-91 80c26-13 58-22 94-60"/>
+    <path d="M642-7c16 44 49 51 78 70 32 20 31 47 94 50M669-6c19 32 37 36 67 59s35 38 78 42M691-8c26 33 51 29 80 62 10 12 27 19 44 19"/>
+  </g>
+  <path d="M43 138V61h76m562 328h76v-77" fill="none" stroke="#73958c" stroke-opacity=".46" stroke-width="1.3"/>
+  <path d="M43 152v24m90-115h24m586 328h14v-14m-88 14h-24" fill="none" stroke="#b5cbbc" stroke-opacity=".54"/>
+
+  <g transform="matrix(1 .24 -.47 .79 183 -4)">
+    <use href="#map" transform="translate(9 29)" fill="#101e27" stroke="#172630" stroke-width="19" opacity=".85"/>
+    <use href="#map" transform="translate(2 16)" fill="#193740" stroke="#6d8c80" stroke-width="2"/>
+    <use href="#map" fill="url(#board)" stroke="#a7c6ad" stroke-width="1.8"/>
+    <g clip-path="url(#inside)">
+      <path d="M52 59h625v275H52z" fill="url(#grid)"/>
+      <path d="M101 101h148v48H101Zm0 101h98v47h-98Zm451 1h98v96h-98Zm0-101h98v46h-98Z" fill="#152e38" opacity=".66"/>
+      <path d="M202 203h146v45H202Zm151-101h146v46H353Zm99 147h98v48h-98Z" fill="#54786f" opacity=".51"/>
+      <path d="M351 151h150v98H351z" fill="#725943" fill-opacity=".62" stroke="#f0bc83" stroke-width="2.2"/>
+      <path d="M354 154h144v92H354z" fill="url(#hatch)"/>
+      <path d="M365 164h20m102 0h-20m0 72h20m-102 0h-20" fill="none" stroke="#ffdda0" stroke-width="2"/>
+    </g>
+    <path d="M578 124h-63l-66 53h-86c-13 0-22-4-34-16l-39-36h-77M578 227h-63l-62-6h-89c-18 0-26 12-34 23l-30 36h-95" fill="none" stroke="#152f37" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M578 124h-63l-66 53h-86c-13 0-22-4-34-16l-39-36h-77M578 227h-63l-62-6h-89c-18 0-26 12-34 23l-30 36h-95" fill="none" stroke="#91d8c2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m534 119-7 5 7 5m-96 43-7 5 7 5m-132-40-9-2 3 9m234 70-7 5 7 5m-98-13-7 5 7 5m-128 45-2 9 9-2" fill="none" stroke="#d9f1d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="578" cy="124" r="7" fill="#2c5056" stroke="#c9f2d9" stroke-width="1.8"/>
+    <circle cx="578" cy="227" r="7" fill="#2c5056" stroke="#c9f2d9" stroke-width="1.8"/>
+    <circle cx="213" cy="125" r="18" fill="#203a3e" stroke="#e4be83" stroke-width="2"/>
+    <circle cx="205" cy="280" r="18" fill="#203a3e" stroke="#e4be83" stroke-width="2"/>
+  </g>
+
+  <circle cx="337" cy="144" r="69" fill="url(#halo)"/>
+  <circle cx="256" cy="266" r="71" fill="url(#halo)"/>
+  <use href="#terminal" x="337" y="137"/><use href="#terminal" x="256" y="257"/>
+
+  <g fill="#a3c5b3">
+    <path d="M690 156h10v1h-10zm12 0h5v1h-5zm-607 167h5v1h-5zm8 0h10v1h-10Z" opacity=".66"/>
+    <circle cx="630" cy="54" r="2" opacity=".68"/><circle cx="170" cy="77" r="2" opacity=".5"/><circle cx="147" cy="332" r="1.7" opacity=".78"/><circle cx="739" cy="290" r="2" opacity=".64"/><circle cx="624" cy="378" r="2.3" opacity=".51"/>
+  </g>
+</svg>

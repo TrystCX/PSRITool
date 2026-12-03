@@ -94,7 +94,8 @@
   brand.innerHTML = mark + '<span>卫戍协议规程<small>数据库</small></span>';
   const drawerHome = brand.cloneNode(true);
   drawerHome.classList.add('hp-drawer-home');
-  drawerHome.querySelector('span').textContent = '卫戍协议';
+  drawerHome.querySelector('span').textContent = '卫戍协议·规程';
+  drawerHome.setAttribute('aria-label', '卫戍协议·规程，返回首页');
 
   const slides = [...home.querySelectorAll('.hp-slide')];
   const dots = [...home.querySelectorAll('[data-hp-slide]')];
@@ -214,15 +215,45 @@
     schedule();
   }
 
-  function navigate(surface, focus = false, target = currentTab()) {
+  function writeRoute(parts, replace = false) {
     const next = new URL(location.href);
-    next.hash = surface === 'about' ? 'about' : surface ? '' : 'workspace';
-    const state = surface === false ? { wsxyTarget: target } : null;
-    if (next.href !== location.href || (state && history.state?.wsxyTarget !== target)) history.pushState(state, '', next);
+    next.hash = parts.map(encodeURIComponent).join('/');
+    if (next.href === location.href) return;
+    if (replace) history.replaceState(null, '', next);
+    else history.pushState(null, '', next);
+  }
+
+  function navigate(surface, focus = false) {
+    writeRoute(surface === 'about' ? ['about'] : []);
     setSurface(surface, focus);
   }
 
-  const locationSurface = () => location.hash === '#about' && about ? 'about' : location.hash !== '#workspace';
+  const tabs = new Set([...nav.querySelectorAll('[data-tab]')].map(button => button.dataset.tab));
+  const mapButtons = () => [...document.querySelectorAll('#aegir-map [data-map-choice]')];
+  let restoring = false;
+  let routeQueued = false;
+
+  function workspaceRoute() {
+    const tab = currentTab();
+    if (tab === 'all') return [tab, archGroup];
+    if (tab === 'op-query' && selType === 'op') return [tab, selKey];
+    if (tab === 'guide' && selType === 'guide') return [tab, selKey];
+    if (tab === 'articles' && selType === 'article') {
+      const map = `articles/${selKey}` === aegirTarget && mapButtons().slice(1).find(button => button.getAttribute('aria-pressed') === 'true');
+      return map ? [tab, selKey, map.dataset.mapChoice] : [tab, selKey];
+    }
+    return [tab];
+  }
+
+  function queueWorkspaceRoute() {
+    if (restoring || routeQueued || !home.hidden || (about && !about.hidden)) return;
+    routeQueued = true;
+    const href = location.href;
+    queueMicrotask(() => {
+      routeQueued = false;
+      if (href === location.href && home.hidden && (!about || about.hidden)) writeRoute(workspaceRoute());
+    });
+  }
 
   function openTarget(target) {
     if (target === 'setup') {
@@ -230,41 +261,100 @@
       schedule();
       return;
     }
-    navigate(false, false, target);
-    showTarget(target);
-    if (target.startsWith('articles/')) return;
+    setSurface(false);
+    showTarget(target.split('/'));
+    queueWorkspaceRoute();
+    if (target.startsWith('articles/')) {
+      document.getElementById(selKey)?.querySelector('h2')?.focus({ preventScroll: true });
+      return;
+    }
     scroller.tabIndex = -1;
     scroller.focus({ preventScroll: true });
   }
 
-  function showTarget(target) {
-    const [tab, sub, map] = target.split('/');
-    if (currentTab() !== tab) switchTab(tab, 'reset');
-    if (tab === 'all' && sub) document.querySelector(`[data-arch-group="${sub}"]`)?.click();
-    if (tab === 'articles' && sub) {
-      articleIndex.querySelector(`[data-open-article="${sub}"]`)?.click();
-      if (map) document.querySelector(`#aegir-map [data-map-choice="${map}"]`)?.click();
+  function showTarget([tab, sub, map], reset = false) {
+    if (currentTab() !== tab) switchTab(tab, 'reset', { skipDefaultArticle: reset || !!sub });
+    if (tab === 'all') {
+      const group = Object.hasOwn(ARCH_PANELS, sub) ? sub : 'op';
+      document.querySelector(`[data-arch-group="${group}"]`).click();
+      return;
+    }
+    if (tab === 'articles' && [...articleCards].some(button => button.dataset.openArticle === sub)) {
+      showDetail('article', sub);
+      if (`articles/${sub}` === aegirTarget) {
+        const buttons = mapButtons();
+        const button = buttons.find(item => item.dataset.mapChoice === map) || buttons[0];
+        if (button?.getAttribute('aria-pressed') !== 'true') button?.click();
+      }
+      return;
+    }
+    if (tab === 'op-query' && operators.some(op => op.干员 === sub)) {
+      showDetail('op', sub);
+      return;
+    }
+    if (tab === 'guide' && Object.hasOwn(GUIDE_LIB_BY_ID, sub)) {
+      showDetail('guide', sub);
+      return;
+    }
+    if (reset && (tab === 'articles' || tab === 'op-query' || tab === 'guide')) {
+      if (_overlayStates.detail.open) setMobileDetail(false);
+      resetCrumbForCurrentTab();
+      renderDetailPanel();
+      if (tab === 'op-query') syncOpQueryCovDetail();
     }
   }
 
+  function restoreGuideLocation(focus) {
+    const href = location.href;
+    const detail = document.getElementById('dp-body');
+    const retry = () => {
+      guideLoadStatus(detail, false, true);
+      loadGuidePack(GUIDE_SOURCE.index, installGuideIndex).then(() => {
+        if (location.href === href) restoreLocation(focus);
+      }, () => {
+        if (location.href === href) guideLoadStatus(detail, true, true, retry);
+      });
+    };
+    if (mobileLayout.matches) setMobileDetail(true);
+    retry();
+  }
+
   function restoreLocation(focus = false) {
-    const surface = locationSurface();
-    setSurface(surface, focus);
-    if (surface !== false) return;
-    const target = history.state?.wsxyTarget;
-    if (target) showTarget(target);
-    else history.replaceState({ wsxyTarget: currentTab() }, '');
+    const hash = location.hash.slice(1);
+    let parts;
+    try { parts = hash.split('/').map(decodeURIComponent); } catch { parts = []; }
+    restoring = true;
+    try {
+      if (hash === 'about' && about) {
+        setSurface('about', focus);
+      } else if (hash === 'workspace') {
+        setSurface(false, focus);
+        const target = history.state?.wsxyTarget;
+        if (typeof target === 'string' && tabs.has(target.split('/')[0])) showTarget(target.split('/'));
+        writeRoute(workspaceRoute(), true);
+      } else if (tabs.has(parts[0])) {
+        setSurface(false, focus);
+        showTarget(parts, true);
+        if (parts[0] === 'guide' && parts[1] && !GUIDE_LIB) restoreGuideLocation(focus);
+        else writeRoute(workspaceRoute(), true);
+      } else {
+        setSurface(true, focus);
+        if (hash) writeRoute([], true);
+      }
+    } finally {
+      restoring = false;
+    }
   }
 
   function setupEvents() {
     for (const button of [brand, drawerHome]) button.addEventListener('click', () => navigate(true, true));
     document.addEventListener('click', event => {
       const button = event.target.closest('.tab[data-tab]');
-      if (!button) return;
-      const target = button.dataset.tab;
-      if (home.hidden && (!about || about.hidden) && target === currentTab()) return;
-      navigate(false, false, target);
+      if (button && (!home.hidden || (about && !about.hidden))) setSurface(false);
     }, true);
+    document.addEventListener('click', event => {
+      if (event.target.closest('#aegir-map [data-map-choice]')) queueWorkspaceRoute();
+    });
     document.addEventListener('keydown', event => {
       if ((!home.hidden || (about && !about.hidden)) && ['q','e','a','d'].includes(event.key.toLowerCase()) && !_topOverlay() && !event.target.closest?.('input,textarea,select,[contenteditable]')) {
         event.preventDefault();
@@ -393,7 +483,9 @@
     document.body.classList.add('hp-preview');
     if (neutral) setupAbout();
     setupEvents();
+    syncSiteRoute = queueWorkspaceRoute;
     restoreLocation();
+    delete document.documentElement.dataset.siteStarting;
   }, { once: true });
   document.head.append(style);
 })();

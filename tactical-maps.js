@@ -6714,12 +6714,26 @@ const TacticalMaps = (() => {
 ,      placements: pithPositions[time]?.map(([row, col, operator, direction]) => ({ row, col, operator, facing: direction }))
 ,    }))
 ,  ];
+  const godiPlans = typeof GodiAegirDeployments === 'undefined' ? [] : GodiAegirDeployments.plans.map(plan => ({
+    ...plan,
+    stage: GodiAegirDeployments.stage,
+    side: GodiAegirDeployments.side,
+    title: plan.label,
+    placements: plan.placements.map(([row, col, operator, facing]) => ({ row, col, operator, facing })),
+    notes: [plan.substitute && `${plan.substitute[0]}可替${plan.substitute[1]}。`, plan.uncertainty].filter(Boolean),
+    referenceImage: `articles/godi-aegir/references/${plan.id}.webp`,
+    referenceLabel: `视频截图 · ${GodiAegirDeployments.source.author}`,
+    videoTime: plan.time,
+    videoSource: GodiAegirDeployments.source.url,
+  }));
+
   function mapPlans(map, squad) {
+    if (squad === 'godi') return godiPlans.filter(plan => plan.mapId === map.id);
     return plans.filter(plan => plan.mapId === map.id && (plan.squad === 'both' || (plan.squad || 'standard') === squad));
   }
 
   function resolvePlan(id) {
-    return plans.find(plan => plan.id === id) || plans.find(plan => plan.id === id.split('@')[0]);
+    return godiPlans.find(plan => plan.id === id) || plans.find(plan => plan.id === id) || plans.find(plan => plan.id === id.split('@')[0]);
   }
 
   const protocolMaps = () => typeof Protocol !== 'undefined' ? Protocol.maps.map(map => ({ ...map, file: map.id === 'protocol-m07' ? '都市-回归M07' : '荒漠-回归M08', points: [], cols: 9 })) : [];
@@ -6857,7 +6871,44 @@ const TacticalMaps = (() => {
     return scenePosition(left + (right - left) * (col - 1) / (cols - 1), y);
   }
 
-  function desertBoard(map, variant, { side, placements = [], markers = [], summon = null, formulaBoard = false, showCoordinates = false, showLegend = true } = {}) {
+  function foodOutline(cells) {
+    if (!cells.length) return '';
+    const edges = new Map();
+    for (const [row, col] of cells) {
+      const left = 28 + (col - 1) * 96;
+      const top = 28 + (row - 1) * 96;
+      const corners = [`${left},${top}`, `${left + 96},${top}`, `${left + 96},${top + 96}`, `${left},${top + 96}`];
+      corners.forEach((start, index) => {
+        const end = corners[(index + 1) % 4];
+        if (!edges.delete(`${end} ${start}`)) edges.set(`${start} ${end}`, { start, end });
+      });
+    }
+    let path = '';
+    while (edges.size) {
+      const { start } = edges.values().next().value;
+      let point = start;
+      path += `M${start}`;
+      do {
+        const [key, edge] = [...edges].find(([, edge]) => edge.start === point);
+        edges.delete(key);
+        point = edge.end;
+        path += `L${point}`;
+      } while (point !== start);
+      path += 'Z';
+    }
+    const topRow = Math.min(...cells.map(([row]) => row));
+    const topCols = cells.filter(([row]) => row === topRow).map(([, col]) => col);
+    const leftCol = Math.min(...topCols);
+    const span = topCols.includes(leftCol + 1) ? 2 : 1;
+    const x = 28 + (leftCol - 1 + span / 2) * 96;
+    const y = 28 + (topRow - .5) * 96;
+    return `<svg class="map-food-area" viewBox="0 0 920 440" focusable="false">
+      <path d="${path}" fill-rule="evenodd" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      <text x="${x}" y="${y}" font-size="${span === 2 ? 35 : 25}" text-anchor="middle" dominant-baseline="central">食材区</text>
+    </svg>`;
+  }
+
+  function desertBoard(map, variant, { side, placements = [], markers = [], food = [], summon = null, formulaBoard = false, showCoordinates = false, showLegend = true } = {}) {
     const art = formulaBoard || map.id === 'formula' || map.id.startsWith('desert-') ? DesertSwampArt : SeasonalMapArt;
     const source = formulaBoard ? terrain.formula[variant] : terrain[map.id][variant];
     const tiles = side === 'right' ? source.map(line => Array.from(line).reverse().join('')) : source;
@@ -6868,17 +6919,19 @@ const TacticalMaps = (() => {
       return `<span class="map-unit" data-row="${row}" data-col="${col}" title="${unitLabel(unit, landmarks[code])}" style="${art.position(row, col)}">${unitPortrait(unit)}${unit.slot ? `<b class="map-unit-index">${text(unit.slot)}</b>` : ''}</span>`;
     }).join('');
     const labels = markers.map(({ row, col, label, slot, facing: direction }) => `<span class="map-marker" data-row="${row}" data-col="${col}" title="${text(label)}${facing[direction] ? '，朝' + facing[direction] : ''}" style="${art.position(row, col)}">${markerContent(label, direction)}${slot ? `<b class="map-unit-index">${text(slot)}</b>` : ''}</span>`).join('');
+    const foodArea = foodOutline(food);
     const summonMark = summon ? `<span class="map-unit map-summon" title="${SUMMON_TITLE}" style="${art.position(summon[0], summon[1])}">${SUMMON_EMBLEM}</span>` : '';
     return `<div class="map-redraw">
       <div class="map-redraw-stage" aria-hidden="true">
         ${art.render(tiles, showCoordinates, map.id, side)}
-        ${units || labels || summonMark ? `<div class="map-operator-layer">${units}${labels}${summonMark}</div>` : ''}
+        ${units || labels || summonMark || foodArea ? `<div class="map-operator-layer">${foodArea}${units}${labels}${summonMark}</div>` : ''}
       </div>
       ${showLegend ? art.legend(variant === 'boss', tiles, map.id) : ''}
     </div>`;
   }
 
   function referenceAsset(plan) {
+    if (plan.referenceImage) return plan.referenceImage;
     if (plan.reference) return 'aegir-references/' + plan.reference;
     const id = plan.id.split('@')[0];
     return 'aegir-references/' + id + (id.startsWith('boss-') ? '.webp' : '.jpg');
@@ -6892,7 +6945,9 @@ const TacticalMaps = (() => {
   }
 
   function sourceLinks(plan) {
-    return `<a class="article-source" href="${text(plan.source)}" target="_blank" rel="noopener noreferrer">${text(plan.sourceLabel)} ↗</a>${plan.videoTime ? `<a class="article-source" href="${plan.videoSource || primaryVideo}?t=${plan.videoTime}" target="_blank" rel="noopener noreferrer">视频定位 ${Math.floor(plan.videoTime / 60)}:${String(plan.videoTime % 60).padStart(2, '0')} ↗</a>` : ''}`;
+    const source = plan.source ? `<a class="article-source" href="${text(plan.source)}" target="_blank" rel="noopener noreferrer">${text(plan.sourceLabel)} ↗</a>` : '';
+    const video = plan.videoTime ? `<a class="article-source" href="${text(plan.videoSource || primaryVideo)}?t=${plan.videoTime}" target="_blank" rel="noopener noreferrer">视频定位 ${Math.floor(plan.videoTime / 60)}:${String(plan.videoTime % 60).padStart(2, '0')} ↗</a>` : '';
+    return source + video;
   }
 
   function referenceFigure(map, showGates = true) {
@@ -7043,9 +7098,36 @@ const TacticalMaps = (() => {
   }
 
 
-  function mountReferenceViewer(container) {
-    container.insertAdjacentHTML('beforeend', `<dialog class="map-image-dialog" aria-labelledby="aegir-image-title">
-      <header><h3 id="aegir-image-title"></h3><button type="button" class="map-open-reference" data-image-close autofocus>关闭</button></header>
+  function godiFigure(plan) {
+    const map = byId(plan.mapId);
+    return `<figure class="godi-deployment">
+      ${desertBoard(map, 'normal', { ...plan, showLegend: false })}
+      <figcaption>
+        ${plan.notes.map(note => `<p>${text(note)}</p>`).join('')}
+        <details class="coordinates"><summary>格位与朝向</summary><ul>
+          ${plan.placements.map(unit => `<li>${unitLabel(unit)}</li>`).join('')}
+          ${plan.food ? `<li>食材区 · ${plan.food.map(([row, col]) => `第 ${row} 行第 ${col} 列`).join('、')}</li>` : ''}
+        </ul></details>
+        <div class="map-plan-actions">
+          <button type="button" class="map-open-reference" data-map-reference="${plan.id}" aria-haspopup="dialog">查看原图</button>
+          <span>${text(referenceType(plan))}</span>
+        </div>
+      </figcaption>
+    </figure>`;
+  }
+
+  function mountGodiArticle(article) {
+    for (const placeholder of article.querySelectorAll('[data-godi-figure]')) {
+      const plan = godiPlans.find(entry => entry.mapId === placeholder.dataset.godiFigure);
+      if (plan) placeholder.innerHTML = godiFigure(plan);
+    }
+    mountReferenceViewer(article);
+  }
+
+  function mountReferenceViewer(container, getReference = button => resolvePlan(button.dataset.mapReference)) {
+    const titleId = `${container.id}-image-title`;
+    container.insertAdjacentHTML('beforeend', `<dialog class="map-image-dialog" aria-labelledby="${titleId}">
+      <header><h3 id="${titleId}"></h3><button type="button" class="map-open-reference" data-image-close autofocus>关闭</button></header>
       <div class="map-image-stage" tabindex="0" aria-label="参考图区域"><img alt="" hidden><p role="status" hidden>参考图未能加载，请打开下方来源查看。</p></div>
       <footer><div class="map-plan-sources"></div></footer>
     </dialog>`);
@@ -7055,6 +7137,7 @@ const TacticalMaps = (() => {
     const unavailable = stage.querySelector('p');
     let opener;
     image.addEventListener('load', () => {
+      dialog.style.setProperty('--map-image-width', `${image.naturalWidth + 2}px`);
       image.hidden = false;
     });
     image.addEventListener('error', () => { unavailable.hidden = false; });
@@ -7071,7 +7154,7 @@ const TacticalMaps = (() => {
     container.addEventListener('click', event => {
       const button = event.target.closest('[data-map-reference]');
       if (!button) return;
-      const plan = resolvePlan(button.dataset.mapReference);
+      const plan = getReference(button);
       if (!plan) return;
       opener = button;
       dialog.querySelector('h3').textContent = plan.title;
@@ -7079,6 +7162,7 @@ const TacticalMaps = (() => {
       image.alt = `${plan.title}参考图（${referenceType(plan)}）`;
       image.hidden = true;
       unavailable.hidden = true;
+      dialog.style.removeProperty('--map-image-width');
       dialog.showModal();
       image.src = referenceAsset(plan);
     });
@@ -7089,6 +7173,7 @@ const TacticalMaps = (() => {
     mountReferenceViewer(container);
     const mapChoice = container.querySelector('#aegir-map');
     const squadSwitch = container.querySelector('#aegir-squad');
+    let squad = 'standard';
     const results = container.querySelector('#aegir-results');
     const summary = container.querySelector('#aegir-result-count');
     const mapTitle = container.querySelector('#aegir-map-title');
@@ -7132,7 +7217,6 @@ const TacticalMaps = (() => {
     mapChoice.querySelectorAll('[data-map-choice]').forEach(button => mapChoiceObserver.observe(button, { box: 'border-box' }));
     function update() {
       const map = byId(selectedMapId);
-      const squad = squadSwitch.getAttribute('aria-checked') === 'true' ? 'pith' : 'standard';
       const matches = mapPlans(map, squad);
       if (map.id !== previousMapId) {
         reference.open = false;
@@ -7143,6 +7227,15 @@ const TacticalMaps = (() => {
         previousMapId = map.id;
       }
       mapTitle.textContent = name(map);
+      if (squad === 'godi') {
+        results.innerHTML = `<section class="map-battle-group" data-battle="road">
+          <h3>道中 <button type="button" class="map-article-shortcut" data-open-article="godi-aegir">歌蒂非常规专栏 <span aria-hidden="true">›</span></button></h3>
+          ${matches.length ? matches.map(plan => `<section class="map-plan" data-plan-id="${plan.id}"><h5>歌蒂非常规 · ${text(plan.label)}</h5>${godiFigure(plan)}</section>`).join('')
+            : `<p class="map-help">暂无「${text(name(map))}」的歌蒂非常规站位。</p>`}
+        </section>`;
+        summary.textContent = matches.length ? `${matches.length} 套站位` : '当前没有可查看的站位。';
+        return;
+      }
       let count = 0;
       const stageTitles = map.id === 'formula' ? { large: '大型 BOSS · 基础公式', small: '小型 BOSS · 半公式' } : stages;
       const renderStage = stage => {
@@ -7161,7 +7254,7 @@ const TacticalMaps = (() => {
       };
       const groups = map.id === 'formula' ? [['boss', 'BOSS 战', ['large', 'small']]]
         : [['road', '道中', ['early', 'late']], ['boss', 'BOSS 战', ['large', 'small']]];
-      results.innerHTML = groups.map(([id, title, entries]) => `<section class="map-battle-group" data-battle="${id}"><h3>${title}</h3>${entries.map(renderStage).join('')}</section>`).join('');
+      results.innerHTML = groups.map(([id, title, entries]) => `<section class="map-battle-group" data-battle="${id}"><h3>${title}${map.id === 'snow-open' && squad === 'standard' && id === 'road' ? '<button type="button" class="map-article-shortcut" data-open-article="snow-open-aegir">道中站位详解 <span aria-hidden="true">›</span></button>' : ''}</h3>${entries.map(renderStage).join('')}</section>`).join('');
       summary.textContent = count ? `${count} 套站位` : '当前没有可查看的站位。';
     }
     container.querySelector('.map-filters').addEventListener('click', event => {
@@ -7173,8 +7266,11 @@ const TacticalMaps = (() => {
       centerMapChoice(button);
       update();
     });
-    squadSwitch.addEventListener('click', () => {
-      squadSwitch.setAttribute('aria-checked', String(squadSwitch.getAttribute('aria-checked') !== 'true'));
+    squadSwitch.addEventListener('click', event => {
+      const button = event.target.closest('[data-map-squad]');
+      if (!button || button.dataset.mapSquad === squad) return;
+      squad = button.dataset.mapSquad;
+      squadSwitch.querySelectorAll('[data-map-squad]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       update();
     });
     results.addEventListener('click', event => {
@@ -7195,7 +7291,7 @@ const TacticalMaps = (() => {
   const editorMaps = () => maps.map(map => ({ id: map.id, name: name(map) }));
   const editorTerrain = (mapId, variant) => terrain[mapId]?.[variant]?.slice();
 
-  return { portraitGeometry, covenantBadge, editorMaps, editorTerrain, byId, name, renderList, detail, switchArchiveField, mountArticle };
+  return { portraitGeometry, covenantBadge, editorMaps, editorTerrain, byId, name, renderList, detail, switchArchiveField, mountArticle, mountGodiArticle, mountReferenceViewer };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = TacticalMaps;

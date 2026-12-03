@@ -1,0 +1,7 @@
+.godi-deployment { margin: 0; min-width: 0; }
+.godi-deployment .map-redraw { max-width: 760px; }
+.godi-deployment figcaption { display: grid; gap: 6px; margin-top: 8px; }
+.godi-deployment figcaption p, .godi-map-label { margin: 0; color: var(--text-dim); }
+.godi-deployment .coordinates summary { min-height: 44px; align-content: center; cursor: pointer; }
+.godi-deployment .coordinates ul { margin: 0; padding-left: 1.4em; }
+#godi-aegir .article-section:last-of-type { padding-top: 0; border-top: 0; font-size: inherit; }
