@@ -30,10 +30,22 @@ if (siteAppearance !== 'legacy') {
 <script src="protocol-data.js"></script>
 <script>
 const mobileLayout = window.matchMedia('(orientation: portrait)');
+function portraitAssetUrl(directory, filename) {
+  return directory + '/' + encodeURIComponent(String(filename).replace(/\.png$/, '.avif').replace(/\.webp$/, '.webp.avif'));
+}
+document.addEventListener('error', event => {
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement)) return;
+  const src = image.getAttribute('src');
+  if (!/^(avatars|enemy-icons|mutation-icons)\/[^/?#]+\.avif$/.test(src)) return;
+  event.stopImmediatePropagation();
+  image.src = src.replace(/(\.webp)?\.avif$/, (_, webp) => webp || '.png');
+}, true);
 const CORE_COV_ORDER = ['炎', '萨尔贡', '维多利亚', '谢拉格', '阿戈尔', '叙拉古', '卡西米尔', '乌萨斯', '伊比利亚', '莱塔尼亚'];
 const ATTACH_COV_ORDER = ['精准', '迅捷', '灵巧', '坚守', '助力', '远见', '奇迹', '投资人', '突袭', '不屈', '调和', '协防干员', '独行', '聚合', '奥术'];
+const SVG_COV_ICONS = new Set(['萨尔贡', '维多利亚', '阿戈尔', '迅捷', '坚守', '助力', '远见', '投资人', '突袭', '不屈', '调和', '协防干员', '独行', '绝技', '奥术', '聚合', '卡西米尔', '伊比利亚', '精准', '灵巧', '奇迹', '乌萨斯', '莱塔尼亚', '谢拉格', '叙拉古', '炎']);
 function covIconUrl(name) {
-  return 'cov-icons/' + encodeURIComponent(name) + '.png';
+  return 'cov-icons/' + encodeURIComponent(name) + (SVG_COV_ICONS.has(name) ? '.svg?v=cov-geometry-003' : '.png');
 }
 for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   const link = document.createElement('link');
@@ -3530,7 +3542,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
           </span>
         </button>
         <button class="article-card" type="button" data-open-article="gladiia-strategy">
-          <span class="article-cover article-cover-strategy"><img loading="lazy" src="avatars/卫戍_歌蕾蒂娅.png" alt=""></span>
+          <span class="article-cover article-cover-strategy"><img loading="lazy" src="avatars/卫戍_歌蕾蒂娅.avif" alt=""></span>
           <span class="article-card-body">
             <span class="article-category">代理人策略</span>
             <strong>歌蕾蒂娅「猎人战法」</strong>
@@ -3538,7 +3550,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
           </span>
         </button>
         <button class="article-card" type="button" data-open-article="pith-strategy">
-          <span class="article-cover article-cover-strategy"><img loading="lazy" src="avatars/卫戍_Pith.png" alt=""></span>
+          <span class="article-cover article-cover-strategy"><img loading="lazy" src="avatars/卫戍_Pith.avif" alt=""></span>
           <span class="article-card-body">
             <span class="article-category">代理人策略</span>
             <strong>Pith「优等生」</strong>
@@ -3546,7 +3558,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
           </span>
         </button>
         <button class="article-card" type="button" data-open-article="kunkun-aegir">
-          <span class="article-cover article-cover-strategy"><img loading="lazy" src="avatars/卫戍_昆图斯.png" alt=""></span>
+          <span class="article-cover article-cover-strategy"><img loading="lazy" src="avatars/卫戍_昆图斯.avif" alt=""></span>
           <span class="article-card-body">
             <span class="article-category">代理人策略</span>
             <strong>昆图斯「昆昆阿戈尔」</strong>
@@ -3646,10 +3658,10 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
               <p class="guide-feature-mark">三阿戈尔 · 前期</p>
               <figcaption>双吃：两路对准鱼3</figcaption>
               <div class="guide-board guide-board-three" role="img" aria-label="上排云迹朝右对幽灵鲨，幽灵鲨朝下对鱼3。下排深巡朝右对鱼3，鱼3朝右对鱼4。">
-                <div class="guide-tile"><img src="avatars/头像_云迹.png" alt="" loading="lazy">云迹<span class="guide-face right">→</span></div>
-                <div class="guide-tile"><img src="avatars/头像_幽灵鲨.png" alt="" loading="lazy">幽灵鲨<span class="guide-face down">↓</span></div>
+                <div class="guide-tile"><img src="avatars/头像_云迹.avif" alt="" loading="lazy">云迹<span class="guide-face right">→</span></div>
+                <div class="guide-tile"><img src="avatars/头像_幽灵鲨.avif" alt="" loading="lazy">幽灵鲨<span class="guide-face down">↓</span></div>
                 <div class="guide-tile guide-tile-empty"></div>
-                <div class="guide-tile"><img src="avatars/头像_深巡.png" alt="" loading="lazy">深巡<span class="guide-face right">→</span></div>
+                <div class="guide-tile"><img src="avatars/头像_深巡.avif" alt="" loading="lazy">深巡<span class="guide-face right">→</span></div>
                 <div class="guide-tile guide-tile-key">鱼3<span class="guide-face right">→</span></div>
                 <div class="guide-tile">鱼4</div>
               </div>
@@ -3660,14 +3672,14 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
               <p class="guide-feature-mark">六阿戈尔 · 有治疗</p>
               <figcaption>环吃：右侧四格首尾相连</figcaption>
               <div class="guide-board" role="img" aria-label="上排华法琳向右对水月，水月向右对安哲拉，安哲拉向下对归溟幽灵鲨，斯卡蒂向左对安哲拉。下排聚合治疗向右对深巡，深巡向右对归溟幽灵鲨，归溟幽灵鲨向右对幽灵鲨，幽灵鲨向上对斯卡蒂。">
-                <div class="guide-tile guide-tile-support"><img src="avatars/头像_华法琳.png" alt="" loading="lazy">华法琳<span class="guide-face right">→</span></div>
-                <div class="guide-tile"><img src="avatars/头像_水月.png" alt="" loading="lazy">水月<span class="guide-face right">→</span></div>
-                <div class="guide-tile guide-tile-key"><img src="avatars/头像_安哲拉.png" alt="" loading="lazy">安哲拉<span class="guide-face down">↓</span></div>
-                <div class="guide-tile guide-tile-key"><img src="avatars/头像_斯卡蒂.png" alt="" loading="lazy">斯卡蒂<span class="guide-face left">←</span></div>
+                <div class="guide-tile guide-tile-support"><img src="avatars/头像_华法琳.avif" alt="" loading="lazy">华法琳<span class="guide-face right">→</span></div>
+                <div class="guide-tile"><img src="avatars/头像_水月.avif" alt="" loading="lazy">水月<span class="guide-face right">→</span></div>
+                <div class="guide-tile guide-tile-key"><img src="avatars/头像_安哲拉.avif" alt="" loading="lazy">安哲拉<span class="guide-face down">↓</span></div>
+                <div class="guide-tile guide-tile-key"><img src="avatars/头像_斯卡蒂.avif" alt="" loading="lazy">斯卡蒂<span class="guide-face left">←</span></div>
                 <div class="guide-tile guide-tile-support">聚合治疗<span class="guide-face right">→</span></div>
-                <div class="guide-tile"><img src="avatars/头像_深巡.png" alt="" loading="lazy">深巡<span class="guide-face right">→</span></div>
-                <div class="guide-tile guide-tile-key"><img src="avatars/头像_归溟幽灵鲨.png" alt="" loading="lazy">归溟幽灵鲨<span class="guide-face right">→</span></div>
-                <div class="guide-tile guide-tile-key"><img src="avatars/头像_幽灵鲨.png" alt="" loading="lazy">幽灵鲨<span class="guide-face up">↑</span></div>
+                <div class="guide-tile"><img src="avatars/头像_深巡.avif" alt="" loading="lazy">深巡<span class="guide-face right">→</span></div>
+                <div class="guide-tile guide-tile-key"><img src="avatars/头像_归溟幽灵鲨.avif" alt="" loading="lazy">归溟幽灵鲨<span class="guide-face right">→</span></div>
+                <div class="guide-tile guide-tile-key"><img src="avatars/头像_幽灵鲨.avif" alt="" loading="lazy">幽灵鲨<span class="guide-face up">↑</span></div>
               </div>
               <p>克莱门莎早来可接深巡格，浊心斯卡蒂可接聚合治疗位。阵容缺聚合时，可以换回双吃给辅助腾位置。</p>
               <a href="https://www.bilibili.com/video/BV1MjyLzXEWf/?t=266" target="_blank" rel="noopener noreferrer">04:26 · 环吃站位</a>
@@ -3777,11 +3789,11 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
             <div class="glance-stat" role="listitem"><b>第 6 回合</b><span>凑 1 元升 4 本</span></div>
           </div>
           <div class="glance-ops" aria-label="开局优先找的干员">
-            <span class="op-fig"><img src="avatars/卫戍_Pith.png" alt="" loading="lazy">Pith<small>开局送 · 三阿戈尔拼图</small></span>
-            <span class="op-fig"><img src="avatars/头像_幽灵鲨.png" alt="" loading="lazy">幽灵鲨<small>阻挡＋本家人数</small></span>
-            <span class="op-fig"><img src="avatars/头像_摆渡人.png" alt="" loading="lazy">摆渡人<small>补阻挡</small></span>
-            <span class="op-fig"><img src="avatars/头像_褐果.png" alt="" loading="lazy">褐果<small>治疗</small></span>
-            <span class="op-fig"><img src="avatars/头像_夏栎.png" alt="" loading="lazy">夏栎<small>过渡</small></span>
+            <span class="op-fig"><img src="avatars/卫戍_Pith.avif" alt="" loading="lazy">Pith<small>开局送 · 三阿戈尔拼图</small></span>
+            <span class="op-fig"><img src="avatars/头像_幽灵鲨.avif" alt="" loading="lazy">幽灵鲨<small>阻挡＋本家人数</small></span>
+            <span class="op-fig"><img src="avatars/头像_摆渡人.avif" alt="" loading="lazy">摆渡人<small>补阻挡</small></span>
+            <span class="op-fig"><img src="avatars/头像_褐果.avif" alt="" loading="lazy">褐果<small>治疗</small></span>
+            <span class="op-fig"><img src="avatars/头像_夏栎.avif" alt="" loading="lazy">夏栎<small>过渡</small></span>
           </div>
           <ol class="glance-timeline" aria-label="前六回合默认升本节奏">
             <li class="glance-step"><span class="glance-round">第 1 回合</span><div><strong>买 2 张</strong><p>上 Pith，补阻挡或治疗。</p></div></li>
@@ -3817,11 +3829,11 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
               <div class="guide-lane" role="img" aria-label="示意图：地面敌人从左侧出发，沿路线向右前进；幽灵鲨挡在路线中段的接敌点上；Pith 在路线后方，攻击覆盖幽灵鲨所在的这个点。幽灵鲨和 Pith 都留在场上。">
                 <span class="lane-c1 lane-r1 guide-lane-end"><i aria-hidden="true"></i>地面敌人</span>
                 <span class="lane-c2 lane-r1 guide-lane-line" aria-hidden="true"><svg viewBox="0 0 9 11" aria-hidden="true"><path d="M1.5 1.5 7 5.5 1.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span class="lane-c3 lane-r1 op-fig key"><img src="avatars/头像_幽灵鲨.png" alt="" loading="lazy">幽灵鲨<small>留场阻挡 · 接敌点</small></span>
+                <span class="lane-c3 lane-r1 op-fig key"><img src="avatars/头像_幽灵鲨.avif" alt="" loading="lazy">幽灵鲨<small>留场阻挡 · 接敌点</small></span>
                 <span class="lane-c4 lane-r1 guide-lane-line" aria-hidden="true"><svg viewBox="0 0 9 11" aria-hidden="true"><path d="M1.5 1.5 7 5.5 1.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 <span class="lane-c5 lane-r1 guide-lane-end guide-lane-goal"><i aria-hidden="true"></i>我方防守</span>
                 <span class="lane-c3 lane-r2 guide-lane-drop" aria-hidden="true"></span>
-                <span class="lane-c3 lane-r3 op-fig"><img src="avatars/卫戍_Pith.png" alt="" loading="lazy">Pith<small>留场输出 · 覆盖上方接敌点</small></span>
+                <span class="lane-c3 lane-r3 op-fig"><img src="avatars/卫戍_Pith.avif" alt="" loading="lazy">Pith<small>留场输出 · 覆盖上方接敌点</small></span>
               </div>
               <p>吞噬链结束后，接敌处仍有阻挡，Pith 仍能打到这里。</p>
             </figure>
@@ -3832,7 +3844,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
                 <span class="lane-c2-4 lane-r1 guide-lane-line guide-lane-dash" aria-hidden="true"><svg viewBox="0 0 9 11" aria-hidden="true"><path d="M1.5 1.5 7 5.5 1.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 <span class="lane-c5 lane-r1 guide-lane-end guide-lane-goal"><i aria-hidden="true"></i>我方防守</span>
                 <span class="lane-c3 lane-r2 guide-lane-drop" aria-hidden="true"></span>
-                <span class="lane-c3 lane-r3 op-fig key"><span class="guide-pair" aria-hidden="true"><img src="avatars/卫戍_Pith.png" alt="" loading="lazy"><img src="avatars/头像_安哲拉.png" alt="" loading="lazy"></span>Pith／安哲拉<small>对空 · 覆盖上方航线</small></span>
+                <span class="lane-c3 lane-r3 op-fig key"><span class="guide-pair" aria-hidden="true"><img src="avatars/卫戍_Pith.avif" alt="" loading="lazy"><img src="avatars/头像_安哲拉.avif" alt="" loading="lazy"></span>Pith／安哲拉<small>对空 · 覆盖上方航线</small></span>
                 <span class="lane-c1 lane-r4 guide-lane-end"><i aria-hidden="true"></i>地面敌人</span>
                 <span class="lane-c2 lane-r4 guide-lane-line" aria-hidden="true"><svg viewBox="0 0 9 11" aria-hidden="true"><path d="M1.5 1.5 7 5.5 1.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 <span class="lane-c3 lane-r4 op-fig"><span class="guide-lane-slot" aria-hidden="true"></span>另留阻挡<small>地面挡线不撤</small></span>
@@ -3851,9 +3863,9 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
           <figure class="guide-diagram">
             <figcaption>关底输出交接</figcaption>
             <ol class="guide-feature-flow guide-swap-flow">
-              <li><img src="avatars/头像_克莱门莎.png" alt="" loading="lazy"><strong>克莱门莎接手输出</strong>重排吞噬链，让她能打到 Boss。</li>
-              <li><span class="guide-pair"><img src="avatars/头像_浊心斯卡蒂.png" alt="" loading="lazy"><img src="avatars/头像_归溟幽灵鲨.png" alt="" loading="lazy"></span><strong>补增益与技力</strong>浊心斯卡蒂补覆盖，归溟幽灵鲨补技力。</li>
-              <li><img src="avatars/卫戍_Pith.png" alt="" loading="lazy"><strong>Pith 退出战场</strong>保住换阵后的盟约与阻挡，避免抢元素爆发。</li>
+              <li><img src="avatars/头像_克莱门莎.avif" alt="" loading="lazy"><strong>克莱门莎接手输出</strong>重排吞噬链，让她能打到 Boss。</li>
+              <li><span class="guide-pair"><img src="avatars/头像_浊心斯卡蒂.avif" alt="" loading="lazy"><img src="avatars/头像_归溟幽灵鲨.avif" alt="" loading="lazy"></span><strong>补增益与技力</strong>浊心斯卡蒂补覆盖，归溟幽灵鲨补技力。</li>
+              <li><img src="avatars/卫戍_Pith.avif" alt="" loading="lazy"><strong>Pith 退出战场</strong>保住换阵后的盟约与阻挡，避免抢元素爆发。</li>
             </ol>
           </figure>
           <p>原片选择卖掉 Pith；还不确定撤下后能不能守住时，先移到整备区，保留换回的余地。</p>
@@ -4031,7 +4043,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 
         <figure class="article-figure article-figure-flat">
           <div class="article-strategy-figure">
-            <img loading="lazy" src="avatars/卫戍_昆图斯.png" alt="昆图斯头像">
+            <img loading="lazy" src="avatars/卫戍_昆图斯.avif" alt="昆图斯头像">
             <div><strong>昆图斯滚高本</strong><span>更容易碰到六阶核心</span></div>
             <span class="article-flow-arrow" aria-hidden="true">→</span>
             <div><strong>阿戈尔接战力</strong><span>六本家后再补聚合、助力、坚守</span></div>
@@ -4047,7 +4059,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
               <span class="article-round-badge">第 1 回合</span>
               <div class="article-route-copy">
                 <strong>买两张地面战力，先保正常作战。</strong>
-                <p>优先留意 <span class="article-inline-ops"><span class="article-inline-op"><img loading="lazy" src="avatars/头像_幽灵鲨.png" alt="">幽灵鲨</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_褐果.png" alt="">褐果</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_摆渡人.png" alt="">摆渡人</span></span>。没有就优先碰对子，不为昆图斯空刷。</p>
+                <p>优先留意 <span class="article-inline-ops"><span class="article-inline-op"><img loading="lazy" src="avatars/头像_幽灵鲨.avif" alt="">幽灵鲨</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_褐果.avif" alt="">褐果</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_摆渡人.avif" alt="">摆渡人</span></span>。没有就优先碰对子，不为昆图斯空刷。</p>
               </div>
               <a class="article-route-time" href="https://www.bilibili.com/video/BV1JKsr62ELA/?t=47" target="_blank" rel="noopener noreferrer">00:47 第一回合</a>
             </div>
@@ -4063,7 +4075,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
               <span class="article-round-badge">第 3 回合</span>
               <div class="article-route-copy">
                 <strong>悬赏选一至二资金，道中找坚守／助力。</strong>
-                <p><span class="article-inline-op"><img loading="lazy" src="avatars/头像_罗比菈塔.png" alt="">罗比菈塔</span> 是作者点名的优先找牌。遇到能立即补战力的装备可先冻结；没有合适牌就继续碰对子。</p>
+                <p><span class="article-inline-op"><img loading="lazy" src="avatars/头像_罗比菈塔.avif" alt="">罗比菈塔</span> 是作者点名的优先找牌。遇到能立即补战力的装备可先冻结；没有合适牌就继续碰对子。</p>
               </div>
               <a class="article-route-time" href="https://www.bilibili.com/video/BV1JKsr62ELA/?t=75" target="_blank" rel="noopener noreferrer">01:15 第三回合</a>
             </div>
@@ -4095,7 +4107,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
               <span class="article-round-badge">第 7 回合</span>
               <div class="article-route-copy">
                 <strong>发力期：集中刷新深海队与阿戈尔。</strong>
-                <p>作者的目标是六阿戈尔加两名治疗或功能外援。此时出现 <span class="article-inline-op"><img loading="lazy" src="avatars/头像_深巡.png" alt="">深巡</span> 配 <span class="article-inline-op"><img loading="lazy" src="avatars/头像_罗比菈塔.png" alt="">罗比菈塔</span>，可先走双坚守双助力；出现 <span class="article-inline-op"><img loading="lazy" src="avatars/头像_帕拉斯.png" alt="">帕拉斯</span>，则可切三助力双坚守。</p>
+                <p>作者的目标是六阿戈尔加两名治疗或功能外援。此时出现 <span class="article-inline-op"><img loading="lazy" src="avatars/头像_深巡.avif" alt="">深巡</span> 配 <span class="article-inline-op"><img loading="lazy" src="avatars/头像_罗比菈塔.avif" alt="">罗比菈塔</span>，可先走双坚守双助力；出现 <span class="article-inline-op"><img loading="lazy" src="avatars/头像_帕拉斯.avif" alt="">帕拉斯</span>，则可切三助力双坚守。</p>
               </div>
               <a class="article-route-time" href="https://www.bilibili.com/video/BV1JKsr62ELA/?t=139" target="_blank" rel="noopener noreferrer">02:19 第七回合</a>
             </div>
@@ -4176,21 +4188,21 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
               <span class="article-round-badge">前期</span>
               <div class="article-route-copy">
                 <strong>先认低费守线牌。</strong>
-                <p><span class="article-inline-ops"><span class="article-inline-op"><img loading="lazy" src="avatars/头像_幽灵鲨.png" alt="">幽灵鲨</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_褐果.png" alt="">褐果</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_摆渡人.png" alt="">摆渡人</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_罗比菈塔.png" alt="">罗比菈塔</span></span> 主要解决第 1–4 回合的阻挡、治疗与坚守／助力。它们不是终局核心。</p>
+                <p><span class="article-inline-ops"><span class="article-inline-op"><img loading="lazy" src="avatars/头像_幽灵鲨.avif" alt="">幽灵鲨</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_褐果.avif" alt="">褐果</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_摆渡人.avif" alt="">摆渡人</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_罗比菈塔.avif" alt="">罗比菈塔</span></span> 主要解决第 1–4 回合的阻挡、治疗与坚守／助力。它们不是终局核心。</p>
               </div>
             </div>
             <div class="article-route-row">
               <span class="article-round-badge">中期</span>
               <div class="article-route-copy">
                 <strong>第 7 回合以后找能接体系的人。</strong>
-                <p><span class="article-inline-ops"><span class="article-inline-op"><img loading="lazy" src="avatars/头像_深巡.png" alt="">深巡</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_帕拉斯.png" alt="">帕拉斯</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_水月.png" alt="">水月</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_华法琳.png" alt="">华法琳</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_浊心斯卡蒂.png" alt="">浊心斯卡蒂</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_夜莺.png" alt="">夜莺</span></span> 分别对应坚守、助力、灵巧、聚合与功能补位。</p>
+                <p><span class="article-inline-ops"><span class="article-inline-op"><img loading="lazy" src="avatars/头像_深巡.avif" alt="">深巡</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_帕拉斯.avif" alt="">帕拉斯</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_水月.avif" alt="">水月</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_华法琳.avif" alt="">华法琳</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_浊心斯卡蒂.avif" alt="">浊心斯卡蒂</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_夜莺.avif" alt="">夜莺</span></span> 分别对应坚守、助力、灵巧、聚合与功能补位。</p>
               </div>
             </div>
             <div class="article-route-row">
               <span class="article-round-badge">后期</span>
               <div class="article-route-copy">
                 <strong>六阶牌只围绕两件事：撑住和杀掉。</strong>
-                <p><span class="article-inline-ops"><span class="article-inline-op"><img loading="lazy" src="avatars/卫戍_克莱门莎.png" alt="">克莱门莎</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_乌尔比安.png" alt="">乌尔比安</span><span class="article-inline-op"><img loading="lazy" src="avatars/卫戍_歌蕾蒂娅.png" alt="">歌蕾蒂娅</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_归溟幽灵鲨.png" alt="">归溟幽灵鲨</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_魔王.png" alt="">魔王</span></span>。乌尔比安与魔王在课件里承担道中兜底，克莱门莎则负责关底输出。</p>
+                <p><span class="article-inline-ops"><span class="article-inline-op"><img loading="lazy" src="avatars/卫戍_克莱门莎.avif" alt="">克莱门莎</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_乌尔比安.avif" alt="">乌尔比安</span><span class="article-inline-op"><img loading="lazy" src="avatars/卫戍_歌蕾蒂娅.avif" alt="">歌蕾蒂娅</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_归溟幽灵鲨.avif" alt="">归溟幽灵鲨</span><span class="article-inline-op"><img loading="lazy" src="avatars/头像_魔王.avif" alt="">魔王</span></span>。乌尔比安与魔王在课件里承担道中兜底，克莱门莎则负责关底输出。</p>
               </div>
             </div>
           </div>
@@ -8659,7 +8671,7 @@ Protocol.applyTraits(OP_TRAIT, OP_TRIGGER);
 
 // ===== 头像与区分度辅助 =====
 function avatarUrl(name) {
-  return 'avatars/' + encodeURIComponent('头像_' + name + '.png');
+  return portraitAssetUrl('avatars', '头像_' + name + '.png');
 }
 function avatarHtml(name, cls) {
   cls = cls || 'avatar-sm';
@@ -8712,7 +8724,7 @@ function opClass(name) {
   return EXTRA_DATA.classes[name] || '';
 }
 function enemyAvatarUrl(avatar) {
-  return 'enemy-icons/' + encodeURIComponent(avatar);
+  return portraitAssetUrl('enemy-icons', avatar);
 }
 
 // Build covenant multi-select options
@@ -10789,7 +10801,7 @@ function guideOpAvatarFail(img) {
   const n = img.dataset.name || '';
   if (img.dataset.alt !== '1') {
     img.dataset.alt = '1';
-    img.src = 'avatars/' + encodeURIComponent('卫戍_' + n.replace(/[“”"]/g, '') + '.png');
+    img.src = strategyAvatarSrc(n);
     return;
   }
   const s = document.createElement('span');
@@ -11015,7 +11027,7 @@ function libAvatarFail(img) {
   const n = img.dataset.name || '';
   if (img.dataset.alt !== '1') {
     img.dataset.alt = '1';
-    img.src = 'avatars/' + encodeURIComponent('卫戍_' + n.replace(/[“”"]/g, '') + '.png');
+    img.src = strategyAvatarSrc(n);
     return;
   }
   const s = document.createElement('span');
@@ -11029,7 +11041,7 @@ function libOpImg(name) {
 }
 // 攻略卡片 / 详情头图：策略发起人优先用 卫戍_ 头像，失败回退干员头像，再失败显示首字
 function strategyAvatarSrc(name) {
-  return 'avatars/' + encodeURIComponent('卫戍_' + String(name || '').replace(/[“”"]/g, '') + '.png');
+  return portraitAssetUrl('avatars', '卫戍_' + String(name || '').replace(/[“”"]/g, '') + '.png');
 }
 function guideAvaFail(img) {
   const name = img.dataset.name || '';
@@ -11498,7 +11510,7 @@ function leaderAbilities(title, abilities) {
 const ENEMY_GRADE_ROWS = [['hp', '生命值'], ['spd', '移动速度'], ['atk', '攻击力'], ['aspd', '攻击速度'], ['def', '防御力'], ['eres', '元素抗性'], ['res', '法术抗性'], ['dres', '损伤抵抗']];
 const ENEMY_BY_NAME = {};
 ENEMY_DATA.forEach(e => { ENEMY_BY_NAME[e.n] = e; });
-function mutationIconUrl(icon) { return 'mutation-icons/' + encodeURIComponent(icon); }
+function mutationIconUrl(icon) { return portraitAssetUrl('mutation-icons', icon); }
 function enemyMiniHtml(name) {
   const e = ENEMY_BY_NAME[name];
   const img = e && e.icon ? `<img src="${enemyAvatarUrl(e.icon)}" alt="${name}" loading="lazy" onerror="this.style.opacity=0">` : '';
@@ -11703,8 +11715,7 @@ function enemyDetailHtml(key) {
 function strategyAvatarHtml(sponsor, cls) {
   cls = cls || 'strategy-card-avatar';
   // 绿色主题头像：PRTS wiki 卫戍协议·盟约_策略发起人_<干员名>.png（文件名去除引号字符）
-  const fname = '卫戍_' + sponsor.replace(/[“”"]/g, '') + '.png';
-  return `<img class="${cls}" src="avatars/${encodeURIComponent(fname)}" alt="${sponsor}" loading="lazy" onerror="this.onerror=null;this.src='avatars/${encodeURIComponent('头像_策略发起人.png')}'">`;
+  return `<img class="${cls}" src="${strategyAvatarSrc(sponsor)}" alt="${sponsor}" loading="lazy" onerror="this.onerror=null;this.src='${avatarUrl('策略发起人')}'">`;
 }
 // 策略专属阵营：效果文本中以 <阵营> 或 【阵营】 标注的盟约
 function strategyCovs(s) {

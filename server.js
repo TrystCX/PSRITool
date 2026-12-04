@@ -16,6 +16,7 @@ const server = http.createServer((req, res) => {
     const types = {
       '.html': 'text/html; charset=utf-8',
       '.png': 'image/png',
+      '.avif': 'image/avif',
       '.webp': 'image/webp',
       '.svg': 'image/svg+xml',
       '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',

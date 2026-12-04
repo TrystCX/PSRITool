@@ -6793,7 +6793,9 @@ const TacticalMaps = (() => {
 
   function unitPortrait(unit) {
     const { cx, cy, size, imageSize, ground, overlay } = portraitGeometry(unit.facing);
-    const url = unit.operator === 'Pith' ? 'avatars/卫戍_Pith.png' : avatarUrl(unit.operator);
+    const url = unit.operator === 'Pith'
+      ? (typeof strategyAvatarSrc === 'function' ? strategyAvatarSrc(unit.operator) : 'avatars/卫戍_Pith.png')
+      : avatarUrl(unit.operator);
     return `<svg class="map-unit-ground" viewBox="0 0 96 96" aria-hidden="true">${ground}</svg>
     <span class="map-unit-portrait" style="left:${cx / 96 * 100}%;top:${cy / 96 * 100}%;width:${size / 96 * 100}%;--portrait-image:${imageSize / size * 100}%">
       <span class="map-unit-initial">${text(unit.operator.slice(0, 1))}</span>

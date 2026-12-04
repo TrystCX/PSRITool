@@ -1,0 +1,1 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M40 32h48l-5 7v65l-12 8V55H59v57l-14-8V39Z"/><path id="side" d="M18 18 37 32 33 36.5ZM36 39l5 8v55l-5-9-18 14 15-19-12-22 15-15Z"/><use href="#side" transform="translate(128) scale(-1 1)"/></svg>
