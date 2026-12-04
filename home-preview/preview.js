@@ -17,18 +17,18 @@
   const aegirTarget = 'articles/aegir-positioning';
   const featuredMap = 'palace-module';
   const mapLinks = TacticalMaps.editorMaps().filter(({ id }) => !['formula', 'desert-tutorial', featuredMap].includes(id));
-  const palaceArt = `<svg class="hp-palace-art" viewBox="0 0 380 196" aria-hidden="true" focusable="false">
+  const showcases = [{ id: featuredMap, name: TacticalMaps.name(TacticalMaps.byId(featuredMap)) }, ...mapLinks,
+    { id: 'desert-platform', name: 'PITH · 荒漠长廊', planId: 'pith-73', shortName: 'PITH' }]
+    .map(({ id, name, planId, shortName }) => {
+      const plan = TacticalMaps.featuredDeployment(id, planId);
+      return plan && { ...plan, name, shortName: shortName || name, target: `${aegirTarget}/${id}/${plan.squad}/${plan.id}` };
+    }).filter(Boolean);
+  const showcaseFrame = `<svg viewBox="0 0 380 196" aria-hidden="true" focusable="false">
     <path fill="#294340" d="M0 0h380v196H0z"/>
     <path d="M20 147 174 13m-154 161L205 13M31 196 258 13m-192 183L305 13M116 196 350 13M166 196 380 25M217 196 380 66M268 196 380 107" stroke="#678578" opacity=".45"/>
     <path d="M28 56V27h23m281 0h21v29M28 147v24h23m281 0h21v-24" fill="none" stroke="#b9cab8"/>
-    <g transform="matrix(.93 -.18 .46 .72 29 86)" stroke="#b7c9b9" stroke-width=".8">
-      ${TacticalMaps.editorTerrain(featuredMap, 'normal').flatMap((tiles, rowIndex) => [...tiles].map((tile, colIndex) => {
-        const fills = { '#':'#203a35', g:'#a3ad98', r:'#ded8b7', u:'#a6cfb8', f:'#657e70', H:'#f0e7ca', B:'#8ec9bc', R:'#c09279' };
-        return `<rect x="${colIndex * 32}" y="${rowIndex * 32}" width="32" height="32" fill="${fills[tile]}"/>`;
-      })).join('')}
-      <path d="M176 104l8 8-8 8-8-8zm0-64 8 8-8 8-8-8z" fill="#294340" stroke="#f9f1d8" stroke-width="1.4"/>
-    </g>
   </svg>`;
+  const showcaseControl = (action, label, path) => `<button type="button" data-showcase="${action}" aria-label="${label}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="${path}"/></svg></button>`;
   const aegirArt = `<svg class="hp-aegir-art" viewBox="0 0 720 480" aria-hidden="true" focusable="false">
     <path d="M174 54h372l90 82v224l-82 66H166l-82-66V136Z" fill="#172c2a" stroke="#476e62"/>
     <path d="M86 303Q200 178 337 270T636 225M86 326Q200 201 337 293T636 248M86 349Q200 224 337 316T636 271M106 370Q212 254 351 343T616 303M152 393Q251 292 381 368T580 344" stroke="#426f65" fill="none"/>
@@ -44,7 +44,7 @@
     <path d="M92 174v-34h34m468 0h34v34M92 323v34h34m468 0h34v-34M167 54h43m302 0h43m-388 372h43m302 0h43" fill="none" stroke="#89b2a1" stroke-width="2"/>
   </svg>`;
   const pictures = [
-    ['网站总览', 'terrain', '<h1 id="hp-title" tabindex="-1">卫戍协议规程<em>数据库</em></h1><p>《明日方舟》卫戍协议「规程」玩法资料站。<br>查盟约、看站位，准备下一局。</p>', [['articles','浏览专栏文章'], ['covenant','盟约一览']]],
+    ['网站总览', 'terrain', '<h1 id="hp-title" tabindex="-1">卫戍协议·规程<em>数据库</em></h1><p>《明日方舟》卫戍协议「规程」玩法资料站。<br>查盟约、看站位，准备下一局。</p>', [['articles','浏览专栏文章'], ['covenant','盟约一览']]],
     ['干员查询', 'filter', '<h2>按盟约<br>查干员</h2><p>按盟约、技能类型和触发效果筛选。应用本局 Ban 位后，可用干员数会随之更新。</p>', [['op-query','进入干员查询'], ['setup','配置本局']]],
     ['完整资料库', 'archive', '<h2>完整资料库</h2><p>查干员、装备、机变阶段和地图，也可直接查看敌人悬赏。</p>', [['all','浏览档案库'], ['bounty','敌人悬赏']]],
     ['森空岛精选攻略', 'folios', '<h2>森空岛<br>精选攻略</h2><p>集中浏览已整理的社区攻略。按盟约、代理人或干员筛选，查看阵容与各回合打法。</p>', [['guide','查找对局方案']]],
@@ -71,8 +71,19 @@
       <div class="hp-wrap hp-directory-wrap">
         <div class="hp-directory-main">
           <div class="hp-section-head"><h2 id="hp-index-title">功能索引</h2><p>读专题、找对局方案，或核对本局信息。</p></div>
-          ${link(`${aegirTarget}/${featuredMap}`, '<span><strong>阿戈尔站位一图流</strong><small>按地图、分队和战斗阶段查看部署。右侧为金殿·优化模块示意。</small><span class="hp-read">查看金殿 · 优化模块 <span aria-hidden="true">→</span></span></span>' + palaceArt, 'hp-feature')}
-          <nav class="hp-map-links" aria-label="其他站位地图">${mapLinks.map(({id, name}) => link(`${aegirTarget}/${id}`, name)).join('')}</nav>
+          <div class="hp-feature">
+            <div class="hp-feature-copy"><strong>阿戈尔站位一图流</strong><small>按地图、分队和战斗阶段查看部署。</small>
+              ${link(showcases[0].target, `<span data-showcase-label>查看${showcases[0].name}</span> <span aria-hidden="true">→</span>`, 'hp-read')}
+              <div class="hp-showcase-controls" role="group" aria-label="切换站位图">
+                ${showcaseControl('prev', '上一张站位图', 'm12 5-5 5 5 5')}
+                <span class="hp-showcase-count">1 / ${showcases.length}</span>
+                ${showcaseControl('next', '下一张站位图', 'm8 5 5 5-5 5')}
+                ${showcaseControl('pause', '暂停自动轮换', 'M7 5v10m6-10v10')}
+              </div>
+            </div>
+            <div class="hp-showcase-art" aria-hidden="true">${showcaseFrame}<div class="hp-showcase-board">${showcases[0].board()}</div></div>
+          </div>
+          <nav class="hp-map-links" aria-label="其他站位地图">${showcases.slice(1).map(({ target, shortName }) => link(target, shortName)).join('')}</nav>
           <div class="hp-shelves">
             <section><h3>实战与社区</h3>${row('guide','森空岛攻略','找具体对局方案、成型阵容和各回合打法。')}${row('enemy','敌人查询','查全部敌人，本局分组优先。')}${row('bounty','敌人悬赏','按阶段查看敌人和悬赏信息。')}${row('articles','专栏文章','浏览站位、机制和阵容专题。')}</section>
             <section><h3>盟约与干员</h3>${row('covenant','盟约一览','查效果、激活条件与关联干员。')}${row('op-query','干员查询','按盟约、技能与触发效果筛选。')}${row('strategy','策略查询','查代理人及泛用型、盟约型策略。')}${row('setup','配置本局','打开局内信息，设置 Ban 位和敌人分组。')}</section>
@@ -90,9 +101,9 @@
   const brand = document.createElement('button');
   brand.className = 'hp-brand';
   brand.type = 'button';
-  brand.setAttribute('aria-label', '卫戍协议规程数据库，返回首页');
-  brand.innerHTML = mark + '<span>卫戍协议规程<small>数据库</small></span>';
+  brand.innerHTML = mark + '<span>卫戍协议·规程<small>数据库</small></span>';
   const drawerHome = brand.cloneNode(true);
+  brand.id = 'mobile-menu-open';
   drawerHome.classList.add('hp-drawer-home');
   drawerHome.querySelector('span').textContent = '卫戍协议·规程';
   drawerHome.setAttribute('aria-label', '卫戍协议·规程，返回首页');
@@ -172,6 +183,20 @@
     schedule();
   }
 
+  function syncBrand() {
+    const mobile = mobileLayout.matches;
+    brand.setAttribute('aria-label', `卫戍协议·规程数据库，${mobile ? '打开导航' : '返回首页'}`);
+    if (mobile) {
+      brand.setAttribute('aria-controls', 'mobile-nav');
+      brand.setAttribute('aria-expanded', String(_overlayStates.nav.open));
+    } else {
+      brand.removeAttribute('aria-controls');
+      brand.removeAttribute('aria-expanded');
+    }
+    if (!mobile && !home.hidden) brand.setAttribute('aria-current', 'page');
+    else brand.removeAttribute('aria-current');
+  }
+
   function setSurface(surface, focus = false) {
     const isHome = surface === true;
     const isAbout = surface === 'about' && !!about;
@@ -191,8 +216,7 @@
       if (isAbout) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     });
-    if (isHome) brand.setAttribute('aria-current', 'page');
-    else brand.removeAttribute('aria-current');
+    syncBrand();
     if (isHome) {
       document.querySelector('.tab.active')?.removeAttribute('aria-current');
       drawerHome.setAttribute('aria-current', 'page');
@@ -233,6 +257,7 @@
   const mapButtons = () => [...document.querySelectorAll('#aegir-map [data-map-choice]')];
   let restoring = false;
   let routeQueued = false;
+  let routedPlan = '';
 
   function workspaceRoute() {
     const tab = currentTab();
@@ -241,7 +266,9 @@
     if (tab === 'guide' && selType === 'guide') return [tab, selKey];
     if (tab === 'articles' && selType === 'article') {
       const map = `articles/${selKey}` === aegirTarget && mapButtons().slice(1).find(button => button.getAttribute('aria-pressed') === 'true');
-      return map ? [tab, selKey, map.dataset.mapChoice] : [tab, selKey];
+      if (!map) return [tab, selKey];
+      const squad = document.querySelector('#aegir-squad [aria-pressed="true"]')?.dataset.mapSquad;
+      return routedPlan ? [tab, selKey, map.dataset.mapChoice, squad, routedPlan] : [tab, selKey, map.dataset.mapChoice];
     }
     return [tab];
   }
@@ -263,17 +290,18 @@
       return;
     }
     setSurface(false);
-    showTarget(target.split('/'));
+    const landed = showTarget(target.split('/'));
     queueWorkspaceRoute();
     if (target.startsWith('articles/')) {
-      document.getElementById(selKey)?.querySelector('h2')?.focus({ preventScroll: true });
+      if (!landed) document.getElementById(selKey)?.querySelector('h2')?.focus({ preventScroll: true });
       return;
     }
     scroller.tabIndex = -1;
     scroller.focus({ preventScroll: true });
   }
 
-  function showTarget([tab, sub, map], reset = false) {
+  function showTarget([tab, sub, map, squad, plan], reset = false) {
+    routedPlan = '';
     if (currentTab() !== tab) switchTab(tab, 'reset', { skipDefaultArticle: reset || !!sub });
     if (tab === 'all') {
       const group = Object.hasOwn(ARCH_PANELS, sub) ? sub : 'op';
@@ -286,6 +314,27 @@
         const buttons = mapButtons();
         const button = buttons.find(item => item.dataset.mapChoice === map) || buttons[0];
         if (button?.getAttribute('aria-pressed') !== 'true') button?.click();
+        const article = document.getElementById(sub);
+        const squadButtons = [...article.querySelectorAll('[data-map-squad]')];
+        const squadButton = squadButtons.find(item => item.dataset.mapSquad === squad);
+        if (squadButton && button?.dataset.mapChoice === map) {
+          if (squadButton.getAttribute('aria-pressed') !== 'true') squadButton.click();
+          const card = [...article.querySelectorAll('#aegir-results [data-plan-id]')].find(item => item.dataset.planId === plan);
+          if (card) {
+            routedPlan = plan;
+            requestAnimationFrame(() => {
+              if (!card.isConnected || article.hidden || routedPlan !== plan) return;
+              const panel = document.getElementById('dp-body');
+              const filters = article.querySelector('.map-filters');
+              const stickyHeight = filters.offsetHeight + parseFloat(getComputedStyle(filters).top) + parseFloat(getComputedStyle(panel).paddingTop);
+              panel.scrollTop += card.getBoundingClientRect().top - panel.getBoundingClientRect().top - stickyHeight - 12;
+              const title = card.querySelector('h5');
+              title.tabIndex = -1;
+              title.focus({ preventScroll: true });
+            });
+            return true;
+          }
+        }
       }
       return;
     }
@@ -347,14 +396,109 @@
     }
   }
 
+  function setupShowcase() {
+    const card = home.querySelector('.hp-feature');
+    const button = card.querySelector('.hp-read');
+    const label = button.querySelector('[data-showcase-label]');
+    const board = card.querySelector('.hp-showcase-board');
+    const artwork = card.querySelector('.hp-showcase-art');
+    const count = card.querySelector('.hp-showcase-count');
+    const pause = card.querySelector('[data-showcase="pause"]');
+    let current = 0;
+    let inView = false;
+    let hovering = false;
+    let paused = false;
+    let timer;
+    let touch;
+    let suppressUntil = 0;
+
+    function scheduleShowcase() {
+      clearTimeout(timer);
+      if (!inView || home.hidden || document.hidden || paused || motion.matches || hovering || card.contains(document.activeElement)) return;
+      timer = setTimeout(() => selectShowcase(current + 1), 5500);
+    }
+
+    function selectShowcase(next) {
+      current = (next + showcases.length) % showcases.length;
+      const { target, name, title, board: renderBoard } = showcases[current];
+      button.dataset.hpTarget = target;
+      label.textContent = `查看${name}`;
+      button.setAttribute('aria-label', `${label.textContent} · ${title}`);
+      count.textContent = `${current + 1} / ${showcases.length}`;
+      board.innerHTML = renderBoard();
+      if (!motion.matches) board.animate([{ opacity:.3 }, { opacity:1 }], { duration:240 });
+      scheduleShowcase();
+    }
+
+    card.addEventListener('click', event => {
+      const action = event.target.closest('[data-showcase]')?.dataset.showcase;
+      if (action === 'prev' || action === 'next') selectShowcase(current + (action === 'next' ? 1 : -1));
+      if (action === 'pause') {
+        paused = !paused;
+        pause.setAttribute('aria-label', paused ? '继续自动轮换' : '暂停自动轮换');
+        pause.querySelector('path').setAttribute('d', paused ? 'm7 5 8 5-8 5Z' : 'M7 5v10m6-10v10');
+        scheduleShowcase();
+      }
+      if (!action && performance.now() < suppressUntil) event.stopPropagation();
+    });
+    card.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') { hovering = true; scheduleShowcase(); }
+    });
+    card.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse') { hovering = false; scheduleShowcase(); }
+    });
+    card.addEventListener('focusin', scheduleShowcase);
+    card.addEventListener('focusout', () => queueMicrotask(scheduleShowcase));
+    card.addEventListener('touchstart', event => {
+      touch = null;
+      if (event.touches.length !== 1) return;
+      const { clientX, clientY } = event.touches[0];
+      const { left, right, top, bottom } = artwork.getBoundingClientRect();
+      if (clientX >= left && clientX <= right && clientY >= top && clientY <= bottom) touch = { clientX, clientY };
+    }, { passive: true });
+    card.addEventListener('touchend', event => {
+      if (!touch) return;
+      const dx = event.changedTouches[0].clientX - touch.clientX;
+      const dy = event.changedTouches[0].clientY - touch.clientY;
+      touch = null;
+      if (!event.touches.length && Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+        event.stopPropagation();
+        suppressUntil = performance.now() + 400;
+        selectShowcase(current + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+    card.addEventListener('touchcancel', () => { touch = null; }, { passive: true });
+    document.addEventListener('visibilitychange', scheduleShowcase);
+    function syncShowcaseMotion() {
+      pause.hidden = motion.matches;
+      scheduleShowcase();
+    }
+    motion.addEventListener('change', syncShowcaseMotion);
+    syncShowcaseMotion();
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .45;
+      scheduleShowcase();
+    }, { root: home, threshold: .45 }).observe(card);
+  }
+
   function setupEvents() {
-    for (const button of [brand, drawerHome]) button.addEventListener('click', () => navigate(true, true));
+    brand.addEventListener('click', () => {
+      if (!mobileLayout.matches) return navigate(true, true);
+      brand.focus({ preventScroll: true });
+      syncMobileNav();
+      setMobileNav(true);
+    });
+    drawerHome.addEventListener('click', () => navigate(true, true));
+    mobileLayout.addEventListener('change', syncBrand);
     document.addEventListener('click', event => {
       const button = event.target.closest('.tab[data-tab]');
       if (button && (!home.hidden || (about && !about.hidden))) setSurface(false);
     }, true);
     document.addEventListener('click', event => {
-      if (event.target.closest('#aegir-map [data-map-choice]')) queueWorkspaceRoute();
+      if (event.target.closest('#aegir-map [data-map-choice], #aegir-squad [data-map-squad]')) {
+        routedPlan = '';
+        queueWorkspaceRoute();
+      }
     });
     document.addEventListener('keydown', event => {
       if ((!home.hidden || (about && !about.hidden)) && ['q','e','a','d'].includes(event.key.toLowerCase()) && !_topOverlay() && !event.target.closest?.('input,textarea,select,[contenteditable]')) {
@@ -378,42 +522,84 @@
     new MutationObserver(schedule).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
     stage.addEventListener('dragstart', event => event.preventDefault());
-    const touchDistance = 38;
-    const isTouchSwipe = (dx, dy) => Math.abs(dx) >= touchDistance && Math.abs(dx) > Math.abs(dy) * 1.4;
-    window.addEventListener('touchstart', event => {
-      if (event.touches.length !== 1) {
-        if (!touchSwipe) return;
-        touchSwipe = null;
-        schedule();
+    const drawDrag = dx => {
+      if (!neutral || motion.matches) return 0;
+      clearSlideMotion();
+      const width = stage.clientWidth;
+      const drag = Math.max(-width, Math.min(width, dx));
+      const direction = drag > 0 ? -1 : 1;
+      const next = slides[wrapSlide(index + direction)];
+      next.classList.add('hp-sliding');
+      slides[index].style.transform = offset(drag);
+      next.style.transform = offset(drag + direction * width);
+      return drag;
+    };
+    const settleDrag = (drag, direction = 0) => {
+      if (direction && !home.hidden) {
+        suppressClick = performance.now() + 300;
+        showSlide(index + direction, true, Math.sign(drag) === -direction ? drag : 0);
         return;
       }
-      if (!banner.contains(event.target) || event.target.closest('.hp-under')) return;
+      if (drag) {
+        clearSlideMotion();
+        const side = drag > 0 ? -1 : 1;
+        moveSlides(slides[index], slides[wrapSlide(index + side)], drag, 0, stage.clientWidth, side);
+      }
+      schedule();
+    };
+    const cancelTouch = () => {
+      if (!touchSwipe) return;
+      const { drag } = touchSwipe;
+      touchSwipe = null;
+      settleDrag(drag);
+    };
+    const touchOptions = { passive: true, capture: true };
+    window.addEventListener('touchstart', event => {
+      if (event.touches.length !== 1) {
+        cancelTouch();
+        return;
+      }
+      if (!stage.contains(event.target)) return;
       const touch = event.touches[0];
-      touchSwipe = { id: touch.identifier, x: touch.clientX, y: touch.clientY, maxY: 0, interrupted: false };
+      suppressClick = 0;
+      touchSwipe = { id: touch.identifier, x: touch.clientX, y: touch.clientY, maxY: 0, drag: 0, direction: 0 };
       schedule();
-    }, { passive: true });
-    banner.addEventListener('touchmove', event => {
-      const touch = event.changedTouches[0];
-      if (touchSwipe?.id === touch.identifier) touchSwipe.maxY = Math.max(touchSwipe.maxY, Math.abs(touch.clientY - touchSwipe.y));
-    }, { passive: true });
-    banner.addEventListener('touchend', event => {
-      const touch = event.changedTouches[0];
-      if (touchSwipe?.id !== touch.identifier) return;
-      const { x, y, maxY, interrupted } = touchSwipe;
+    }, touchOptions);
+    const trackTouch = event => {
+      if (!touchSwipe) return;
+      const touch = Array.from(event.changedTouches).find(point => point.identifier === touchSwipe.id);
+      if (!touch) return;
+      const dx = touch.clientX - touchSwipe.x;
+      const dy = Math.abs(touch.clientY - touchSwipe.y);
+      touchSwipe.maxY = Math.max(touchSwipe.maxY, dy);
+      if (dy >= 32 && dy >= Math.abs(dx)) {
+        cancelTouch();
+        return;
+      }
+      const horizontal = Math.abs(dx) > touchSwipe.maxY * 1.4;
+      touchSwipe.direction = horizontal && Math.abs(dx) >= 38 ? -Math.sign(dx) : 0;
+      if (event.type === 'touchend') {
+        const { drag, direction } = touchSwipe;
+        touchSwipe = null;
+        settleDrag(drag, direction);
+      } else if (horizontal && Math.abs(dx) >= 8) {
+        touchSwipe.drag = drawDrag(dx);
+      }
+    };
+    window.addEventListener('touchmove', trackTouch, touchOptions);
+    window.addEventListener('touchend', trackTouch, touchOptions);
+    window.addEventListener('touchcancel', event => {
+      if (!touchSwipe) return;
+      if (event.touches.length || touchSwipe.maxY > 32) {
+        cancelTouch();
+        return;
+      }
+      const { drag, direction } = touchSwipe;
       touchSwipe = null;
-      const dx = touch.clientX - x;
-      const dy = Math.max(maxY, Math.abs(touch.clientY - y));
-      if (interrupted && !home.hidden && dy <= 32 && isTouchSwipe(dx, dy)) {
-        suppressClick = performance.now() + 300;
-        showSlide(index + (dx < 0 ? 1 : -1), true);
-      } else schedule();
-    }, { passive: true });
-    banner.addEventListener('touchcancel', () => {
-      touchSwipe = null;
-      schedule();
-    }, { passive: true });
+      settleDrag(drag, direction);
+    }, touchOptions);
     banner.addEventListener('pointerdown', event => {
-      if (!event.isPrimary || event.button !== 0 || event.target.closest('.hp-under')) return;
+      if (event.pointerType === 'touch' || !event.isPrimary || event.button !== 0 || event.target.closest('.hp-under')) return;
       suppressClick = 0;
       pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, drag:0 };
       schedule();
@@ -428,16 +614,7 @@
         stage.setPointerCapture(event.pointerId);
         stage.classList.add('hp-dragging');
       }
-      if (motion.matches) return;
-      clearSlideMotion();
-      const width = stage.clientWidth;
-      const drag = Math.max(-width, Math.min(width, dx));
-      const direction = drag > 0 ? -1 : 1;
-      pointer.drag = drag;
-      const next = slides[wrapSlide(index + direction)];
-      next.classList.add('hp-sliding');
-      slides[index].style.transform = offset(drag);
-      next.style.transform = offset(drag + direction * width);
+      pointer.drag = drawDrag(dx);
     });
     const finish = event => {
       if (pointer?.id !== event.pointerId) return;
@@ -447,20 +624,8 @@
       pointer = null;
       stage.classList.remove('hp-dragging');
       if (horizontal) suppressClick = performance.now() + 300;
-      const touch = event.pointerType === 'touch';
-      if (event.type === 'pointercancel' && touch && touchSwipe) touchSwipe.interrupted = true;
-      const swipe = touch ? isTouchSwipe(dx, dy) : Math.abs(dx) >= 54 && (horizontal || Math.abs(dx) > Math.abs(dy) * 1.15);
-      if (event.type === 'pointerup' && swipe) {
-        suppressClick = performance.now() + 300;
-        showSlide(index + (dx < 0 ? 1 : -1), true, drag);
-      } else {
-        if (drag) {
-          clearSlideMotion();
-          const direction = drag > 0 ? -1 : 1;
-          moveSlides(slides[index], slides[wrapSlide(index + direction)], drag, 0, stage.clientWidth, direction);
-        }
-        schedule();
-      }
+      const swipe = event.type === 'pointerup' && Math.abs(dx) >= 54 && (horizontal || Math.abs(dx) > Math.abs(dy) * 1.15);
+      settleDrag(drag, swipe ? -Math.sign(dx) : 0);
     };
     window.addEventListener('pointerup', finish);
     window.addEventListener('pointercancel', finish);
@@ -475,6 +640,13 @@
   function setupAbout() {
     const sources = window.ABOUT_SOURCES;
     const escape = text => String(text).replace(/[&<>"']/g, character => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[character]));
+    function renderSourceTitle(entry) {
+      const label = escape(entry.label);
+      if (!entry.url) return label;
+      const { hostname } = new URL(entry.url);
+      const site = sources.link_sites[hostname] || hostname;
+      return `<a href="${escape(entry.url)}" target="_blank" rel="noopener noreferrer">${label}<span class="hp-source-external">（${escape(site)}）</span></a>`;
+    }
     about = document.createElement('main');
     about.id = 'hp-about';
     about.className = 'hp-about';
@@ -484,17 +656,15 @@
     about.innerHTML = `<article class="hp-about-body"><div class="hp-about-head"><h1 id="hp-about-title">关于与资料来源</h1></div>
         ${sources ? `<section class="hp-about-authors" aria-labelledby="hp-authors-title"><h2 id="hp-authors-title">网站作者</h2><p class="hp-about-author-names">${escape(sources.authors)}</p><p class="hp-about-assisting">辅助作者：${escape(sources.assisting_authors)}</p></section>
         <p class="hp-about-intro">${escape(sources.introduction)}</p>
-        <p class="hp-about-date">本说明核对日期：${escape(sources.checked_on)} · 以本地留档为依据</p>
-        <div class="hp-source-groups">${sources.groups.map(group => `<section class="hp-source-group" aria-labelledby="hp-source-${escape(group.id)}"><h2 id="hp-source-${escape(group.id)}">${escape(group.title)}</h2><div class="hp-source-content"><p class="hp-source-scope">${escape(group.scope)}</p><ul>${group.entries.map(entry => `<li><h3>${entry.url ? `<a href="${escape(entry.url)}" target="_blank" rel="noopener noreferrer">${escape(entry.label)}<span class="hp-source-external">（原始来源，新窗口）</span></a>` : escape(entry.label)}</h3><p>${escape(entry.note)}</p></li>`).join('')}</ul></div></section>`).join('')}</div>
-        <p class="hp-about-conditions">${escape(sources.closing)}</p>
-        <p><a href="fonts/NotoSansSC-OFL.txt" target="_blank" rel="noopener">阅读字体 OFL 1.1 许可<span class="hp-source-external">（新窗口）</span></a></p>` : '<p>资料来源未能加载，请刷新页面后重试。</p>'}
+        <div class="hp-source-groups">${sources.groups.map(group => `<section class="hp-source-group" aria-labelledby="hp-source-${escape(group.id)}"><h2 id="hp-source-${escape(group.id)}">${escape(group.title)}</h2><div class="hp-source-content"><ul>${group.entries.map(entry => `<li><h3>${renderSourceTitle(entry)}</h3><p>${escape(entry.note)}</p></li>`).join('')}</ul></div></section>`).join('')}</div>
+        <p><a href="fonts/NotoSansSC-OFL.txt" target="_blank" rel="noopener">阅读字体 OFL 1.1 许可</a></p>` : '<p>资料来源未能加载，请刷新页面后重试。</p>'}
       </article>`;
     document.body.append(about);
     const buttons = ['tab', 'mobile-nav-item'].map(className => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = className;
-      button.textContent = className === 'tab' ? '关于' : '关于与资料来源';
+      button.textContent = '关于';
       button.setAttribute('aria-label', '关于与资料来源');
       button.dataset.aboutSources = '';
       return button;
@@ -512,7 +682,8 @@
   style.href = neutral ? 'home-preview/neutral.css' : 'home-preview/preview.css';
   style.addEventListener('load', () => {
     nav.after(home);
-    header.append(brand, nav);
+    document.getElementById('mobile-menu-open').replaceWith(brand);
+    header.append(nav);
     nav.setAttribute('role', 'navigation');
     nav.setAttribute('aria-label', '网站栏目');
     document.querySelector('#ban-open-btn').insertAdjacentHTML('afterbegin', '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11"/><path d="M8 4v4m5 2v4m-7 2v4"/></svg>');
@@ -520,6 +691,7 @@
     document.body.classList.add('hp-preview');
     if (neutral) setupAbout();
     setupEvents();
+    setupShowcase();
     syncSiteRoute = queueWorkspaceRoute;
     restoreLocation();
     delete document.documentElement.dataset.siteStarting;

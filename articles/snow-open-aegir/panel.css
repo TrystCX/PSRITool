@@ -3,15 +3,6 @@
 .video-guide .title-topic { display: block; }
 .video-guide .source { margin: 24px 0; padding-left: 16px; border-left: 2px solid var(--accent); color: var(--text-dim); font-size: 14px; line-height: 1.85; }
 .video-guide a { color: var(--accent-glow); text-underline-offset: .22em; }
-.video-guide .snow-toc { position: sticky; top: -1px; z-index: 3; margin-block: 24px; padding-inline: 12px; border-block: 1px solid var(--line); background: var(--bg-panel); }
-.video-guide .snow-toc summary { display: flex; align-items: center; gap: 12px; min-height: 52px; cursor: pointer; color: var(--accent-glow); list-style: none; font-size: 15px; }
-.video-guide .snow-toc summary::-webkit-details-marker { display: none; }
-.video-guide .snow-toc summary::after { content: "+"; margin-left: auto; font-size: 22px; }
-.video-guide .snow-toc[open] summary::after { content: "−"; }
-.video-guide .toc-current { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-dim); font-size: 13px; }
-.video-guide .snow-toc nav { display: grid; gap: 2px; max-height: 46dvh; overflow-y: auto; padding-bottom: 12px; }
-.video-guide .snow-toc a { display: block; padding: 10px 12px; min-height: 44px; border-left: 2px solid var(--line); color: var(--text-dim); font-size: 14px; line-height: 1.65; text-decoration: none; }
-.video-guide .snow-toc a[aria-current] { color: var(--accent-glow); border-color: var(--accent); background: var(--accent-soft); }
 .video-guide .article-section { margin-top: 36px; gap: 16px; }
 .video-guide .article-section h3 { margin: 0 0 2px; font-size: 23px; line-height: 1.5; }
 .video-guide .article-section:focus-visible { outline: none; }

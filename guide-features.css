@@ -11,17 +11,16 @@
 .guide-feature [id]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .guide-feature :is(ul, ol):not(.guide-feature-flow) { padding-inline-start: 1.3em; }
 .guide-feature li + li { margin-top: 5px; }
-.guide-feature-toc { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 4px 0; border-block: 1px solid var(--line); }
-.guide-feature-toc a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--accent-glow);
-  font-size: 14px;
-  text-underline-offset: 4px;
-}
-.guide-feature .guide-feature-toc :is(ul, ol) { display: flex; flex-wrap: wrap; gap: 4px 14px; padding-inline-start: 0; list-style: none; }
-.guide-feature-toc li + li { margin-top: 0; }
+.guide-article { --article-toc-height: 54px; }
+.article-toc { position: sticky; top: -1px; z-index: 21; margin-block: 24px; padding-inline: 12px; border-block: 1px solid var(--line); background: var(--bg-panel); }
+.article-toc summary { display: flex; align-items: center; gap: 12px; min-height: calc(var(--article-toc-height) - 2px); cursor: pointer; color: var(--accent-glow); list-style: none; font-size: 15px; }
+.article-toc summary::-webkit-details-marker { display: none; }
+.article-toc summary::after { content: "+"; margin-left: auto; font-size: 22px; }
+.article-toc[open] summary::after { content: "−"; }
+.article-toc .toc-current { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-dim); font-size: 13px; }
+.article-toc nav { display: grid; gap: 2px; max-height: 46dvh; overflow-y: auto; padding-bottom: 12px; }
+.article-toc a { display: block; padding: 10px 12px; min-height: 44px; border-left: 2px solid var(--line); color: var(--text-dim); font-size: 14px; line-height: 1.65; text-decoration: none; }
+.article-toc a[aria-current] { color: var(--accent-glow); border-color: var(--accent); background: var(--accent-soft); }
 .guide-feature-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px clamp(20px, 4vw, 44px); }
 .guide-feature-compare > * { min-width: 0; padding: 12px 0 0; border-top: 1px solid var(--feature-rule); }
 .guide-feature-compare h4 { margin: 0 0 6px; color: var(--text); font-size: 17px; }

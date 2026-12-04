@@ -61,7 +61,7 @@ const SeasonalMapArt = (() => {
       ${codes.includes('g') ? `<span>${swatch(theme.ground, `<rect x="7" y="7" width="82" height="82" fill="none" stroke="${theme.high}" stroke-width="7"/>`)}栏杆 · 近战可部署</span>` : ''}
       ${codes.includes('h') ? `<span>${swatch(theme.high, `<rect x="7" y="7" width="82" height="82" fill="none" stroke="${theme.closed}" stroke-width="7"/>`)}高台 · 远程可部署</span>` : ''}
       ${codes.includes('i') ? `<span>${swatch(theme.ground, stealth)}隐匿模块 · 可部署</span>` : ''}
-      ${codes.includes('u') ? `<span>${swatch(theme.ground, speed)}优化模块 · 可部署</span>` : ''}
+      ${codes.includes('u') ? `<span>${swatch(theme.ground, speed)}加速地板 · 可部署</span>` : ''}
       ${id === 'city-vents' ? `<span>${swatch(theme.ground, wind)}气流 · 向下</span>` : ''}
       <span>${swatch(theme.closed)}不可通行 · 不可部署</span>
       ${isBoss ? `<span>${swatch(theme.ground, `${hatching}<g transform="translate(48 75)">${portal}</g><g transform="translate(19 48) rotate(270)">${portal}</g><g transform="translate(77 48) rotate(90)">${portal}</g>`)}Boss 传送出口</span>` : showGates ? `<span>${swatch(theme.ground, gate('R'))}敌方出兵点</span>` : ''}

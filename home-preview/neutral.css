@@ -23,16 +23,13 @@ body.hp-neutral.hp-reading .tabs [data-about-sources] { background:var(--bg-pane
 .hp-about-body a:hover { color:#fff; }
 .hp-about-body a:focus-visible { outline:2px solid var(--hp-mint); outline-offset:3px; }
 .hp-about-intro { color:var(--hp-light); }
-.hp-about-date, .hp-source-scope, .hp-source-external { color:#b8c7c2; }
-.hp-about-date { font-size:13px; }
 .hp-source-groups { margin:36px 0; }
 .hp-source-group { padding-block:28px; border-top:1px solid #4c565b; }
 .hp-source-group h2 { margin:0 0 16px; color:var(--hp-light); font-size:21px; font-weight:600; line-height:1.5; }
 .hp-source-content ul { list-style:none; padding:0; margin:0; }
 .hp-source-content li + li { margin-top:24px; }
 .hp-source-content h3 { margin:0 0 6px; font-size:15px; font-weight:600; line-height:1.7; }
-.hp-source-external { font-size:12px; font-weight:400; }
-.hp-about-conditions { color:#cbd6d2; }
+.hp-source-external { color:#b8c7c2; font-size:12px; font-weight:400; }
 body.hp-reading:is(.mobile-nav-open, .ban-open) .hp-about { overflow:hidden; }
 @media (max-width:600px) {
   .hp-about-body { padding:28px max(20px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left)); }

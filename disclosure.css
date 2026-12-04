@@ -1,10 +1,10 @@
-:where(details:not(.toc, .snow-toc) > summary) {
+:where(details:not(.toc, .article-toc) > summary) {
   display: block;
   list-style: none;
 }
-:where(details:not(.toc, .snow-toc) > summary)::-webkit-details-marker { display: none; }
+:where(details:not(.toc, .article-toc) > summary)::-webkit-details-marker { display: none; }
 
-:where(details:not(.toc, .snow-toc) > summary)::before,
+:where(details:not(.toc, .article-toc) > summary)::before,
 .disclosure-toggle::after {
   content: "";
   display: inline-block;
@@ -16,10 +16,10 @@
   forced-color-adjust: none;
   transform: rotate(var(--disclosure-angle, 0deg));
 }
-:where(details:not(.toc, .snow-toc) > summary)::before {
+:where(details:not(.toc, .article-toc) > summary)::before {
   margin-inline-end: .35em;
   vertical-align: -.12em;
 }
 .disclosure-toggle::after { align-self: center; }
-:where(details[open]:not(.toc, .snow-toc) > summary),
+:where(details[open]:not(.toc, .article-toc) > summary),
 .disclosure-toggle[aria-expanded="true"] { --disclosure-angle: 90deg; }

@@ -74,7 +74,7 @@ const TacticalMaps = (() => {
   const mapNames = {
     'desert-swamp': '荒漠沼泽', 'desert-open': '荒漠开阔', 'desert-originium': '源石地板'
 ,    'desert-platform': '荒漠长廊', 'city-vents': '都市气流'
-,    'snow-open': '雪原开阔', 'snow-stealth': '雪原隐匿', 'palace-cannon': '盐坨子炮', 'palace-module': '加速地板'
+,    'snow-open': '雪原开阔', 'snow-stealth': '雪原隐匿', 'palace-cannon': '盐坨子炮', 'palace-module': '金殿加速地板'
 ,  };
   const SUMMON_EMBLEM = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#f4f2ec"/><path d="M26 8c-5-2-11 0-13 5-2 4-1 9 3 11l2-3c-3-1-4-4-3-7 1-3 5-5 8-3 3 1 4 4 3 7l3 2c2-5 1-9-3-12z" fill="#39434d"/><path d="M14 28c3 2 8 2 11-1l-2-3c-2 2-6 3-8 1z" fill="#39434d"/></svg>';
   const pithPositions = {
@@ -6772,7 +6772,7 @@ const TacticalMaps = (() => {
 ,    m: { css: 'swamp', label: '沼泽地段' }
 ,    a: { css: 'special', label: '活性源石', symbol: '源' }
 ,    i: { css: 'special', label: '隐匿模块', symbol: '隐' }
-,    u: { css: 'special', label: '优化模块', symbol: '速' }
+,    u: { css: 'special', label: '加速地板', symbol: '速' }
 ,    '?': { css: 'unknown', label: '地块未确认', symbol: '?' }
 ,  };
 
@@ -7291,7 +7291,17 @@ const TacticalMaps = (() => {
   const editorMaps = () => maps.map(map => ({ id: map.id, name: name(map) }));
   const editorTerrain = (mapId, variant) => terrain[mapId]?.[variant]?.slice();
 
-  return { portraitGeometry, covenantBadge, editorMaps, editorTerrain, byId, name, renderList, detail, switchArchiveField, mountArticle, mountGodiArticle, mountReferenceViewer };
+  function featuredDeployment(mapId, planId) {
+    const map = maps.find(map => map.id === mapId && map.id !== 'formula');
+    if (!map) return;
+    const plan = planId ? plans.find(plan => plan.mapId === mapId && plan.id === planId)
+      : mapPlans(map, 'standard').find(plan => plan.stage === 'early' && plan.placements?.length);
+    if (!plan?.placements?.length) return;
+    return { id: plan.id, squad: plan.squad === 'pith' ? 'pith' : 'standard', title: displayPlanTitle(plan),
+      board: () => desertBoard(map, boardVariant(plan), { ...plan, showLegend: false }) };
+  }
+
+  return { portraitGeometry, covenantBadge, editorMaps, editorTerrain, featuredDeployment, byId, name, renderList, detail, switchArchiveField, mountArticle, mountGodiArticle, mountReferenceViewer };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = TacticalMaps;

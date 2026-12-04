@@ -3262,9 +3262,6 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   .article-summary { margin-top: 0; padding: 0; }
   .article-summary-lead { font-size: clamp(18px, 2.3vw, 23px); line-height: 1.65; color: var(--text); }
 
-  .article-flow-nav { display: flex; flex-wrap: wrap; gap: 7px; }
-  .article-flow-nav a { display: inline-flex; align-items: center; min-height: 38px; color: var(--accent-glow); font-size: 13px; text-decoration: none; border-bottom: 1px solid var(--accent-dim); }
-  .article-flow-nav a:hover { color: var(--text); border-bottom-color: var(--accent); }
   .article-route { display: grid; gap: 8px; }
   .article-route-row { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 5px 12px; padding: 11px 0; border-top: 1px solid var(--line); }
   .article-route-row:first-child { border-top: 0; }
@@ -3357,19 +3354,19 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 </head>
 <body>
 <header>
-  <button class="mobile-menu-btn" id="mobile-menu-open" type="button" aria-label="打开导航" aria-expanded="false">☰</button>
-  <h1>卫戍协议：规程 数据库</h1>
+  <button class="mobile-menu-btn" id="mobile-menu-open" type="button" aria-label="打开导航" aria-controls="mobile-nav" aria-expanded="false">☰</button>
+  <h1>卫戍协议·规程 数据库</h1>
 </header>
 <div class="mobile-scrim" id="mobile-scrim"></div>
 <nav class="mobile-nav" id="mobile-nav" aria-label="页面导航" tabindex="-1">
   <div class="mobile-nav-head"><span>卫戍协议·规程</span><button class="mobile-nav-close" id="mobile-menu-close" type="button" aria-label="关闭导航">×</button></div>
-  <button class="mobile-nav-item" data-mobile-tab="covenant">盟约一览</button>
-  <button class="mobile-nav-item" data-mobile-tab="enemy">敌人查询</button>
-  <button class="mobile-nav-item" data-mobile-tab="bounty">敌人悬赏</button>
-  <button class="mobile-nav-item" data-mobile-tab="op-query">干员查询</button>
-  <button class="mobile-nav-item" data-mobile-tab="strategy">策略查询</button>
-  <button class="mobile-nav-item" data-mobile-tab="guide">森空岛攻略</button>
-  <button class="mobile-nav-item" data-mobile-tab="articles">专栏文章</button>
+  <button class="mobile-nav-item" data-mobile-tab="covenant">盟约</button>
+  <button class="mobile-nav-item" data-mobile-tab="op-query">干员</button>
+  <button class="mobile-nav-item" data-mobile-tab="strategy">策略</button>
+  <button class="mobile-nav-item" data-mobile-tab="bounty">悬赏</button>
+  <button class="mobile-nav-item" data-mobile-tab="enemy">敌人</button>
+  <button class="mobile-nav-item" data-mobile-tab="guide">攻略</button>
+  <button class="mobile-nav-item" data-mobile-tab="articles">专栏</button>
   <details id="mobile-nav-archive">
     <summary class="mobile-nav-item" tabindex="0">档案库</summary>
     <div class="mobile-nav-subgroup">
@@ -3385,13 +3382,13 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 
 <div class="container">
   <div class="tabs">
-    <button class="tab active" data-tab="covenant" aria-current="page">盟约一览</button>
-    <button class="tab" data-tab="enemy">敌人查询</button>
-    <button class="tab" data-tab="bounty">敌人悬赏</button>
-    <button class="tab" data-tab="op-query">干员查询</button>
-    <button class="tab" data-tab="strategy">策略查询</button>
-    <button class="tab" data-tab="guide">森空岛攻略</button>
-    <button class="tab" data-tab="articles">专栏文章</button>
+    <button class="tab active" data-tab="covenant" aria-current="page">盟约</button>
+    <button class="tab" data-tab="op-query">干员</button>
+    <button class="tab" data-tab="strategy">策略</button>
+    <button class="tab" data-tab="bounty">悬赏</button>
+    <button class="tab" data-tab="enemy">敌人</button>
+    <button class="tab" data-tab="guide">攻略</button>
+    <button class="tab" data-tab="articles">专栏</button>
     <button class="tab" data-tab="all">档案库</button>
     <button class="ban-btn" id="ban-open-btn" title="局内信息设置（Ban 位 / 本局敌人）">
       局内信息<span class="ban-count" id="ban-count"></span>
@@ -3581,7 +3578,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
           <h2 tabindex="-1">阿戈尔站位一图流</h2>
           <p>按地图、分队和战斗阶段查站位；基本公式分大体型 Boss 与小体型 Boss。白色圆纹代表浊心斯卡蒂的召唤物。</p>
         </div>
-        <section class="article-section" aria-label="查站位">
+        <section class="article-section" id="aegir-placements" tabindex="-1" aria-label="查站位">
           <div class="map-filters">
             <div class="map-switch-bar" id="aegir-map" role="group" aria-label="选择地图"></div>
             <div id="aegir-squad" class="map-switch-bar map-squad-switch" role="group" aria-label="选择分队">
@@ -3598,7 +3595,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
           <p class="map-help" id="aegir-result-count" role="status"></p>
           <div class="map-results" id="aegir-results"></div>
         </section>
-        <section class="article-section article-references">
+        <section class="article-section article-references" id="aegir-sources" tabindex="-1">
           <h3>参考资料</h3>
           <ul>
             <li><a href="https://www.bilibili.com/video/BV1F9s36AEUe/" target="_blank" rel="noopener noreferrer">总之就是个NPC｜阿戈尔摆法一图流</a></li>
@@ -3619,14 +3616,14 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
           <h2 tabindex="-1">歌蕾蒂娅「猎人战法」：双吃、环吃与右侧镜像</h2>
           <p>三阿戈尔先用双吃，把两路吞噬对准同一格；六阿戈尔有治疗、地形摆得开，再考虑环吃。打右侧 Boss 时，站位翻过去之后，还要手动调整整备区的顺序。</p>
         </div>
-        <nav class="guide-feature-toc" aria-label="歌蕾蒂娅攻略目录">
+        <details class="article-toc"><summary>目录<span class="toc-current"></span></summary><nav aria-label="文章目录">
           <a href="#gladiia-glance">一图速览</a>
           <a href="#gladiia-setups">两种吃法</a>
           <a href="#gladiia-rounds">升本时间线</a>
           <a href="#gladiia-replacement">猎人战法</a>
           <a href="#gladiia-mirror">Boss 镜像</a>
           <a href="#gladiia-lookup">临场速查</a>
-        </nav>
+        </nav></details>
         <section class="article-section glance" id="gladiia-glance" tabindex="-1">
           <h3>一图速览</h3>
           <div class="glance-strip">
@@ -3763,12 +3760,12 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
           <h2 tabindex="-1">Pith「优等生」：先守道中，再找克莱门莎</h2>
           <p>前三回合留在一本，把钱换成阻挡、治疗和对子。已有三阿戈尔、续航也够用，再升商店找关底主力。</p>
         </div>
-        <nav class="guide-feature-toc" aria-label="Pith 攻略目录">
+        <details class="article-toc"><summary>目录<span class="toc-current"></span></summary><nav aria-label="文章目录">
           <a href="#pith-promotion">升本速查</a>
           <a href="#pith-opening">开局买牌</a>
           <a href="#pith-placement">道中站位</a>
           <a href="#pith-boss">关底换阵</a>
-        </nav>
+        </nav></details>
 
         <section class="article-section glance" id="pith-promotion" tabindex="-1">
           <h3>升本一图流</h3>
@@ -3875,7 +3872,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
           <h2 tabindex="-1">队友会卡我的牌吗？卫戍协议牌库与搜牌</h2>
           <p>多人干员牌库共享、份数翻倍；装备池也共享，但不翻倍。找不到核心时，先看队友手里有没有，再决定碰牌、刷新还是换终端。</p>
         </div>
-        <nav class="guide-feature-toc" aria-label="卡池机制章节索引">
+        <details class="article-toc"><summary>目录<span class="toc-current"></span></summary><nav aria-label="文章目录">
           <a href="#card-pool-glance">结论速览</a>
           <a href="#card-pool-operators">干员上限</a>
           <a href="#card-pool-gear">装备上限</a>
@@ -3883,7 +3880,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
           <a href="#card-pool-finishers">终端怎么选</a>
           <a href="#card-pool-team">找缪缪先报牌</a>
           <a href="#card-pool-sources">来源与限制</a>
-        </nav>
+        </nav></details>
 
         <section class="article-section glance" id="card-pool-glance" tabindex="-1">
           <h3>结论速览</h3>
@@ -4010,6 +4007,14 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
           <p>把昆图斯当作高本牌池的加速器，用固定升本节奏把阿戈尔提前拉到战力线。中期在聚合、助力、坚守之间按来牌切换，最后用双克莱门莎处理关底。</p>
         </div>
 
+        <details class="article-toc"><summary>目录<span class="toc-current"></span></summary><nav aria-label="文章目录">
+          <a href="#kunkun-glance">升本与成型目标</a>
+          <a href="#kunkun-rounds">回合找牌表</a>
+          <a href="#kunkun-systems">体系选择</a>
+          <a href="#kunkun-operators">干员分层</a>
+          <a href="#kunkun-gear">装备优先</a>
+          <a href="#kunkun-replay">视频回看索引</a>
+        </nav></details>
         <section class="article-section glance" id="kunkun-glance" aria-labelledby="kunkun-summary">
           <p class="article-category">一图速览</p>
           <h3 id="kunkun-summary">升本与成型目标</h3>
@@ -4022,13 +4027,6 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
             <div class="glance-stat"><b>双聚合、双助力、双坚守</b><span>终局方向</span></div>
             <div class="glance-stat"><b>双克莱门莎</b><span>Boss 核心接手输出</span></div>
           </div>
-          <nav class="article-flow-nav" aria-label="昆昆阿戈尔快速索引">
-            <a href="#kunkun-rounds">回合找牌表</a>
-            <a href="#kunkun-systems">体系选择</a>
-            <a href="#kunkun-operators">干员分层</a>
-            <a href="#kunkun-gear">装备优先</a>
-            <a href="#kunkun-replay">视频回看索引</a>
-          </nav>
         </section>
 
         <figure class="article-figure article-figure-flat">
@@ -4254,13 +4252,13 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 <article id="godi-aegir" class="guide-article video-guide" hidden>
 <div class="article-masthead"><p class="article-category">阵容站位</p><h2 tabindex="-1" data-prose="0"><span class="title-topic">歌蒂阿戈尔道中站位：</span>多终端与缓冲带</h2></div>
 <blockquote class="source">来源为 Scalpel_Ark 的《[卫戍协议:规程] 歌阿非常规站位焚诀》，发布于 2026 年 11 月 15 日。文中讨论歌蕾蒂娅分队，部分构筑思路也适用于泛用阿戈尔。图例仅供参考，适用版本以原视频为准。<a href="https://www.bilibili.com/video/BV1Tisn6iEAi/" target="_blank" rel="noopener noreferrer">观看原视频 ↗</a></blockquote>
-<details class="snow-toc"><summary>目录<span class="toc-current"></span></summary><nav aria-label="专栏章节">
+<details class="article-toc"><summary>目录<span class="toc-current"></span></summary><nav aria-label="文章目录">
 <a href="#godi-theory">多终端与缓冲带</a>
 <a href="#godi-sharks">双鲨在道中的分工</a>
 <a href="#godi-ending">结局的六阿替换</a>
 <a href="#godi-maps">八张地图的道中站位</a>
 <a href="#godi-palace-cannon">金殿盐坨子炮</a>
-<a href="#godi-palace-module">金殿优化模块</a>
+<a href="#godi-palace-module">金殿加速地板</a>
 <a href="#godi-desert-open">荒漠开阔</a>
 <a href="#godi-city-vents">都市源石气流</a>
 <a href="#godi-snow-open">雪原开阔</a>
@@ -4286,7 +4284,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 <p class="godi-map-label">原图标注 传送炮</p>
 <div data-godi-figure="palace-cannon"></div>
 </section>
-<section id="godi-palace-module" class="article-section godi-map-section" tabindex="-1"><h3>金殿优化模块</h3>
+<section id="godi-palace-module" class="article-section godi-map-section" tabindex="-1"><h3>金殿加速地板</h3>
 <p class="godi-map-label">原图标注 加速地板</p>
 <div data-godi-figure="palace-module"></div>
 </section>
@@ -4318,7 +4316,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 <article id="snow-open-aegir" class="guide-article video-guide" hidden>
 <div class="article-masthead"><p class="article-category">阵容站位</p><h2 tabindex="-1" data-prose="0"><span class="title-topic">雪原图道中站位：</span>阿戈尔阵容与特殊敌人应对</h2></div>
 <blockquote class="source" data-prose="1">来源：反物质象姆《阿戈尔站位学｜雪山图道中站位详解》；<a href="https://www.bilibili.com/video/BV1jf1XzkE4q/" target="_blank" rel="noopener noreferrer">观看原视频</a>。适用地图：<code>雪原开阔</code>（常规、左侧蓝门视图），即视频中的“雪山图”。</blockquote>
-<details class="snow-toc"><summary>目录<span class="toc-current"></span></summary><nav aria-label="文章目录"><a href="#snow-section-1">雪原图的站位思路</a>
+<details class="article-toc"><summary>目录<span class="toc-current"></span></summary><nav aria-label="文章目录"><a href="#snow-section-1">雪原图的站位思路</a>
 <a href="#snow-section-2">无红蒂阵容的站位</a>
 <a href="#snow-section-3">红蒂与魔王体系的站位</a>
 <a href="#snow-section-4">飞机出现时的对空布阵</a>
@@ -4469,6 +4467,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 <script src="seasonal-map-art.js"></script>
 <script src="articles/godi-aegir/deployments.js"></script>
 <script src="tactical-maps.js"></script>
+<script src="article-toc.js"></script>
 <script src="articles/snow-open-aegir/panel.js"></script>
 <script>
 const DATA = {
@@ -9134,7 +9133,7 @@ function renderDetailPanel() {
     }
     body.scrollTop = 0;
     if (cur.key === 'godi-aegir' && !articleReader.querySelector('.godi-deployment')) TacticalMaps.mountGodiArticle(document.getElementById(cur.key));
-    VideoGuideReaders.get(cur.key)?.refresh();
+    ArticleTocs.get(cur.key)?.refresh();
     syncSelection();
     return;
   }
