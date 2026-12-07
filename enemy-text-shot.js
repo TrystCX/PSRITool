@@ -122,5 +122,6 @@ async function detectEnemyText(image) {
   const distinctAnchors = [];
   for (const anchor of anchors) if (!distinctAnchors.some(other => Math.abs(other.y - anchor.y) < Math.max(other.height, anchor.height))) distinctAnchors.push(anchor);
   const groups = distinct.map(match => match.name);
-  return { groups, complete: groups.length >= 2 && groups.length <= 3 && distinctAnchors.length === groups.length && new Set(groups).size === groups.length };
+  const anchor = distinct[0] || distinctAnchors[0] || null;
+  return { groups, complete: groups.length >= 2 && groups.length <= 3 && distinctAnchors.length === groups.length && new Set(groups).size === groups.length, anchor };
 }

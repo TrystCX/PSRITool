@@ -1,13 +1,5 @@
 const BOUNTY_PHASES = [['前期悬赏', 3], ['后期悬赏', 9]];
-const BOUNTY_EXTRA_STATS = [['interval', '攻击间隔'], ['range', '攻击半径'], ['regen', '生命自回／秒']];
-const BOUNTY_GRADES = {
-  hp: [[50000,'S'], [25000,'A+'], [12000,'A'], [8000,'B+'], [5000,'B'], [3500,'C'], [1000,'D']],
-  atk: [[2500,'S+'], [2000,'S'], [1500,'A+'], [1000,'A'], [700,'B+'], [500,'B'], [300,'C'], [200,'D']],
-  def: [[3000,'S+'], [2000,'S'], [1200,'A+'], [1000,'A'], [800,'B+'], [500,'B'], [200,'C'], [100,'D']],
-  res: [[80,'S+'], [70,'S'], [60,'A+'], [50,'A'], [30,'B+'], [20,'B'], [10,'C'], [1,'D']],
-  speed: [[1.8,'S+'], [1.5,'S'], [1.2,'A+'], [1,'A'], [.9,'B+'], [.7,'B'], [.5,'C'], [.3,'D']],
-  interval: [[-1.1,'A+'], [-1.6,'A'], [-2.5,'B+'], [-3.3,'B'], [-4.5,'C'], [-6,'D']]
-};
+const BOUNTY_EXTRA_STATS = [['range', '攻击半径'], ['regen', '生命自回／秒']];
 
 function bountyRecord(index) {
   const entry = MUTATION_DATA.rotation[index];
@@ -45,7 +37,7 @@ function bountyArchiveHtml() {
   return BOUNTY_PHASES.map(([name, round], phase) => `<section class="bounty-phase">
     <h3 class="bounty-phase-title">${name}<span>第 ${round} 回合</span></h3>
     ${cards(records.filter(record => record.part === phase + 1))}
-  </section>`).join('') + (legacy.length ? `<details class="bounty-legacy"><summary>旧档案 · 未收录于本次课件</summary>${cards(legacy)}</details>` : '');
+  </section>`).join('') + (legacy.length ? `<details class="bounty-legacy"><summary>旧档案</summary>${cards(legacy)}</details>` : '');
 }
 
 function bountyDetailHtml(index) {
@@ -55,23 +47,20 @@ function bountyDetailHtml(index) {
   const section = (title, text) => text ? `<section class="dp-sec"><h4>${title}</h4><div class="dp-text">${escapeTxt(text)}</div></section>` : '';
   const rewards = [{ category: record.category || record.name, reward: record.reward || record.desc }, ...(record.extraRewards || [])];
   const stats = record.stats || {};
-  const values = { ...stats, spd: stats.speed };
-  const grades = {};
-  for (const [key, thresholds] of Object.entries(BOUNTY_GRADES)) {
-    const value = stats[key];
-    if (value == null || (key === 'interval' && value <= 0)) continue;
-    const gradeKey = key === 'speed' ? 'spd' : key === 'interval' ? 'aspd' : key;
-    grades[gradeKey] = thresholds.find(([minimum]) => (key === 'interval' ? -value : value) >= minimum)?.[1] || 'E';
-  }
-  const extra = { interval: stats.interval == null ? '—' : `${enemyPanelNumber(stats.interval)} 秒`, range: enemyPanelNumber(stats.range), regen: enemyPanelNumber(stats.regen) };
+  const referenceInterval = record.stats ? null : ENEMY_EXTRA[record.base]?.lv?.[0]?.int;
+  const values = { ...stats, spd: stats.speed, interval: stats.interval ?? referenceInterval };
+  const extra = { range: enemyPanelNumber(stats.range), regen: enemyPanelNumber(stats.regen) };
+  const courseResist = record.resist === '无异常状态抗性' ? [] : record.resist?.split('、');
+  const [, wikiResist] = record.part && !courseResist?.length ? BOUNTY_PRTS_RESIST[record.base] || [] : [];
+  const resist = wikiResist ?? courseResist;
   return `<article class="bounty-detail enemy-detail">
     ${enemyPanelHeadHtml(phase ? `第 ${phase[1]} 回合` : '旧档案', record.title, [phase?.[0], record.tags].filter(Boolean).join(' · '))}
-    ${enemyPanelStatsHtml(bountyAvatar(record, 'enemy-dp-big-avatar'), stats.weight, grades, values, `<div class="bounty-prize">击倒赏金 ${bountyPrize(record)}</div>`)}
-    ${record.stats ? `<section class="dp-sec"><h4>基础数值</h4><div class="enemy-num-grid">${enemyNumGridHtml(extra, BOUNTY_EXTRA_STATS)}</div>
-      <p class="enemy-dp-note">数值为课件基础值，字母为站内参考评级。课件未列攻击速度数值，评级按攻击间隔计算。</p></section>` : '<p class="bounty-pending">悬赏专用数值待核对，不引用普通敌人的面板。</p>'}
+    ${enemyPanelStatsHtml(bountyAvatar(record, 'enemy-dp-big-avatar'), stats.weight, values, `<div class="bounty-prize">击倒赏金 ${bountyPrize(record)}</div>`)}
+    ${record.stats ? `<section class="dp-sec"><h4>基础数值</h4><div class="enemy-num-grid">${enemyNumGridHtml(extra, BOUNTY_EXTRA_STATS)}</div></section>` : ''}
+    ${record.part ? enemyAdjustmentHtml(record.base) : ''}
     ${section('机制摘要', record.mechanism)}
     ${section('备注', record.note)}
-    ${record.resist ? enemyResistHtml({r: record.resist === '无异常状态抗性' ? [] : record.resist.split('、').map(escapeTxt)}) : ''}
+    ${resist ? enemyResistHtml({r: resist.map(escapeTxt)}) : ''}
     <section class="dp-sec"><h4>悬赏说明</h4><div class="dp-text">
       ${rewards.map(({category, reward}) => `<div>${escapeTxt(category)}：${escapeTxt(reward)}</div>`).join('')}
     </div></section>

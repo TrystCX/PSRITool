@@ -7,6 +7,9 @@ const dialog = document.querySelector('.viewer');
 const stage = dialog.querySelector('.viewer-stage');
 const viewerImage = dialog.querySelector('img');
 const zoomButton = dialog.querySelector('[data-zoom]');
+const viewerSource = dialog.querySelector('.viewer-source');
+const videoLink = viewerSource.querySelector('a');
+const videoUrl = new URL(document.querySelector('.source a').href);
 let returnFocus;
 let scheduled = false;
 let selectedSection = sections.find(section => '#' + section.id === location.hash);
@@ -82,10 +85,17 @@ for (const link of document.querySelectorAll('[data-view]')) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
     event.preventDefault();
     const figure = link.closest('figure');
+    const { videoTime, videoLabel } = link.dataset;
     returnFocus = link;
     dialog.querySelector('h2').textContent = `${figure.dataset.plan} ${figure.querySelector('.figure-heading span:last-child').textContent}`;
     viewerImage.src = link.href;
-    viewerImage.alt = figure.querySelector('img').alt;
+    viewerImage.alt = videoTime ? `${figure.dataset.plan} 视频原图` : figure.querySelector('img').alt;
+    viewerSource.hidden = !videoTime;
+    if (videoTime) {
+      videoUrl.searchParams.set('t', videoTime);
+      videoLink.href = videoUrl.href;
+      videoLink.textContent = `视频定位 ${videoLabel} ↗`;
+    }
     stage.classList.remove('is-zoomed');
     zoomButton.textContent = '放大图示';
     zoomButton.setAttribute('aria-pressed', 'false');

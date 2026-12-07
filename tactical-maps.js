@@ -6222,8 +6222,7 @@ const TacticalMaps = (() => {
         "可用聚合干员替换安哲拉，开启聚合。图外的聚合图标表示替换建议，不是额外部署格。",
         "深巡是铳对策的关键干员，不可随意替换。",
         "灵巧格尽量用脆的干员，让Boss较快击倒；若能开启40层灵巧，建议将该干员下移一格，避开浊心斯卡蒂治疗。",
-        "第3行第5列的围墙保持空格。原视频评论已确认：在墙上部署可能使铳整局射击、克莱门莎碰不到Boss。",
-        "第4行第4列安哲拉的朝向未确认。"
+        "第3行第5列的围墙保持空格。原视频评论已确认：在墙上部署可能使铳整局射击、克莱门莎碰不到Boss。"
       ],
       "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
       "sourceLabel": "作者评论原图 6-3",
@@ -6295,7 +6294,7 @@ const TacticalMaps = (() => {
       "notes": [
         "隐匿图的Boss路线归为上方，右侧建议镜像。",
         "原图按灵巧40层摆放；不足40层时，建议互换归溟幽灵鲨与水月的位置。",
-        "隐匿矩兽的右侧路线可能有例外，右侧摆法待确认。"
+        "隐匿矩兽的右侧路线可能有例外。"
       ],
       "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/#reply320233418913",
       "sourceLabel": "作者评论原图 9-1",
@@ -6581,7 +6580,7 @@ const TacticalMaps = (() => {
       ],
       "notes": [
         "对鳍要开启聚合；克莱门莎装备不退者之盾时可不开。否则神经损伤爆条可能中断阻挡、导致漏怪。",
-        "建议额外给“饼干或者饼干那个位置上的人”装备不退者之盾，避免眩晕后Boss跑掉。“饼干”对应的干员未确认。"
+        "建议额外给“饼干或者饼干那个位置上的人”装备不退者之盾，避免眩晕后Boss跑掉。"
       ],
       "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/?t=309",
       "sourceLabel": "作者视频 05:09",
@@ -6653,7 +6652,7 @@ const TacticalMaps = (() => {
       "notes": [
         "深巡是铳对策的关键干员，不可随意替换。",
         "本图开聚合需调整三处：安哲拉原位（第3行第3列）放水月，水月原位（第2行第3列）放灵巧干员，灵巧原位（第2行第2列）放聚合干员。",
-        "加速右侧摆法待确认，请勿直接照搬盐炮右图。"
+        "请勿直接照搬盐炮右图。"
       ],
       "source": "https://www.bilibili.com/video/BV1vZsE6kEtw/?t=319",
       "sourceLabel": "作者视频 05:19",
@@ -6720,7 +6719,7 @@ const TacticalMaps = (() => {
     side: GodiAegirDeployments.side,
     title: plan.label,
     placements: plan.placements.map(([row, col, operator, facing]) => ({ row, col, operator, facing })),
-    notes: [plan.substitute && `${plan.substitute[0]}可替${plan.substitute[1]}。`, plan.uncertainty].filter(Boolean),
+    notes: [plan.substitute && `${plan.substitute[0]}可替${plan.substitute[1]}。`].filter(Boolean),
     referenceImage: `articles/godi-aegir/references/${plan.id}.webp`,
     referenceLabel: `视频截图 · ${GodiAegirDeployments.source.author}`,
     videoTime: plan.time,
@@ -6805,7 +6804,7 @@ const TacticalMaps = (() => {
 
   function unitLabel(unit, tile) {
     const direction = facing[unit.facing];
-    return text(`${unit.operator}，第 ${unit.row} 行第 ${unit.col} 列${direction ? '，朝' + direction : '，朝向未确认'}${tile ? ' · ' + tile.label : ''}`);
+    return text(`${unit.operator}，第 ${unit.row} 行第 ${unit.col} 列${direction ? '，朝' + direction : ''}${tile ? ' · ' + tile.label : ''}`);
   }
 
   // Original glyphs have different transparent margins. Fit their visible tips inside the rim.
@@ -6963,7 +6962,7 @@ const TacticalMaps = (() => {
     }).join('') : '';
     return `<figure class="article-figure">
       <div class="map-reference"><img src="${thumbnail(map)}" alt="${name(map)}参考图${showGates ? '，图上标有蓝门和红门' : ''}" width="910" height="512"><div aria-hidden="true">${marks}${gates}</div></div>
-      <figcaption>PRTS 战场 #${data.field.slice(0, 2)} · 场地 ${data.field.slice(-1)}。标点按「行·列」读，${showGates ? '图上的门位和坐标' : '图上的坐标'}是近似标记。</figcaption>
+      <figcaption>战场 #${data.field.slice(0, 2)} · 场地 ${data.field.slice(-1)}，标点按「行·列」读。</figcaption>
     </figure>`;
   }
 
@@ -6976,7 +6975,7 @@ const TacticalMaps = (() => {
   function archiveField(map, field) {
     if (map.code) {
       const layout = { normal: 1, 'boss-left': 2, 'boss-right': 3 }[field.id];
-      return `<figure class="protocol-map-reference"><img src="protocol-assets/${map.id}-${layout}.webp" alt="${text(map.name)} · 布局${layout}"><figcaption>${text(map.code)} · sub_0${layout}。来源：${text(Protocol.source)}。本图仅作布局参考，未提供可核实的格位和朝向数据。</figcaption></figure>`;
+      return `<figure class="protocol-map-reference"><img src="protocol-assets/${map.id}-${layout}.webp" alt="${text(map.name)} · 布局${layout}"><figcaption>布局 ${layout}</figcaption></figure>`;
     }
     const isBoss = field.variant === 'boss';
     const refSrc = isBoss ? `map-thumbs/boss/${terrain[map.id].field.split('-')[0]}-3.webp` : thumbnail(map);
@@ -7068,7 +7067,7 @@ const TacticalMaps = (() => {
     const view = mirrored ? mirroredView(map, plan) : plan;
     const isFormula = map.id === 'formula';
     const placements = indexed ? '' : `<figure>${isFormula ? formulaFormation(view) : desertBoard(map, variant, { ...view, showLegend: false })}<figcaption>
-      <ul>${view.placements.map(p => `<li>${p.slot ? text(p.slot) + ' ' : ''}${text(p.operator)} · 第 ${p.row} 行第 ${p.col} 列 · ${p.facing ? '朝' + facing[p.facing] : '朝向未确认'}</li>`).join('')}${(view.markers || []).map(marker => `<li>${marker.slot ? text(marker.slot) + ' ' : ''}${text(marker.label)} · 第 ${marker.row} 行第 ${marker.col} 列${facing[marker.facing] ? ' · 朝' + facing[marker.facing] : ''}</li>`).join('')}</ul>
+      <ul>${view.placements.map(p => `<li>${p.slot ? text(p.slot) + ' ' : ''}${text(p.operator)} · 第 ${p.row} 行第 ${p.col} 列${p.facing ? ' · 朝' + facing[p.facing] : ''}</li>`).join('')}${(view.markers || []).map(marker => `<li>${marker.slot ? text(marker.slot) + ' ' : ''}${text(marker.label)} · 第 ${marker.row} 行第 ${marker.col} 列${facing[marker.facing] ? ' · 朝' + facing[marker.facing] : ''}</li>`).join('')}</ul>
     </figcaption></figure>`;
     const notes = plan.notes || (plan.note ? [plan.note] : []);
     const authorNotes = notes.length ? `<aside class="map-plan-notes" aria-label="备注"><h6>备注</h6><ul>${notes.map(note => `<li>${text(note)}</li>`).join('')}</ul></aside>` : '';
@@ -7080,7 +7079,7 @@ const TacticalMaps = (() => {
     const title = displayPlanTitle(plan);
     const planTitle = preview && mirrored && plan.stage === 'small'
       ? title.replace(/ · 左侧$/, ' · 右侧（镜像）') : title;
-    const badge = indexed ? `<span>${plan.referenceLabel ? '原图站位' : '暂无坐标图'}</span>` : '';
+    const badge = indexed && plan.referenceLabel ? '<span>原图站位</span>' : '';
     const mirrorButton = mirrorable ? `<button type="button" class="map-mirror" data-plan-mirror="${plan.id}" aria-pressed="${mirrored}">${mirrored ? '还原' : '镜像'}</button>` : '';
     return `<section class="map-plan" data-plan-id="${plan.id}">
       ${bosses || indexed || mirrorable ? `<div class="map-plan-head"><span>${bosses}</span><span class="map-plan-head-tools">${badge}${mirrorButton}</span></div>` : ''}

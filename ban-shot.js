@@ -320,6 +320,160 @@ async function detectEnemyShot(image) {
   const complete = matches.length >= 2 && matches.length <= 3 && visibleRows.length === matches.length && matches.every((match, index) => match.row === index && visibleRows[index] === index) && new Set(groups).size === groups.length;
   return { groups, complete };
 }
+const BOSS_SHOT_REFS = {"SP28":"PCAQNx8PLBwPVFBLXVxYZmBYq31L4aFScmdbW1ZTMSceIxgOIxgOJhgOMh0OTSgRUisSPSIQMh4QMh8ROyAQNB8ROiseoJ6bmZeVcW1lgnhmiXJSXk5JhHh4cGljKx0TKRoPKhsPOyISWzATZDYWSSkTNyASNiESOSIRNiESPi4jlpSSsLCvhIF7c3FqUlFNUUhFgnx8kI6NNCUaLBwOMB8SPyoaZTkYdkIbVTIXPyYUOiMUPioZPCUUOiQWeHJvlpaVk5GOcG9qamlmc3NzhoaFdHNxTUZCV05FXlZQWlJIcUMfhU0gYDgbQycVPyYXRTgsTC4bSzUlXVlWkI+Ng4KCfHx8enh2aGdmY2NgV1VOamVfhX14bV9ZWEpGdkUkjU8haTscSywYRSsYS0Q+ST0zbWhhtbSzX11deHd2UlBPPzo3OjozaGhkWFROYlpWinx5bWZiXVVTh2pblVcrfFg9VDQdUDAZZV5VSzYyXFRMj42KhoSDk5KRdnRyYV5bbGxlYWFaXFZQT0pHcnFubG1taWdognBpnWI3lId/YUAqbD4dTEhDPDYzWlZSs7Kxra2tnJ2bmpeUgH58g4N9VVRNV1JNbWdif3x2XVxZUk9LWDUsc0gynJOMg1g0mVQjPDo0TkpEcnJsl5eUTkpGUE1GTUhARD41b29qc3FqVVBKamdhhH95dXBqY19YW0M2YS4ic2hglnRaqXBBXVdQY1xVe3dveXZsaGRaZWNYVlJJT0hCVFFJU1BIX1pTeXFsi357b2ZhU01GUUAvZDAmknlqm5ubqKiog3l0iX95dW1lcGlkTkVCZVpUVz03bV1bXUtHY1xXd21qjIWCi4J+SUI+LikiYEAjXjcynZmXoaCeo6SjfH12kpCKX1hXQjYxVC8udXFwd29udVJSXS4uVElJf3x5iIZ/WVlUPjs7T0pHalE9ZDUzh4J/l5aUzc3NVlVNiYd/kYyJk2Vlaz09Qzg2NCklTkVEX1FNgXl2fntzb21lZmFbaGVfZ2ReWlJHTTgseHdwdXJrfXl2T01GbWpniX56vLW0hIF9gHZ1gHZzjImFd3NxcGtld3RuSEVBZGBZZWJbZWNcWFJIbEonX1xRbWhiYV1XTktGTEhGeXRtqqekbm1okYyLmpKSfHp3Y2Bac21nVlFMSkdBYl1WYF1XYV5YX1E+ynMkkGQ5els9qms2VVJLVE1JZmNbj42KdndyoJWUp5mai4qKXlxYaGNdU09JVlNLWldRWVZQVFFLOTYtflAl0Xkrf1QqbEopUE1GT0xER0Q+UU5JbGtnkImHpJydgIB+RERCQkI8SkdBSUdATEtES0c+UUU0i1crdEciq2Qlznopc1EnT01ES0A6TUNBOzAtYVtZgHNzhHV2enp3ODMwS0RDSDs2QT43PTw1QDYojF8vfWE6fFYxjVwn45Ety4cuRT0xS0Q8SDo1PDQvSD07aV1dZF1bWlZWOzQwSzMpVy4iMy0lLSwlKigiW0w6w4cwkG04ZUwrsX86x4w3ZUEdOTgwQUA3PjIsTyspRzg0PDk0TjczTDg0X0AcXDYbKx0YIyEbNDIqV05Izowr15Qnc1IjhmQzjnNC","SAM":"PCARNx8RLBsRJB0YHSEtFhozFBY0FRg3GB87GiM+HyhGKDRWJC5RGCE8Fx45Fhk3FRk4Fho6FyE4JyIhPCERMx4RLh8WIiElFx40FBY0FRY1GB0+HihIMkRoOU90N093P0lxKDRYISZKFho6Fhs6Fxw9Fh09HiQxOiMSMiIZJiMjGB0yFBk3Fxs8Fhk6Gh9CJTJXRFZ4b4CeRVp/NUFrLjheHSZNFiBFGCJIFyBGGCBEGB85QSoYMCooHyg9FBk3FRo6GB09EhQzExc0SU5mkZ2xm6rAt73KWWB5ISVGGSNKIDVpJTtxLEBxHChTFRw/QTEnLzQ/HipFGiJGHxs+Ky9MeHqJvMLH3ubu0Nvkn7TL09/r5OvwoKKsQkpnKEF1KkiBLUqCLUV3GylQJCc0HidGGSVMGSROHSVNaW6D4+rxm6zBYH+fm6i4nK/BoLTJztvk6e/1w8bPhpGmUGCEK0N5L0Z7JTVnGRk1JyNHHi9dHzFdR1d4f4eaq7jGOFZ7XniTxNDXv8vV5+vv6Ozv3ebuz9jl5Ov2y87XRlZ8JjhqIC1fEhMyISpUHi9ekZ2y1+Dus7vMRl+BMFN5vcjV4+Xm4OLn7fP6ws7efZS2Ynikp7XU2N/vc3+UITBaU2N6Mz9eHS1cJThpucba1ODxzNXk19zj4ePl9Pb64ejzvMneoLHNgKPLnb7dpLTMZnqirrzTuMLMYnuWS1p4aouwIjBVbn6cvszc0Nrp4en35O375ev2xM/on7nYhaXJlrfZkbTcjrbdttHmtsLWfJS0n7LDcJi9JjFTaY+3XGt9mKG1xczX4er52+X3t8bfnLXQprjTtsjbuMnbrsTanr/gpsTgmr7gmrjbc5K3jKC3oLLKQ0lhR118XG6GhJClytLg0N3wgZS0dIywd5GzpLTOtMLUo7nVmr3nqcjo8vf7xtzwkLPZiq/W2eDo8/b52uHnipm1vsTOx83VzNXqdoescomscImpcJC7h6fKjK/XfqPPn8Dgxtvz6PH7zeT4pcXnl7LTv9Dl7fL63uX0eImix9DejZeqh5WxdIanqbbQtM3mn8jtttDxosTrjr3uvNr3oMzzps3upsrsn8vyk7TSpbfKxtLj2ODwdYqfZ3uXQluISGeTaImutcXd1OPxyeHy2uj5yN/3vNv23Ov4sdHtstHtosHim77clK/Jlqm9wM/h4uj4TV97c4GWOE59RmyXiKfFk6jEmqvJ1+Tttc/tkMb0dqbQvtHhmLXUc5zFXoy8k7TTpb3Yvc7mkJ+zmaK5Z1NIOEtxOk50Pld+a3uagJW1c4OjpLXQprfTep/EcJW6gpm2RmGSUHSjobvcy9/1z97xp7nUTWWJOEl0npeXpq/Cf5KpQ1qBM0V1YHGTjp61tb/O2uLrwMzcd4+vXHOaQFuOZoCxxdbq0t/xytXko7XRWXGcKE2R6e733uLxtcPTaZC1PUtwTF6ERlp7WXOTp7rS8PP12Nzkx87busTWoq/G0d7uvMfVxs/hyNLhuMXYZou5x9Pnt8XWkZ+7cY2wd4uqp629iI+VNDtMUV95mae99/r9+v3+8vf83+Lnys/W5+zxxdHfr7bH4OPtoKu2","ALS":"PCAQNx8PLBsPKRkOLRwPMh4PWiwdnUQyhFs/mWRRiF9LYVM9ZEwzWDsnPycWSycRUysTPSIQMR4QMh4ROyARNB4RLhwQLh0RMB0QRjAeUD0oXT0ofmVKl4xwbGRNjoFjdmlSaFlDU0IuWTEWZDYWSSoUNyESNiESOiMSNiETMyATMyATNiESUDcje2tPin1gcGhOgHVcfW9YintkdG1ZfnFaaFU9aDwbdkIbVTIXPiYVOiMURisVPCUUOiQVOiMUQCgXblU/qJ6BpZV6lIhuwayRuaaJsqGIzcOsoZN6ZlA5dEEfhEwgXzgbQygWPyYXYjgZUC8YRSoYQScYRykYbUgzw62U08Sptpt/ppZ6rKCDkolzkol1q56IeXBcckstgkogaTwcSisXQicXcUAbZj4fWTMZTCwYTDAdjnpi0cCiu6iMq5d/gXlno5mBfHNjYVlJeHRjbnBial1Lhk8kdUUhVDEZVDEcbT8egGA8c1c6XzsiWTcffGNJsJx/taiJwrOUzLydwLGXtaWLpJF0XFlLT1JLak8zlFkneUooVzQdbz4fXDQcdEwsoY10hXFeZD8jb0YmcllCf3BWmI12uaqLs6OItKSIqZp+OjgxSj0zdEYliF46c1pGbWFSjlYoVzgjbEovb1tCu62RZ1dGYkUxa0o1WllUNDQtYlpJi3tjk4VsT0k/RUE+WlFGblU7j35ghHpogGROpmAsdldCcV5Ijn9ekn9lq5Nxc19Ng3Fda2ZebGxrV1hWNTQwR0ZCa2hidG1kfXBeemxUc2NPbV1RkX5pkHVds6qeg3RfgXBYU0I1fWtSYVFBj3tiemVVc2JVbGFXaWVZTEpCiXprlY6Cem1hYFFHallKeGVWeGZUiHRgnpB3eGpaXE9DZFNIVEQ6TDw2UkM7b0pZgFdVeUc+c1NDYUk5YEs/g4N+nZ2Xwby4k46Gb2FQhXZfbmRRTUAxf29bjXxmjnpsXFNNc3VwYF5WgFVgkGByf1Fce1VXln52kn5yemthkI6HtrWtyMbAtbGqgHNneWBOlYFqfm5cZlxRdXBqvby4g4aFZl9Wc11UoJiWbWFVoFg7slQ1UDAiPzQpZmBPYFxRk5SMgoKAenZxs598dG5knpqUr6qnr6ykpaWfbG1uR0hIcmpkoJiVdlpJrVYygz8mMyQaJRwSST4xaFpOWlBHW1hUUUk/iXRWYFxUgHhum5KJdnNrc3BqVEAyLyghZWJflIyKbUk5oEAatEcZhTsdJxsPJh0Tc29rU0tDOS4kcFtERTQkkYNkhnVaW1A/XVxaWFpcTU1NKyYdTUY+kIiFS0tMYjMekj0TZUk3NzEkOTIqc3FwfX18TUpFNiobQS0cp5h0m41ucGlacG9ubW1vYmBdbmdXaGBViIB7RkE8MRwOUjcjcWhVcWZRXVdOgHpvcG1sdXR0XltZU09MamJPW1RKV1ZTaWhodG9reXRqiH9vdXBkcWlhZFpTNiwiTUAzRT85bWFQiHxrnI53fXNodXJve3t7VlZVKistKywtRjEocldFeGRShXJfjoBolotyY1tSamBVamBUaV5UeWtiiHNjq5F3o4RtoH1nknplcGtkLS0x","SVK":"qFpEoWVbnG9pspCPyLa018vJ3czI0ayimmNYoFVFolVEnk8+oVpJzZ+T6tnX9vT05uboysrMzs7PxcXIt4V3yKmjzrq34tbV8e3s+Pb37eztxr/BooqFtoZ6wH5rpFlFqm1d27+49e/u+/v76entuLjAp6eusbC107253tTV1NDT6unq7Ozszc3RkpKZn5+k2dfW59/c4dDHs4V1qXhs6+Xk9/b2+Pj49vb31dXbr6+4nZmu6OHgwsHFpKSq0dHStLS6bG52aWxxx8jJ+fn5+Pj49fX03NXRjVdK29XS7+/v8vLy2tvfvb7Gq6y6jIaz4d/fpqesfH+Gw8PElZeZTE9bg4SJyszNrK6xhIWPcXR7dXR7l1E9oYF60tHRqamrgIOKbXB8f4CQd3auy8vPpqiuYGJtlpieZGVvWlxkpaWmr7Cvg4SIXl5oj5CXzs7PoYF8nHdvy8rK1NPUs7S3pqermpuke3ybk5Obf4CKUFZgW1RtWll8TE5ek5KVf36ChISKra2x3t3f7Ozs3NnZd2hwtLG429vb09PUp6erk5OakJCZmJieUVRfXFhotIy+n5+rIiZHWVl6nZ2ku7u8vr6/09bW5ufn3t7fc3aFZGd0w8PDrq2ubnJ6pKWts7O4hISHUFJcYVlxOjRUgoO9WVe0SUqIVVZnYGJuWlpoXF9nu7u+09PVanSPTlyDnqCorKystLS5wMDErq6zcXJ5PD9JTElgWWZ7rrzPYGHDYWGbdXaAd3uCf4KMlpeempqenJqgSkBcaU1TYFhkmJynu7u6x8O8q6enaGhvPD5IQUVPYml5a2iJW1mETExik5SZra2vpKepxMXG5OTkjoyRRz1gf19PYVI/QUdWhoBpyatnwad8Nzc5ZmZrTk9WPj9GODdIVldggoKKW1tni4uQnZ2gxsbH1NTUtK+iWlBCODI/NTQ2RERItJtJ3KZB1J5HOjk7WVpbSUtQhIWGZWduSUpRlZWWnJyfc3N5WlpjoqKjsrKyb2c1TEUzQz1MRjwvv6dF7s9X8NhG6tA4PT0+QEBCQUFGf4CCdXZ5NjY/a2twmpqalZWYhYWJeHh6QT9IOjRBRT1NOzVLlXA436JB3Z9B4K495rg4NDQ1PT0/SkpLeXl6fH1+TExRQEBFi4uMpaWlrKyscXF4NzBMNS5LQThXTkFRqHc1nmo4mGo6r3w4x5U5MjIyQEBAVVVVdnZ2hYWFhYWFfX1+cG9ramlpc2lfQTszJiUpRDMoeFYtY0ooRTcuQjc5ST45aFk6mYA4MjIyNTU1Ojk7RkRGYV5abWpebGI0dWlDKScmODAsQTQjLCgkSj5JWkcsMyswLSczLiwzMi03Qjg9Zlc/NjY2KyorKygtLycuQDcrY1AfeWUfZE0iMyokLScsMCotLCcpMyw4KyUsLCQsNC0vOzM3OjI8ODBARTxDMjIyJCMkJB8kJh8mLicjRjgfSz0fNiwqNSsoQDIfPDAfMy0uJCIlJiEoLCUtNy81PDM7Ny89NzBANzA/NjY2IyIjHhweHR0dIR4hJR8eKB8eKCAnNy0kVkEeTz4dLiggIB8gIx8lLSUvMSs0MCs2MCo4MSs5Mi06","SP16":"PCAQNx8PLBsPKRkOLhwPNB0Oe2lhm52gtLCu4t3c4dzZ6eTiXFVPKyMbNykhTSkSUysSPSIQMh4QMh8ROyARMx8RLhwRLx0RMB0QPiMSnI6Gd3NxZV5ZyMO93NbT4t3bT0Q+LyQeTDYtXjMXZDYWSSoTNyERNiETOiMSNiETMyATMyATNyASSykUd2BTTTYoRT04kod6v7q13NrXbmZgOSYhTzUqZjoadkMbVTIXPyYUOiQURSsVPCUUOyMVOiMUQCYVWC8WYjUcQi0dLicgc2lZtq+mgnNqs6iiknVuWzonc0IdhU0gYDkbQygWPyYXYzkYUC8XRSoZQCcYRisZYTkfdD4dVDQgODIptKmZtqWYpIRujXRktaukbE8+e0UejVAhaTwcSysXRisZc0Icaz4bWjQaSywYTjQhalpNWkEzRzInRj81qZ2Qr56Myrmkn498wLKjcFNAg0khmVomdkYgUzAZUDAZbz8cgUkfe0UfYjgcWTsnbWNYWFBJNTItPDgvVExArKGXsaaas6mafm9iVzYhi00io2Eog0whYDcbbj4eXTQbekQfjU8jhEokX0IsZWFYXFtYTk1KOTk1Lyogem5fx8G2xrCVZU44WTMakVEjs2orlFYkeEkmd1I3YT4hZ0wvbVdEgXJoWlBDWlhSW1tbXFxcV1ZTRz4wY1dITEU7pYdiUi8ZaTocoFklxHczrYNcoJiMmXVYsoZBnYlGgnlglo58gn5hhIBxm5mZlJSUfn58cm9VgXpaa2NMlYJgakswdUIfpWAqqXtTm5iSaGRdZ1E8rWgtpW85ZFQ6TUg6fXdtYl1ThYKAlJOUm5qYlJBziYJceXBTkIJooIBemF4rkGI4dltJlpKNl5KHhmlOqFkkkWdNYVpVQjw5RD47QD04Z2Vjo6OjqqqqcW9pSUQ6R0E5X1xUjod6gWVPjHJbclxCYVxURkNAW1BFjFhBgX57SkQ/SklGTDswYkw9VFFLkY+OsKyndHJwVE9JXltViIV9fXdugXlvgXFgWE9EgIB+jIaAVkc+hn14XFBIRjIkPzcyhVY3allNVlJKYVtVsKiRk5GMfHRpVlJLYFdMRUA3UUg8XlFDNzMvdnV1Y2JgW09CbFpMe0wrmlIecEcqopCEf3hxS0lBTUxJoqGft7e3j42JcGhbMiwlKiUgTD0tbltJSkM5VFJOUlFNhWE+XzwlrVcbuF0dqYJr18zHnJGJRkRAPj07jY2Mra2syMfGdHFrMi8oLikldUspclpBX0gxUk1DQj87pmkutVwau18asHFB0sa+0MnBc2pjQj03ODc2YmJgrq6tubi1yMfGU1FJZE40vnImblIyrGszV0o9R0I+tnAsymodwnAuw6OI0cCyubGofG9kVEk/NDMwS0tGpKGUqKGJurSpnJKGgFYq4Igpv3kozIItlmo0bF1KvH4x0nAgwZlzyKiLzKeHkIqChHtvQjkwOTInWUswemlD18aDs55uvqx+oG8r5pQq5ZQq5Zcr35QrmnAy0JEvvn09tI5bvaKD08GyZF5WX1dPUkQ5j2s3k2YrV0gssZZc48mAw6VXoXAl6Zsn6Jwm6J4l6p8n5Z8o6aQp","SP12":"PCAQNx8PLBsPKRkOLhwPNR4PPyIRNyAQaF9Wk42GNCgdJRgNRjkwtK2phnZsUi4XUywTPSIQMh4QMh8ROyARMx8RLhwRLx0RMB0QQSQRTikTVj0vurOuRzovKx0RKhsPKhsQVUg/xL24dFA3ZTcXSSoTNyERNiETOiMSNiETMyATMyATNyASTSoUXzMZhGxbopiRLx4QLR0QLx4RLR0QX1JHppaLdUordkMbVTIXPyYUOiQURSsVPCUUOyMVOiMUQCYVWC8WajYYXDcgp56YeG9nOikcMSAUNigagHVsZUo4dEIdhU0gYDkbQygWPyYXYzkYUC8XRSoZQScYRykYYzYadjwYXTAXRCkZjn92kYZ+QTEkgndsbF9TVjolekQejVAhaTwcSysXRisZc0Icaz4bWjQaTC0YTy4aZzYagUAbaDQZRykXTjkql4yErqijq6GaUDoqWjokg0kgmVomdkYgUzAZUTAZbz8cgUkfe0UfYTYcWTEacj4ejEofcToaTy0YQSwbTz4tfXFmVT8xSC8dVzEZi00io2Eog0whYDcbbD4eXTQbeUQfjk8hc1ZFhnt5hGJPllMnfUEdUC4XPikXRC0bRi0bRioYSisXWzMZklEjs2orllYkhUohmVQjWDMcZTkfbUw1amZmfHt7n52YnH5sVTIePTEkjnVXdF1FRjMjQSwdRy8iZk9BmlktyHUtuWoqtGUouWcoZTweOy4ndnBuiomKlI+Mp6WisK+xYF9eXlRNnYZvt6CHq56Mi4J7Sz46cmtqkXVh0YIx2IYw1n0sznYqkFEgPTMqWFhaZmFgc25te3l5f35+g354XFlZop6doJqYraelqqamfnt7joyMoJmXrHk74Jcx4JIv3IssoVMfSTAfNTMzOTc2VVJQTEpIPDcyU0lBaGdhwry4urGq1c7L8O7t5+Tco6Cbfnx8hGZG34co3oQp3YYplksgXjcgNTU0Ojk3QUFCQD8/HhwZKiUgUFBVcXN6iYeKgIGKhIWGZGFcVlNSZmFitm0u2Xgn13Mn2XUonk0dVjQeLSwqRUA4VU5EQTozKyUlUk1JaWRiW1thWVtgXl5nT09VPjxATEtMbGZkznQk2nkn2Xgn23kpqVIbcT4ZSDwtXUg7ZEY4ZUY4PyIfhnVmmIhzX1ZMUVBOWVpaOzs9Ly4uNjY2d1tD2nkk23wn3H8o3YIpsVUaqVYaeU8xSSIeShwaTR0bSCYiysKvl4x2bWVbhoWEhIWHT1BSODg3MjAugVAn3Hwo234p3H8p3YApul0bslkaZy8UbjQWbjUWRRsYTzIruauYPj09W1pZkI+OYF9fJyYlODg4MS8silcpx3Yu14At3YYs3oYqy2odp1YYgkAVx2UbeDwXQR0ZW01Jenl6VFRYQ0JARkRDLSkoLiopQ0NDOTk4SUZDb2ljknFKyIQx4pMv02waj0kXTyQTdTkWPxkUOxsZPzc3YmVpQEFFKiYjLSsnIRsbIx4eNjQzNzY1OTc1Xl5dm5ucqZBu0Y830XIWWiwRMhUSNRUSNxQUNRoaMCwsTk5OTkpOOTc5MC0sJx4fJx0fJR4fKCYmLCsqMzMvcnNztrOxbFY8","SP08":"PCAQNx8PLBsPKRkOLhwQNh8QPyIQNh8PKRkOJRkOJh8VPTw0KSYkQ0E9QUA6MSwoPygWPSMQMh4QMh8ROyARMx8RLhwRLx0RPy8hXEYzUjEZPyMQLxwPLiAWOzUsNDErQz87Q0M9NjMuQiwcZDcXSSkTNyERNiETOiMSNiETMyATNSQYYVFCqpeAeFk8RScUMyEUOjIoPTsyVlNKUU1HOTg0NysgYjgZd0MaVTIWPyYUOiQURSsVPCUUNiIUQjYsWk5CqJiEfGtXSUA2KyghODUvUlBHXVdPWldNOzozOSoeaD4ig2BEXTogQygWPyYXYzkYTzEaSz4zRz02ZVlLnY12jH5qbGZaSEY/UkxHW1dNX1lQaGBWUU1DPTgvjX5xsJyJYDofSSsXRisZckEcYkEoV0xAV0xAYVVGl4Zte25bWVNKaGNZcWlcem5ciHdjqpV8tKGJm4x3fHBiXFFDUD4tSzMgUDAabEEgd2FKb2JSXVJEhHVgkIFrbWNVUEpCcGpfbWJUfnBcfGxZnopzmYh0vauVi4R3Ly0oa2heYk8+bUAgXzsjhnJdb19OcWJQr5uAkoJtbGBPdmhVfW1dXFBCd2dUdWRRjXhghXNXoY98ysa/VlVSfHhufWhVmFcmWTkif2tXZVZHkn9roZKBa15OfmxWiHZfh3ZhPzYrd2hUZ1lGd2ZIX1E6mIp8oJaLj42Jb2ZZe3JioGQ3bkktemdVZVZHhnZial9RQDcpfGxYjXtlgnFdQTksWE09W1E/e2pOZldBl4t9kYuDYmBbeG1blodwonxacU81altLXE8/b2JST0U5X1BAcWRTdGpcb2NTg3ZiUEc5KyUbXU06QjYnTkU5X11bKCYhRDwyaFtKj3pgTD8xT0Y5RT4wU0g5V0g6Sj0yXVNFamNXe2pXcGpYYllJU0AtWkEpNiwaY1g/RT0xGxgTMy0mTEI2aFpLOzYwR0M5UUpBTkc8VEs9cGNRXlZIaFxOf2tXbGNaV1FJUEIvX0YuMykacmJFh3ZeKyUdLyoiUEM3NzEnNC8mTTYiUzwoTT8xUUtAVU1CWE9BX1JDX1BAa2VbXldPVUc0QTcsHBcPRTspVUs4OjMpLisjTUU6S0I5XEMvolMepVYdk1AdVDojODUsQTsyQDowMy0lS0hEZF1UXU04Vkg5QTcoWU04Uks+OjUsLSojWFNFZFRCp1EatFobuV8evGAfq1sfSS4YKyghPTowOzQrTEY8TUY9bF1HPTMocF5KaVxJTUlJLywqJSIdUj8oxXgtul0bvF8bv14bw2QewmEceEIYMSohMSwlSUE0UUg8VU1CXlA+YlM+aVpNWFNXRENPHhsXIh8aUDsj0oApy2odzGobzmkb0mwc0G4doFccQC8dLywpLSgjRTwxUEU4c2dWamFXTUtSR0ZUMjA2HhoUKichWEIm2I4u1m8a2HUb0nEasmQieUshUzwkPjUpPTg3NTQ5Pzw5XlhTbmllUVFaS0lNXU4+OCweHxwWKSYhd1cn35ot23gXuWkdc08tPC8hNC4jOjQpPzksPjktQzsxJiMgPzk1SENIMiwvQzktb1YyuHshcE8cgVwf0pMm6qQp","SP29":"OSIQNyARLRwOKxwQLx8SNB8QPiIRNh8RKBsPJhoPJhsQJhwRJRsQJhoQMCETQCoWSikSPSIQMh4QMh8RPi0aPzEeNygZRjcjSTokTT0lRzgiRjghRDYgOi8dNiscQjckQTUjNSobRzonSjwoVDAWSCkTOSYXNiETSjslUUAoSjkjT0AoRzgiUUEnUUIoSD0mTkEnSz4mQjYiST0nRjklQjYjRDQfUDwlVD4mTTciT0EvOiYXWUguXksuXUssWUcrSDYfVkUoV0gqST0oUUMpU0QpVEUqTUAnSz0nSzsmSTEbc0EdUjwlV0k0WEo2QCkZXUIjbVYwTUEoMCwgSDwnYlEwYU8uXkosW0ksW0ktWEgsVEYpV0cqVkMoTDMdXT4lVEQsU0QrT0AqRi4bblIsclsvYE4uVkYpaFMuY1AucFgwblcvbFYvZVAuSz0mPTUkU0MpZE4sW0ktZlAxbFQxaFIwW0cpUTEbgGQzhWo2d2Q8bloviWw1gmc0hGk2fmMyfmU2cFkxXkstYlAwcl83dVozd1wyfGE2eV02dFkzb1Uwa0Egh2gzknM3k3U7jHE1k3MylHU2iGw2hmo1im43gGY2eWA2clo0aFQvfWQ2imw4ims4iWg5g2Y3gmU3jFQmiGk1l3Y3mnk3nHw3mHk5fGQzf25Ln4txUUQoh2s5kHE7h2s6l3Y9j3I6lXc9k3I6lHE6j285i2s3qmMpWUkpf2QymXk3k3U2X0wrb2VRo5yRmohtgXdhfWU4o4RBpYZCdF0zY1Ivim87h2s2knE6m3g9lHA3wnAqZVUuhWs1lHQ3jm81Z1Isk31St59zwrGStaeEgm1AqIxHt5ZKaVgydF40mnpBoX8+jW03pIJAq3ox14krZlcxkHQ2oX86m4BAeXRqrZtwz7h+1LuLnYJKemM7jnRBvp1Wk3tIa104kHg/pII+rIlAoXc0xncq3YYph2s1ooNBtpdJb2hYo6Kfx8XCh31fiHlRd3BhrKyolIRfuJtcw6Rfr5RVk3xHqohDhmo0jlck2HUo2HUnUUYtgGk+l39KqaWdn5+cqKilcHBuo6Oii4uIo6Oih3pdtJdXt5lWooRGhms2bVk0XU40kFoo2Xgn2noocmE8hHFJdGZHf3lvxMO/nZyZg4OAmJeRu7qyx8bCt6yRt5lbk3lEdV82WUsxWU03Xk82nmAn2n0o3YIqtppdjX5YioR1wsC60tHN09HNz87KzcrG0dHK0dDMxsK4knpNdF84Y1M2Rj0tV006UUczWEQqsWoo3IApq5Nlt7SwyMbDy8rEzMvHzcvIyMfCwb+9zs3Is6+rbmhck3tLYVEwTEM0SkAvbF1DV002clAq0H4q3oYqaWBSwL+9rKqlsrGsxcXBwsG9qaihvb28zMvI0tHNmJOEg3BDSz8mTkUzV0s2YlQ6aFo9WUkvsHQr4pQvQT42wcC/ycnIqKekhIJ6gXpqZF1Oj4yI1dLQ0M/NtbSwWlI9PDQkPDUnWU88S0IxYlAxUEQyiGIq4ZstIyAXX11YbWhaXFU9a2BFZVlBcmVJeWxSt7SvxsXDubi1SkU5NC8gNTAiSUEyT0Y3TzwjaFMpQDYmd1kl","SP31":"PCAONh4PLRoPKxoPMB0SRzEkcVtOoJaOtLCthX54Z15Yd21oa2FbTEE6YFBHXTklVi0TPiMRMh8RMh8SOyAQMx4RMB0RMB0RPCkck4N5qpiLj39yVEY8RTcuVEhBbmReioN9nZeRkoZ+gV9HaDcWTCoUNyESNyETPCMSNyETMyATNCATOiQVXj0mXjIYUDYkTD41UUU/g3t2jIR9VUg9PC0eQicUajwbeUQcVjIXQCYUOiMUSSoVPyUUPCUVOyMTOCggQ0lWSGyRSnutToO3fJy3jI6NRz43LB0PMyESRikWdUEchkwfYTkbRCgWQCcWaDkZUTAZPywiPkdbU2uYW3ioZpTFa5vMscrk4uzz1ODm5enpkIqFQC0hSywXfUYej1Ehaj0cTCwYRysYYzwjTUBBSlZ0VWaPXGuTVnmsk7DQy9Pb6ezr4OXm3uLk+vr79/f2o5yWXD0qhUogmVsmd0cgVTIZVDAaSklYTVmAVWWTVGmRX32ndJa7rsTS1dvbytbVvczMyNDQ5ujo8fPz0NfXi3twjVEmpmIphUwhZTkcdEAeTFl9U2SRVGeYYH+qmq27rL3DrMLCuLyLm6WUkJ+robO8wc7P0NTU09vbvcXEkVw2uGsrnVoljE4ioFcjT16IUWSTUWyehKK6mbO5pcDCna+srLCFwbxzlKGttb+ytLictMG3zdHQ1d/emoZzzHctwm0qumgnvWooT16JUWSUUmydbpGzmLe+o7q2sreAk6Odpq+b1cql5Mdz0KY70b+Hyb6e2t7dtLu4yH0w2oow2IEs0HkqUWGOVWaWU2iYU3Kke6G+nre7mbCmk6yssrKd9+KZ06xPypstw5tJyKtk0NDGyNLStYRE45gy4ZIu3o0tUGKRUGOVU2aYUnOjcpWuobm5nsDDpMPGtLGV+Np92LJSt4o0tog0xqVOwL+sydHSspd53IMl3IIo3YIoUWGQVWiWVWeXU3CjeJq4oMjNoczOoMnMrbu22sBp78ph5bhF1a5LsptXrq2dqK7Axb66wHIx13Im2HQnU2KNVWaWVGeXUGaaWHepbpS5hK/EncvOsMvNn6acw7R5x61nmIpmk6Cap7q2gI6YoKKfunY+23kn2nspXmV6U2WTU2aXUGebU3itUYC2e6jHrdTWttTVnLS5qcDCobazeYqPg5Sar8rMjbXCjqi0sINh2n0p3YIpg5epdY2sVm2fVHOoY4q4kLXNttbbvt7dwdrZts7Pm62xf46RsMbKqL3CirTQZKDNYpTBdICTvXk53IEptdbXvdvcu9vcutrbwN/du9vcqcvVirDIgabDoL3Ls8zRt9DTrMbLi56ybHFxhXxhp5hob3t+e3RvvXg0YXOViKK1n73Jp8XOmbbAd5atUG6RTV1+VGOBVmyNYoKgbY2rWHOSXGiHa212b3J/aXWEZ3WFZIGpb3V7UmCLVWWNW26SYHOTWGmJUmB+V2OCXGeJYGuNYGyNXGiJXmuLX2uLY3KWY3OWVGB8TlNXWHSSWnihfXVjV2iRVGGKVGOLV2eQX3GaXm+YXWyTXWqOXWmNX2uOYW6QX2yQYXCUY3ScWWZ+j2kv2JUmy5Muw5Ax3p8q","JU":"PCAQNx8PLBsPKRkOLhwPNR0PTjMmOyYaNSkdVE5CLSMZXV9QMCohNywkNSARTSgRUysTPSIQMh4QMh8ROyARMx8RLhwRLx0RMyETVEAwkId8dGxhgYR0cHFiMCQZSUU5foV4f3x1V0k7XDQXZTYXSSoTNyERNiETOiMSNiETMyATMyATPSodiYN4kpSGkpWGYFxOPzUoNSgcMSIVTEc6fH9wjIuBelpAdkMcVTIXPyYUOiQURSsVOyUVOyMVOCEWm5WOiop9k5eGXEo1OiYVPi8fUUU1Pi4hMSETUUs7hoqBfmJIgU0lYTgbQygWPyYXZD0dY1A/UDwuUT8zn6GYmJ2OfWhSXjMaSzUkko15W009V0o7WU4+RjosenxsiIp1no9+ZzseTzYjRiwacUQgfm1ZalNAem9go6eYjYx8gFM0aDQZaFZEi4VyQ0AzPDEllZJ9ZlpIcW1dkJaHk4t9e1k+aVtKVDYfclxEj4d0f1U1bFdBp62bkpSDjHFUbzoebmBNgHtnQE5FPjkviYNtal1NeXNmlpyLloduimA9hXxqc1E7e35rm5uIkXValpGAjZeHi5ODlpqJhnxqjod6cWZVe3hmgn9scmhRa2ZYjZGDho+Bl4+Bk29QnJqIiYFrZ15OkJSEmJyOmqCRcHptPU9MV2pneoN1rLCjm5aIXEs5TjYjalxMnqeYY3lyQ1lVg4h+qbCfnKGMjHhadVxCfGRKeW9YkIBldXx0Q1VRQFZVO0U+lJ6Ppauce3JgYEg1n6GTc31yQlNSRl5dio57n5FtoIRZs3E0iop3jnhcaWFMk2M3iYl8gId5eIZ4PkQ+fnlslJ2NbX91W3NtlZ2NZmphYGlkfIR4mpV8iXRKg3RRo5Fum6OSlZmKgXVfomk8nntZnXpYoZB6NzYyZl9OWWtiTWNcQFlWVW1pZ2FSgGtTqYllq4VZqHY3jIhrjpWJim9amJ+MmqGQk5OBlXpXo2xApGM2gX1qLzg0QmFgPU1KQlhVQGNiY0k4o14tvXk2spNzko+AmJ6MkJeCmlgwmI98nKKSmaCOkY98mYNtmW9Smp2KTE1KPlBPPFRUNVNSQU9JlYBip29Fp41wioZxmp+OmJ2Mo4xoq1gjrZJ9mpuRm6KRnKOSkJOChH9tg4Z4a25kOT86LDg2Mjo2WlxOfnNXiHdkj5B9n6WSnKGPpamfupBjsVYcsWAoo3ZQmZeMlJmKl52NjZSEe3BcmpyMVVlOLDg1QUM8iIBqgXJYjpOEmKGOl5yKlox3r4xn0YQ4ul0bu18bumEnsodmfWlOhYZ4hIh4iXZbmnNLgIJxPkVASElDqHlMjnlajJOAio6BgXdlvKOI04k73oYqy2odzGoby2kdsX1HvXY5qoxomXZMmG1Aw3MrenxlPEQ8W2NVvHYxlnZIl31Wm5F/uIAwwotG4Y4u45Qv1m8a1XQcwo9asI1b2Hkfu4A8yII4230g14Emhn1XU19QdX1mzoAk2Yso2IosqZp53ZUwu5xf0qFP558u3HoY0Ik4t7KX0IUw2oQkvJhn0ZFC4oYc4IgeqoA2ZGpWknpK45Me5pch6JgjtrSVz59D0KxZvLaJ5aYy"};
+let bossShotVecs = null;
+function bossNormVec(raw) {
+  let mean = 0;
+  for (let i = 0; i < raw.length; i++) mean += raw[i];
+  mean /= raw.length;
+  let v2 = 0;
+  const out = new Float32Array(raw.length);
+  for (let i = 0; i < raw.length; i++) { const d = raw[i] - mean; out[i] = d; v2 += d * d; }
+  const std = Math.sqrt(v2 / raw.length);
+  const norm = Math.sqrt(v2);
+  if (norm < 1e-3) return { vec: null, std: 0 };
+  for (let i = 0; i < raw.length; i++) out[i] /= norm;
+  return { vec: out, std };
+}
+function loadBossShotVecs() {
+  if (!bossShotVecs) {
+    bossShotVecs = Object.entries(BOSS_SHOT_REFS).map(([id, b64]) => {
+      const bin = atob(b64);
+      const raw20 = new Float32Array(bin.length);
+      for (let i = 0; i < bin.length; i++) raw20[i] = bin.charCodeAt(i);
+      const raw10 = new Float32Array(10 * 10 * 3);
+      let k = 0;
+      for (let y = 0; y < 10; y++) for (let x = 0; x < 10; x++) {
+        for (let c = 0; c < 3; c++) {
+          const p0 = ((y * 2) * 20 + x * 2) * 3 + c;
+          const p1 = ((y * 2) * 20 + x * 2 + 1) * 3 + c;
+          const p2 = ((y * 2 + 1) * 20 + x * 2) * 3 + c;
+          const p3 = ((y * 2 + 1) * 20 + x * 2 + 1) * 3 + c;
+          raw10[k++] = (raw20[p0] + raw20[p1] + raw20[p2] + raw20[p3]) * 0.25;
+        }
+      }
+      const leader = EXTRA_DATA.enemies.leaders.find(item => item.id === id);
+      return { id, name: leader ? leader.name : id, v10: bossNormVec(raw10).vec, v20: bossNormVec(raw20).vec };
+    });
+  }
+  return bossShotVecs;
+}
+function detectBossShot(image, anchor = null) {
+  const vecs = loadBossShotVecs();
+  if (!vecs.length) return null;
+  const iw = image.naturalWidth || image.width, ih = image.naturalHeight || image.height;
+  if (iw < 24 || ih < 24) return null;
+  const sc = Math.min(1, 1000 / Math.max(iw, ih));
+  const W = Math.round(iw * sc), H = Math.round(ih * sc);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(image, 0, 0, W, H);
+  const px = ctx.getImageData(0, 0, W, H).data;
+  const W1 = W + 1, S = W1 * (H + 1);
+  const sr = new Float64Array(S), sg = new Float64Array(S), sb = new Float64Array(S);
+  for (let y = 0; y < H; y++) {
+    let rr = 0, rg = 0, rb = 0;
+    const row = (y + 1) * W1, prev = y * W1;
+    for (let x = 0; x < W; x++) {
+      const p = (y * W + x) * 4;
+      rr += px[p]; rg += px[p + 1]; rb += px[p + 2];
+      sr[row + x + 1] = sr[prev + x + 1] + rr;
+      sg[row + x + 1] = sg[prev + x + 1] + rg;
+      sb[row + x + 1] = sb[prev + x + 1] + rb;
+    }
+  }
+  const sample = (x0, y0, size, n) => {
+    const raw = new Float32Array(n * n * 3);
+    let idx = 0;
+    for (let ty = 0; ty < n; ty++) {
+      const ay = Math.max(0, Math.min(H - 1, Math.round(y0 + ty * size / n)));
+      const by = Math.max(ay + 1, Math.min(H, Math.round(y0 + (ty + 1) * size / n)));
+      const rA = ay * W1, rB = by * W1;
+      for (let tx = 0; tx < n; tx++) {
+        const ax = Math.max(0, Math.min(W - 1, Math.round(x0 + tx * size / n)));
+        const bx = Math.max(ax + 1, Math.min(W, Math.round(x0 + (tx + 1) * size / n)));
+        const area = (bx - ax) * (by - ay);
+        raw[idx++] = (sr[rB + bx] - sr[rA + bx] - sr[rB + ax] + sr[rA + ax]) / area;
+        raw[idx++] = (sg[rB + bx] - sg[rA + bx] - sg[rB + ax] + sg[rA + ax]) / area;
+        raw[idx++] = (sb[rB + bx] - sb[rA + bx] - sb[rB + ax] + sb[rA + ax]) / area;
+      }
+    }
+    return bossNormVec(raw);
+  };
+  const dotOf = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
+  const scan = (xMin, xMax, yMin, yMax, sizes) => {
+    let best = { score: -1, std: 0, x: 0, y: 0, sz: 0 };
+    for (const sz of sizes) {
+      if (sz < 20 || sz > W || sz > H) continue;
+      const step = Math.max(3, Math.round(sz * 0.11));
+      const x0 = Math.max(0, Math.floor(xMin)), x1 = Math.min(W - sz, Math.ceil(xMax));
+      const y0 = Math.max(0, Math.floor(yMin)), y1 = Math.min(H - sz, Math.ceil(yMax));
+      for (let y = y0; y <= y1; y += step) {
+        for (let x = x0; x <= x1; x += step) {
+          const c10 = sample(x, y, sz, 10);
+          if (!c10.vec || c10.std < 22) continue;
+          let coarse = -1;
+          for (const item of vecs) { const d = dotOf(c10.vec, item.v10); if (d > coarse) coarse = d; }
+          if (coarse < 0.52) continue;
+          const c20 = sample(x, y, sz, 20);
+          if (!c20.vec || c20.std < 24) continue;
+          for (const item of vecs) {
+            const d = dotOf(c20.vec, item.v20);
+            if (d > best.score) best = { score: d, std: c20.std, x, y, sz };
+          }
+        }
+      }
+    }
+    return best;
+  };
+  let best = { score: -1, std: 0, x: 0, y: 0, sz: 0 };
+  if (anchor && anchor.height > 4) {
+    const ax = anchor.x * sc, ay = anchor.y * sc, ah = anchor.height * sc;
+    const localSizes = [];
+    for (let f = 3.2; f <= 6.2; f += 0.35) localSizes.push(Math.round(ah * f));
+    best = scan(ax - ah * 11, ax + ah * 2, ay - ah * 9.5, ay - ah * 0.4, localSizes);
+  }
+  if (best.score < 0.78) {
+    const minSide = Math.min(W, H);
+    const sizes = [];
+    let s = Math.max(22, Math.round(W * 0.04));
+    const maxS = Math.min(minSide, Math.max(Math.round(W * 0.32), Math.round(minSide * 0.92)));
+    while (s <= maxS) { sizes.push(s); s = Math.max(s + 4, Math.round(s * 1.14)); }
+    const direct = Math.round(minSide * 0.84);
+    if (direct >= 22 && !sizes.includes(direct)) sizes.push(direct);
+    const full = scan(0, W, 0, H, sizes);
+    if (full.score > best.score) best = full;
+  }
+  if (best.score < 0.58) return null;
+  let fine = { ...best };
+  const radS = Math.max(4, Math.round(best.sz * 0.16));
+  const stepS = Math.max(2, Math.round(radS / 5));
+  const radP = Math.max(6, Math.round(best.sz * 0.12));
+  const stepP = Math.max(2, Math.round(radP / 4));
+  for (let dsz = -radS; dsz <= radS; dsz += stepS) {
+    const sz = best.sz + dsz;
+    if (sz < 20 || sz > W || sz > H) continue;
+    for (let dy = -radP; dy <= radP; dy += stepP) {
+      for (let dx = -radP; dx <= radP; dx += stepP) {
+        const x = best.x + dx, y = best.y + dy;
+        if (x < 0 || y < 0 || x + sz > W || y + sz > H) continue;
+        const c20 = sample(x, y, sz, 20);
+        if (!c20.vec || c20.std < 24) continue;
+        for (const item of vecs) {
+          const d = dotOf(c20.vec, item.v20);
+          if (d > fine.score) fine = { score: d, std: c20.std, x, y, sz };
+        }
+      }
+    }
+  }
+  const finalSample = sample(fine.x, fine.y, fine.sz, 20);
+  if (!finalSample.vec || finalSample.std < 24) return null;
+  const ranked = vecs.map(item => ({ id: item.id, name: item.name, score: dotOf(finalSample.vec, item.v20) }))
+    .sort((a, b) => b.score - a.score);
+  if (ranked[0].score < 0.72 || ranked[0].score - (ranked[1]?.score || 0) < 0.14) return null;
+  return ranked[0];
+}
 function banShotMessage(message, status = '') {
   const el = document.getElementById('ban-shot-status');
   el.textContent = message;
@@ -353,25 +507,31 @@ function banShotPick(file, applyImmediately = false) {
           }
         }
         let enemies = null;
+        let enemyAnchor = null;
         try {
           const textResult = await detectEnemyText(img);
+          enemyAnchor = textResult.anchor || null;
           enemies = textResult.complete ? textResult : await detectEnemyShot(img);
         } catch (error) { try { enemies = await detectEnemyShot(img); } catch (fallbackError) {} }
+        let boss = null;
+        try { boss = detectBossShot(img, enemyAnchor); } catch (error) {}
         if (sequence !== banShotSequence) return;
         const bondsOK = result && count(result) >= 8;
         const enemiesOK = enemies && enemies.complete;
-        if (!bondsOK && !enemiesOK) {
-          banShotMessage('未能识别，请使用包含核心盟约、附加盟约和敌人分组的完整开局截图。现有设置未改变。', 'error');
+        const bossOK = Boolean(boss && boss.id);
+        if (!bondsOK && !enemiesOK && !bossOK) {
+          banShotMessage('未能识别，请使用包含核心盟约、附加盟约、敌方领袖或敌人分组的开局截图。现有设置未改变。', 'error');
           return;
         }
-        banShotResult = { bonds: bondsOK ? result : null, enemies: enemiesOK ? enemies.groups : null };
+        banShotResult = { bonds: bondsOK ? result : null, enemies: enemiesOK ? enemies.groups : null, boss: bossOK ? boss.id : null };
         const bondText = bondsOK ? '禁用盟约：' + (result.off.join('、') || '无') + '。' + (result.missing.length ? '未识别盟约：' + result.missing.join('、') + '；保留原设置。' : '') : '盟约未识别，保留原设置。';
+        const bossText = bossOK ? '敌方领袖：' + boss.name + '。' : '敌方领袖未识别，保留原设置。';
         const enemyText = enemiesOK ? '特训敌人：' + enemies.groups.join('、') + '。' : '敌人分组未能完整识别，保留原设置。';
         if (applyImmediately) {
           applyBanShotResult();
-          banShotMessage(bondText + ' ' + enemyText + ' 已应用。', 'success');
+          banShotMessage(bondText + ' ' + bossText + ' ' + enemyText + ' 已应用。', 'success');
         } else {
-          banShotMessage(bondText + ' ' + enemyText + ' 请核对后应用。', 'success');
+          banShotMessage(bondText + ' ' + bossText + ' ' + enemyText + ' 请核对后应用。', 'success');
           document.getElementById('ban-shot-apply').hidden = false;
         }
       } catch (error) {
@@ -436,6 +596,10 @@ function applyBanShotResult() {
   if (banShotResult.enemies) {
     roomEnemies = normalizeRoomEnemies(banShotResult.enemies);
     saveRoomEnemies();
+  }
+  if (banShotResult.boss) {
+    roomBoss = normalizeRoomBoss(banShotResult.boss);
+    saveRoomBoss();
   }
   banShotResult = null;
   renderBanModal(); refreshBanViews();

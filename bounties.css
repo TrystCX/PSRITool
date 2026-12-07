@@ -1,4 +1,3 @@
-.bounty-pending { color: var(--text-dim); padding: 10px 12px; border-inline-start: 2px solid var(--accent); margin: 10px 0; background: var(--bg-card); font-size: .88rem; }
 .bounty-phase + .bounty-phase { margin-block-start: 23px; }
 .bounty-legacy { margin-block-start: 18px; color: var(--text-dim); }
 .bounty-legacy summary { cursor: pointer; margin-block-end: 8px; }

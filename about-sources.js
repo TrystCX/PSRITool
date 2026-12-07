@@ -27,7 +27,7 @@ window.ABOUT_SOURCES = {
       title: '敌人与领袖',
       source_ids: ['SRC-003', 'SRC-035'],
       entries: [
-        { source_id: 'SRC-003', label: '敌人一览', url: 'https://prts.wiki/w/敌人一览', note: '用于整理敌人图鉴与基础属性。' },
+        { source_id: 'SRC-003', label: '敌人一览', url: 'https://prts.wiki/w/敌人一览', note: '用于整理敌人图鉴与逐档基础属性。' },
         { source_id: 'SRC-035', label: '规程敌方资料', url: 'https://prts.wiki/w/卫戍协议·规程/PRTS盟约记录/敌方资料?oldid=456703#领袖', note: '领袖的模式生命值和规程特例取自该页，简介、基础面板与机制参考各领袖的单体档案。' },
       ],
     },
@@ -88,7 +88,7 @@ window.ABOUT_SOURCES = {
       title: '悬赏与血量计算',
       source_ids: ['SRC-018', 'SRC-021'],
       entries: [
-        { source_id: 'SRC-018', label: 'KB_Sora · 前后期悬赏课件', url: 'https://www.bilibili.com/video/BV1gqsm6SEtv/', note: '悬赏分期、机制和打法备注参考视频的 P1、P2。' },
+        { source_id: 'SRC-018', label: 'KB_Sora · 前后期悬赏课件', url: 'https://www.bilibili.com/video/BV1gqsm6SEtv/', note: '悬赏分期、面板数值、机制和打法备注参考视频的 P1、P2。' },
         { source_id: 'SRC-021', label: '阿戈尔血量估算', url: null, note: '血量计算器根据基础属性、生命值公式和实测记录估算血量。' },
       ],
     },

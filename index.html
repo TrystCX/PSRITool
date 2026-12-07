@@ -1598,12 +1598,115 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
     letter-spacing: 0.12em;
   }
   .enemy-note { font-size: 0.8em; color: var(--text-mute); margin-bottom: 18px; }
-  /* 领袖 Boss：一行 4 个大头像（仿干员查询，无外框无内框） */
-  .enemy-leader-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(174px, 1fr)); gap: 18px 15px; }
+  .enemy-leader-list { display: grid; gap: 12px; }
+  .enemy-leader-row {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(10px, 3vw, 22px);
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg-card);
+  }
+  .enemy-leader-row.is-room-boss {
+    border-color: var(--accent-dim);
+    background: rgba(131, 211, 189, 0.06);
+  }
+  .enemy-leader-badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 2px;
+    border: 1px solid var(--accent-dim);
+    background: rgba(131, 211, 189, 0.14);
+    color: var(--accent-glow);
+    font-size: 0.68em;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+  }
+  .enemy-leader-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    min-width: 0;
+    flex: 1 1 0;
+    border-inline-start: 1px solid var(--border);
+    padding-inline-start: clamp(10px, 3vw, 22px);
+  }
+  .enemy-leader-room-random {
+    flex: 1 0 100%;
+    min-width: 0;
+    padding-top: 10px;
+    margin-top: 2px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .enemy-leader-room-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    margin-bottom: 6px;
+  }
+  .enemy-leader-room-title {
+    color: var(--accent-glow);
+    font-size: 0.78em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .enemy-leader-room-note {
+    margin: 0 0 8px;
+    color: var(--text-mute);
+    font-size: 0.74em;
+    line-height: 1.5;
+  }
+  .enemy-leader-room-modes {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .enemy-leader-room-mode {
+    appearance: none;
+    padding: 3px 9px;
+    min-height: 28px;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    background: var(--bg-deep);
+    color: var(--text-dim);
+    font: inherit;
+    font-size: 0.72em;
+    cursor: pointer;
+  }
+  .enemy-leader-room-mode.on {
+    border-color: var(--accent);
+    color: var(--accent-glow);
+    background: rgba(131, 211, 189, 0.12);
+  }
+  .enemy-leader-room-mode:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .enemy-leader-room-groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+  .enemy-leader-group.is-room-group .enemy-leader-group-title { color: var(--accent-glow); }
+  .enemy-leader-group { min-width: 0; }
+  .enemy-leader-group-title { margin: 0 0 5px; color: var(--text-dim); font-size: 0.72em; }
+  .enemy-leader-group-items { display: flex; flex-wrap: wrap; gap: 10px; }
+  .boss-pool { margin-bottom: 12px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-card); }
+  .boss-pool summary { padding: 12px; cursor: pointer; font-weight: 600; }
+  .boss-pool-body { padding: 0 12px 12px; }
+  .boss-pool-body p { margin: 0 0 12px; font-size: .8em; color: var(--text-dim); }
+  .boss-pool-body .enemy-leader-group { padding: 12px 0; border-top: 1px solid var(--border); }
+  .boss-pool-body .enemy-leader-card { width: clamp(62px, 18vw, 96px); }
+  .boss-pool-body fieldset { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
+  .boss-pool-body legend { padding: 0; font-size: .8em; color: var(--text-dim); }
+  .boss-pool-body label { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; margin-inline-end: 12px; font-size: .8em; }
   .enemy-leader-card {
+    width: clamp(72px, 21vw, 120px);
+    flex-shrink: 0;
     background: none;
     border: none;
     padding: 4.5px;
+    font: inherit;
     cursor: pointer;
     text-align: center;
     display: flex;
@@ -1612,6 +1715,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
     gap: 9px;
     transition: transform 0.18s;
   }
+  .enemy-leader-related .enemy-leader-card { width: clamp(62px, 18vw, 96px); }
   .enemy-leader-card:hover { transform: translateY(-3px); }
   .enemy-leader-avatar {
     width: 100%;
@@ -1623,7 +1727,8 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
     transition: border-color 0.18s;
   }
   .enemy-leader-card:hover .enemy-leader-avatar { border-color: var(--accent); }
-  .enemy-leader-name { font-size: 0.9em; font-weight: 600; color: var(--text); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color 0.18s; }
+  .enemy-leader-name { font-size: 0.9em; font-weight: 600; color: var(--text); max-width: 100%; overflow-wrap: anywhere; transition: color 0.18s; }
+  .enemy-avatar-missing { display: grid; place-items: center; font-size: 1.25em; font-weight: 600; color: var(--text-dim); }
   .enemy-leader-card:hover .enemy-leader-name { color: var(--accent-glow); }
   /* 战术特训 · 敌方分组：整行大卡片（标题 / 描述 / 成员头像组），内部不再套框 */
   .enemy-train-grid { display: flex; flex-direction: column; gap: 12px; }
@@ -1657,6 +1762,44 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   .spawn-heading { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
   .spawn-heading strong { font-size:1.05em; color:var(--text); }
   .spawn-note { color:var(--text-mute); font-size:.78em; line-height:1.6; margin:8px 0 14px; }
+  .spawn-curve { max-width: 610px; margin-inline: auto; font-variant-numeric: tabular-nums; }
+  .spawn-curve h2 { margin: 0; color: var(--text); font-size: 1.23em; }
+  .spawn-curve-meta { margin: 0 0 5px; color: var(--text-mute); font-size: .77em; line-height: 1.5; }
+  .spawn-curve figure { margin: 10px 0 12px; padding: 10px 12px; background: var(--bg-deep); border: 1px solid var(--line); border-radius: 8px; }
+  .spawn-curve figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; font-size: .83em; color: var(--text-dim); }
+  .spawn-curve figcaption span { color: var(--text-mute); }
+  .spawn-curve-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; padding: 0; list-style: none; font-size: .83em; }
+  .spawn-curve-legend li { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .spawn-curve-legend small { color: var(--text-mute); font-size: .92em; }
+  .spawn-curve-plot { display: block; width: 100%; height: auto; max-height: 205px; margin-top: 5px; }
+  .spawn-curve-plot text { fill: var(--text-mute); font: 13px system-ui, sans-serif; }
+  .spawn-curve-grid { stroke: var(--border-strong); opacity: .6; }
+  .spawn-curve-axes { fill: none; stroke: var(--border-strong); }
+  .spawn-curve-normal { color: var(--blue); stroke-dasharray: 2 4; }
+  .spawn-curve-hard { color: var(--gold); stroke-dasharray: 7 5; }
+  .spawn-curve-ultimate { color: var(--accent-glow); }
+  .spawn-curve-series { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .spawn-curve-ultimate.spawn-curve-series { stroke-width: 2.8; }
+  .spawn-curve summary { padding: 10px 0; border-top: 1px solid var(--line); color: var(--text-dim); cursor: pointer; }
+  .spawn-curve summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .spawn-curve table { width: 100%; border-collapse: collapse; font-size: .84em; }
+  .spawn-curve caption { margin: 10px 0 4px; color: var(--text-dim); font-weight: 600; text-align: left; }
+  .spawn-curve table small { display: block; color: var(--text-mute); font-weight: normal; }
+  .spawn-curve :is(th, td) { padding: 7px 6px; text-align: right; border-bottom: 1px solid var(--line); }
+  .spawn-curve tr > :first-child { text-align: left; }
+  .spawn-curve .spawn-note a { color: var(--accent-glow); }
+  .enemy-overview-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 12px; }
+  .enemy-overview-tabs { display: inline-flex; max-width: 100%; }
+  .enemy-overview-tabs button { min-width: 96px; }
+  .spawn-mech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); gap: 8px; margin: 10px 0 14px; }
+  .spawn-mech-kpi { padding: 9px 10px; background: var(--bg-deep); border: 1px solid var(--line); border-radius: 6px; }
+  .spawn-mech-kpi strong { display: block; font-size: .92em; color: var(--accent-glow); margin-bottom: 3px; }
+  .spawn-mech-kpi span { display: block; font-size: .74em; color: var(--text-dim); line-height: 1.45; }
+  .spawn-mech-card { padding: 11px 12px; margin: 0 0 10px; background: var(--bg-deep); border: 1px solid var(--line); border-radius: 8px; }
+  .spawn-mech-card h3 { margin: 0 0 6px; font-size: .92em; color: var(--text); letter-spacing: .04em; }
+  .spawn-mech-card ul { margin: 0; padding-left: 1.2em; color: var(--text-dim); font-size: .82em; line-height: 1.65; }
+  .spawn-mech-card li + li { margin-top: 4px; }
+  .spawn-mech-card strong { color: var(--text); font-weight: 600; }
   .spawn-rounds { display:grid; grid-template-columns:repeat(13,minmax(0,1fr)); gap:3px; margin-bottom:18px; }
   .spawn-round { min-width:0; cursor:pointer; border:1px solid var(--border-strong); background:var(--bg-deep); color:var(--text-dim); padding:7px 0; }
   .spawn-round.active { border-color:var(--accent); color:var(--accent-glow); background:rgba(0,232,184,.1); }
@@ -1730,10 +1873,8 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   .leader-fold { margin-top: 10.5px; }
   .leader-fold summary { cursor: pointer; padding: 9px 0; color: var(--blue); }
   .enemy-dp-avatar { width: 96px; height: 96px; border-radius: 3px; object-fit: cover; border: 1.5px solid var(--border-strong); background: var(--bg-deep); flex-shrink: 0; }
-  .enemy-dp-note { font-size: 0.76em; color: var(--text-mute); margin-top: 10.5px; }
   .enemy-detail { container-type: inline-size; }
   .enemy-detail h2 { overflow-wrap: anywhere; }
-  .enemy-detail > .enemy-dp-note { margin-bottom: 12px; }
   .enemy-stats-layout { display: flex; gap: 21px; align-items: stretch; margin-bottom: 21px; }
   .enemy-stats-left { flex: 0 0 32%; max-width: 174px; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
   .enemy-dp-big-avatar { width: 100%; max-width: 177px; aspect-ratio: 1 / 1; height: auto; border-radius: 3px; object-fit: cover; border: 1.5px solid var(--border-strong); background: var(--bg-deep); }
@@ -2364,7 +2505,6 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
     .cov-dir-icon-wrap { --cov-disc: clamp(46px, 14vw, 72px); }
     .strategy-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px 7px; }
     .strategy-card-avatar { width: 66px; height: 66px; }
-    .enemy-leader-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px 10px; }
     .enemy-mini { width: 50px; }
     .enemy-mini-grid.large .enemy-mini { width: 60px; }
     .mut-joint-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 7px; }
@@ -2717,10 +2857,33 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   :is(#op-query-view, #arch-panel-op) .op-bubble-name { white-space: normal; line-height: 1.4; }
   .arch-op-empty { grid-column: 1 / -1; padding: 36px 0; text-align: center; color: var(--text-mute); font-size: 0.86em; letter-spacing: 0.06em; }
 
-  /* ===== 局内信息弹窗：选择敌人（仅昵称小按钮） ===== */
+  /* ===== 局内信息弹窗：选择敌方领袖与敌人分组 ===== */
+  .cb-sec-dot.boss { background: var(--accent); box-shadow: 0 0 7.5px rgba(131, 211, 189, 0.45); }
   .cb-sec-dot.enemy { background: var(--gold); box-shadow: 0 0 7.5px rgba(230, 183, 71, 0.45); }
   .ban-sec-hint { font-weight: 400; font-size: 0.9em; letter-spacing: 0.06em; color: var(--text-mute); }
   .ban-sec-hint.flash { color: var(--red); }
+  .room-boss-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .room-boss-chip {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--bg-deep);
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    padding: 4px 10px 4px 5px;
+    min-height: 36px;
+    font-family: inherit;
+    font-size: 0.8em;
+    letter-spacing: 0.04em;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: border-color 0.16s, color 0.16s, background 0.16s;
+  }
+  .room-boss-chip:hover { border-color: var(--accent-dim); color: var(--text); }
+  .room-boss-chip.on { border-color: var(--accent); color: var(--accent-glow); background: rgba(0, 232, 184, 0.1); }
+  .room-boss-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .room-boss-avatar { width: 26px; height: 26px; border-radius: 2px; object-fit: cover; flex-shrink: 0; }
   .room-enemy-list { display: flex; flex-wrap: wrap; gap: 9px; }
   .room-enemy-chip {
     appearance: none;
@@ -3003,10 +3166,6 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
       font-size: .92em;
       letter-spacing: .08em;
     }
-    .enemy-leader-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px 9px;
-    }
     .enemy-leader-card { gap: 7px; padding: 0; }
     .enemy-leader-avatar { border-radius: 10px; border-width: 1px; }
     .enemy-leader-name { font-size: .78em; }
@@ -3270,7 +3429,6 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
   .article-references ul { padding-inline-start: 1.4em; }
   .article-references li a { display: inline-flex; min-height: 44px; align-items: center; }
   .article-references .article-back { justify-self: start; }
-  .article-evidence { color: var(--text-mute); font-size: 14px; }
   .article-summary { margin-top: 0; padding: 0; }
   .article-summary-lead { font-size: clamp(18px, 2.3vw, 23px); line-height: 1.65; color: var(--text); }
 
@@ -3617,7 +3775,6 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
             <li><a href="https://www.bilibili.com/video/BV1EusT62EpD/" target="_blank" rel="noopener noreferrer">蒙太麟｜Pith 阿戈尔站位教学</a></li>
             <li><a href="https://www.bilibili.com/video/BV1U7sG61EVc/" target="_blank" rel="noopener noreferrer">里雪りあ｜人型 Boss 行动路线</a></li>
           </ul>
-          <p class="article-evidence">适用来源所示的「规程」版本。Boss 站位来源：反物质象姆的视频及评论配图。通用公式的地图适用范围以作者明确说明为依据；标为“通用公式原图”的图片并非本地图实景，落点参照本地图基础摆法。未标箭头的位置朝向未确认，通用参考不代表已针对所选 Boss 验证。</p>
           <button class="article-back" type="button" data-open-article="gladiia-strategy">继续阅读：歌蕾蒂娅「猎人战法」 <span aria-hidden="true">›</span></button>
         </section>
       </article>
@@ -3760,9 +3917,8 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
           </ul>
         </section>
         <section class="article-section article-references">
-          <h3>来源与适用范围</h3>
+          <h3>参考资料</h3>
           <p><a href="https://www.bilibili.com/video/BV1MjyLzXEWf/" target="_blank" rel="noopener noreferrer">御守蜃钐｜灵巧阿戈尔攻略</a></p>
-          <p class="article-evidence">来源视频上传于 2026 年 11 月 22 日。双吃、环吃、替补与镜像均为作者展示的方案；视频未提供完整对局实测，其他地图或 Boss 的效果未验证。</p>
         </section>
       </article>
 
@@ -3873,8 +4029,8 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
         </section>
 
         <section class="article-section article-references">
-          <h3>来源与验证范围</h3>
-          <p><a href="https://www.bilibili.com/video/BV17ysA6TEay/">慵懒の十三｜Pith 阿戈尔道中运营与关底换阵</a>。升本、道中站位与关底换阵适用视频所示对局；其他地图、来牌或难度下的效果未验证。</p>
+          <h3>参考资料</h3>
+          <p><a href="https://www.bilibili.com/video/BV17ysA6TEay/">慵懒の十三｜Pith 阿戈尔道中运营与关底换阵</a></p>
         </section>
       </article>
 
@@ -3891,7 +4047,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
           <a href="#card-pool-search">碰牌还是刷新</a>
           <a href="#card-pool-finishers">终端怎么选</a>
           <a href="#card-pool-team">找缪缪先报牌</a>
-          <a href="#card-pool-sources">来源与限制</a>
+          <a href="#card-pool-sources">参考资料</a>
         </nav></details>
 
         <section class="article-section glance" id="card-pool-glance" tabindex="-1">
@@ -4007,8 +4163,8 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
         </section>
 
         <section class="article-section article-references" aria-labelledby="card-pool-sources">
-          <h3 id="card-pool-sources" tabindex="-1">来源与限制</h3>
-          <p>适用于黑蓑影卫攻略组 2026 年 11 月 24 日发布的《<a href="https://www.bilibili.com/video/BV1QV1czHE9o/">23w次刷新，告诉你卫戍协议到底会不会卡队友牌？</a>》所测的当期玩法。库存上限来自当期观测；找牌次数和成本是特定条件下的估计，未独立复算，不适用于任意阵容或改版后的规则。</p>
+          <h3 id="card-pool-sources" tabindex="-1">参考资料</h3>
+          <p>黑蓑影卫攻略组《<a href="https://www.bilibili.com/video/BV1QV1czHE9o/">23w次刷新，告诉你卫戍协议到底会不会卡队友牌？</a>》</p>
         </section>
       </article>
 
@@ -4257,13 +4413,12 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
             <li><a href="https://www.bilibili.com/video/BV1JKsr62ELA/" target="_blank" rel="noopener noreferrer">总之就是个NPC｜新的可能？昆昆阿戈尔思路首发</a></li>
             <li><a href="https://www.bilibili.com/video/BV1F9s36AEUe/" target="_blank" rel="noopener noreferrer">同作者｜阿戈尔摆法一图流</a></li>
           </ul>
-          <p class="article-evidence">视频发布于 2026-11-17，方案见 00:18 一图流及随后实战回合。作者自报的“野排接近百分百胜率”仅为个人对局样本，不能视为通用胜率。部分技能图标名称未确认，实际以局内版本、Ban 位和来牌为准。</p>
           <button class="article-back" type="button" data-open-article="pith-strategy">继续阅读：Pith「优等生」 <span aria-hidden="true">›</span></button>
         </section>
       </article>
 <article id="godi-aegir" class="guide-article video-guide" hidden>
 <div class="article-masthead"><p class="article-category">阵容站位</p><h2 tabindex="-1" data-prose="0"><span class="title-topic">歌蒂阿戈尔道中站位：</span>多终端与缓冲带</h2></div>
-<blockquote class="source">来源为 Scalpel_Ark 的《[卫戍协议:规程] 歌阿非常规站位焚诀》，发布于 2026 年 11 月 15 日。文中讨论歌蕾蒂娅分队，部分构筑思路也适用于泛用阿戈尔。图例仅供参考，适用版本以原视频为准。<a href="https://www.bilibili.com/video/BV1Tisn6iEAi/" target="_blank" rel="noopener noreferrer">观看原视频 ↗</a></blockquote>
+<blockquote class="source">来源为 Scalpel_Ark 的《[卫戍协议:规程] 歌阿非常规站位焚诀》，主要讨论歌蕾蒂娅分队，部分构筑思路也适用于泛用阿戈尔。<a href="https://www.bilibili.com/video/BV1Tisn6iEAi/" target="_blank" rel="noopener noreferrer">观看原视频 ↗</a></blockquote>
 <details class="article-toc"><summary>目录<span class="toc-current"></span></summary><nav aria-label="文章目录">
 <a href="#godi-theory">多终端与缓冲带</a>
 <a href="#godi-sharks">双鲨在道中的分工</a>
@@ -4290,7 +4445,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 <p>歌蒂分队的六阿效果改为替换上场，对干员血量、部署顺序和待部署区的管理要求更高。这个效果的调整是为了提高结局输出。打结局时建议囤大量克莱门莎，用歌蒂六阿把她们换上场。<a href="https://www.bilibili.com/video/BV1Tisn6iEAi/?t=75" target="_blank" rel="noopener noreferrer">原视频 01:15</a></p>
 </section>
 <section id="godi-maps" class="article-section" tabindex="-1"><h3>八张地图的道中站位</h3>
-<p>以下都是左侧蓝门视图。八张图展示成型站位，同头像在一张图里重复出现时按原图保留。图示标注成型格位、方向和食材区，部署顺序未注明。尾卡另有一张标注无非常规站位的场景。<a href="https://www.bilibili.com/video/BV1Tisn6iEAi/?t=183" target="_blank" rel="noopener noreferrer">原视频 03:03</a></p>
+<p>以下均为左侧蓝门视图，标注成型格位、朝向与食材区。<a href="https://www.bilibili.com/video/BV1Tisn6iEAi/?t=183" target="_blank" rel="noopener noreferrer">原视频 03:03</a></p>
 </section>
 <section id="godi-palace-cannon" class="article-section godi-map-section" tabindex="-1"><h3>金殿盐坨子炮</h3>
 <p class="godi-map-label">原图标注 传送炮</p>
@@ -4334,8 +4489,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 <a href="#snow-section-4">飞机出现时的对空布阵</a>
 <a href="#snow-section-5">应对次数型敌人的站位</a>
 <a href="#snow-section-6">灵巧体系的选择</a>
-<a href="#snow-section-7">干员定位与食材选择</a>
-<a href="#snow-section-8">图示与资料说明</a></nav></details>
+<a href="#snow-section-7">干员定位与食材选择</a></nav></details>
 <section class="article-section" id="snow-section-1" tabindex="-1" aria-labelledby="snow-heading-1"><h3 id="snow-heading-1" data-prose="2">雪原图的站位思路</h3>
 <p data-prose="3">雪原图上下两路分散，在蓝门前才会合，对阿戈尔并不友好（00:09–00:31）。有无红蒂或魔王，决定了阵容能如何展开；具体布阵则要分别考虑<strong>对空、对次数怪和对其他敌人</strong>的需求，在战力与发育之间取舍（05:03）。</p>
 </section>
@@ -4402,7 +4556,7 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 </figure></section>
 <section class="article-section" id="snow-section-5" tabindex="-1" aria-labelledby="snow-heading-5"><h3 id="snow-heading-5" data-prose="15">应对次数型敌人的站位</h3>
 <p data-prose="16">应对次数型敌人时，适合减少食材、增加吞噬后仍存活的终端；雪原图本身不方便做三吃（03:36–03:59）。反放深巡是错误站位。</p>
-<p data-prose="17">D07 是几乎牺牲全部发育的极端阵形，必须在<strong>吞噬后</strong>使用（04:10）。第 4 行第 4 列（R4C4）的黄圈为外援位，具体干员未指定。</p>
+<p data-prose="17">D07 是几乎牺牲全部发育的极端阵形，必须在<strong>吞噬后</strong>使用（04:10）。第 4 行第 4 列（R4C4）的黄圈为外援位。</p>
 <figure class="deployment" id="snow-D07" data-plan="D07">
 <figcaption class="figure-heading"><span class="figure-id">D07</span><span>次数怪：极端吞噬后终端</span></figcaption>
 <a class="diagram-link" href="articles/snow-open-aegir/figures/D07.svg" data-view aria-label="放大查看 D07：次数怪：极端吞噬后终端"><img src="articles/snow-open-aegir/figures/D07.svg" width="946" height="466" alt="次数怪：极端吞噬后终端；雪原开阔，常规，左侧蓝门。格位与朝向见下方列表。"></a>
@@ -4420,11 +4574,6 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 <section class="article-section" id="snow-section-7" tabindex="-1" aria-labelledby="snow-heading-7"><h3 id="snow-heading-7" data-prose="21">干员定位与食材选择</h3>
 <div class="glance-ops"><figure class="op-fig"><img src="articles/snow-open-aegir/portraits/portrait-深巡.svg" width="72" height="72" alt="深巡"><figcaption>深巡</figcaption></figure><figure class="op-fig"><img src="articles/snow-open-aegir/portraits/portrait-幽灵鲨.svg" width="72" height="72" alt="幽灵鲨"><figcaption>幽灵鲨</figcaption></figure><figure class="op-fig"><img src="articles/snow-open-aegir/portraits/portrait-归溟幽灵鲨.svg" width="72" height="72" alt="归溟幽灵鲨"><figcaption>归溟幽灵鲨</figcaption></figure><figure class="op-fig"><img src="articles/snow-open-aegir/portraits/portrait-安哲拉.svg" width="72" height="72" alt="安哲拉"><figcaption>安哲拉</figcaption></figure></div>
 <p data-prose="22">“鱼头四”指深巡、水月、斯卡蒂和幽灵鲨。除特殊三阿条件外，乌尔比安和歌蕾蒂娅通常作为食材。外援候选包括阿斯卡纶、承曦格雷伊（“电狗”）和维什戴尔（“ew”）。</p>
-</section>
-<section class="article-section" id="snow-section-8" tabindex="-1" aria-labelledby="snow-heading-8"><h3 id="snow-heading-8" data-prose="23">图示与资料说明</h3>
-<p data-prose="24">D01–D07 均为成型站位图，除正文明确的局部关系外，不表示逐人部署顺序。幽灵鲨／斯卡蒂与水月／深巡分支仅作组合示意，格位和朝向未完整确认。</p>
-<p>D04、D06 的高台干员均为浊心斯卡蒂，魔王是文字候选。“超级变换形态”术语尚未确认，不据此延伸机制。</p>
-<p>正文与图旁时间戳可定位原视频。约 04:55.5 后的实战画面对应雪原隐匿外观，与本篇雪原开阔教学图不同；该段没有完整可用的站位图，遮挡处干员身份也未确认。</p>
 </section>
 <dialog class="snow-article-viewer" aria-labelledby="snow-viewer-title"><div class="viewer-header"><h2 id="snow-viewer-title">站位图</h2><div class="viewer-controls"><button type="button" data-zoom aria-pressed="false">放大图示</button><button type="button" data-close autofocus>关闭大图</button></div></div><div class="viewer-stage" tabindex="0" aria-label="站位图查看区域"><img alt="" width="946" height="466"></div></dialog>
 </article>
@@ -4456,12 +4605,14 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
       <h3 id="ban-modal-title">局内信息设置</h3>
       <button class="ban-close" id="ban-close-btn" title="关闭" aria-label="关闭局内信息设置">✕</button>
     </div>
-    <div class="ban-shot"><button class="ban-shot-read" id="ban-shot-read" type="button"><span class="ban-shot-desktop-label">截图识别盟约与敌人</span><span class="ban-shot-mobile-label">照片识别阵营与敌人</span></button><input id="ban-shot-file" type="file" accept="image/*" capture="environment" hidden><button class="ban-shot-apply" id="ban-shot-apply" type="button" hidden>应用识别结果</button><div id="ban-shot-status" class="ban-shot-status" role="status"></div></div>
-    <div class="ban-modal-note">选择要禁用的盟约。</div>
+    <div class="ban-shot"><button class="ban-shot-read" id="ban-shot-read" type="button"><span class="ban-shot-desktop-label">截图识别本局信息</span><span class="ban-shot-mobile-label">照片识别本局信息</span></button><input id="ban-shot-file" type="file" accept="image/*" capture="environment" hidden><button class="ban-shot-apply" id="ban-shot-apply" type="button" hidden>应用识别结果</button><div id="ban-shot-status" class="ban-shot-status" role="status"></div></div>
+    <div class="ban-modal-note">选择要禁用的盟约、本局敌方领袖与特训敌人分组。</div>
     <div class="ban-sec-title"><span class="cb-sec-dot core"></span>核心盟约</div>
     <div class="ban-list" id="ban-list-nation"></div>
     <div class="ban-sec-title"><span class="cb-sec-dot attach"></span>附加盟约</div>
     <div class="ban-list" id="ban-list-mech"></div>
+    <div class="ban-sec-title"><span class="cb-sec-dot boss"></span>敌方领袖（Boss）<span class="ban-sec-hint" id="room-boss-hint"></span></div>
+    <div class="room-boss-list" id="room-boss-list"></div>
     <div class="ban-sec-title"><span class="cb-sec-dot enemy"></span>敌人分组<span class="ban-sec-hint" id="room-enemy-hint"></span></div>
     <div class="room-enemy-list" id="room-enemy-list"></div>
     <div class="ban-modal-foot">
@@ -4471,7 +4622,6 @@ for (const name of [...CORE_COV_ORDER, ...ATTACH_COV_ORDER, '绝技']) {
 </div>
 
 
-<script src="spawn-data.js"></script>
 <script src="bounty-data.js"></script>
 <script src="bounties.js"></script>
 <script src="sub-covenant-guides.js"></script>
@@ -8954,32 +9104,152 @@ function renderTable() {
   });
   syncSelection();
 }
+let bossPoolLimited = false;
 function renderEnemyView() {
   const view = document.getElementById('enemy-view');
   const selected = roomEnemyGroups();
+  const selectedNames = new Set(selected.map(group => group.group));
+  const wasOpen = id => view.querySelector(`#${id}`)?.open ? ' open' : '';
+  const limited = bossPoolLimited;
   const groups = (title, entries) => `<div class="enemy-section">
       <div class="enemy-section-title">${title}</div>
       <div class="enemy-train-grid">${entries.map(enemyTrainCardHtml).join('')}</div>
     </div>`;
+  const leaderButton = (name, icon, prefix, badge = '') => {
+    const key = `${prefix}:${name}`;
+    return `<button type="button" class="enemy-leader-card" data-enemy="${key}" data-seltype="enemy" data-selkey="${key}">
+      ${icon ? `<img class="enemy-leader-avatar" src="${enemyAvatarUrl(icon)}" alt="" loading="lazy">` : `<span class="enemy-leader-avatar enemy-avatar-missing" aria-hidden="true">${escapeTxt(name.slice(0, 1))}</span>`}
+      ${badge ? `<span class="enemy-leader-badge">${badge}</span>` : ''}
+      <span class="enemy-leader-name">${escapeTxt(name)}</span>
+    </button>`;
+  };
+  const leaderGroup = (label, names, fixed = '', extraCls = '') => `<div class="enemy-leader-group${extraCls ? ' ' + extraCls : ''}" role="group" aria-label="${label}"${fixed ? ` data-fixed-phase="${fixed}"` : ''}>
+    <div class="enemy-leader-group-title">${label}</div>
+    <div class="enemy-leader-group-items">${names.map(name => {
+      const related = RELATED_ENEMIES[name];
+      const icon = related ? related.icon : ENEMY_BY_NAME[name].icon || '头像_敌人_联合政府军犬pro.png';
+      return leaderButton(name, icon, related ? 'R' : 'E');
+    }).join('')}</div>
+  </div>`;
+  const poolNamesOf = (entries, isLimited) => entries.filter(([, available]) => !isLimited || available).map(([enemy]) => enemy);
+  const roomPoolEntries = BOSS_RANDOM_POOL.filter(({ name }) => selectedNames.has(name));
+  const roomPoolUniqueCount = isLimited => new Set(roomPoolEntries.flatMap(({ enemies }) => poolNamesOf(enemies, isLimited))).size;
+  const totalPoolUniqueCount = isLimited => new Set(BOSS_RANDOM_POOL.flatMap(({ enemies }) => poolNamesOf(enemies, isLimited))).size;
+  const randomPool = isLimited => {
+    const ordered = [
+      ...BOSS_RANDOM_POOL.filter(({ name }) => selectedNames.has(name)),
+      ...BOSS_RANDOM_POOL.filter(({ name }) => !selectedNames.has(name)),
+    ];
+    return ordered.map(({ name, enemies }) => {
+      const names = poolNamesOf(enemies, isLimited);
+      const isRoom = selectedNames.has(name);
+      return leaderGroup(`${isRoom ? '本局 · ' : ''}${name} · ${names.length}`, names, '', isRoom ? 'is-room-group' : '');
+    }).join('');
+  };
+  const roomBossRandomHtml = isLimited => {
+    const groupText = roomPoolEntries.map(({ name }) => name).join('、');
+    const uniqueCount = roomPoolUniqueCount(isLimited);
+    return `<div class="enemy-leader-room-random" data-room-random>
+      <div class="enemy-leader-room-head">
+        <span class="enemy-leader-room-title">本局分组随机随行小怪 · ${uniqueCount} 种候选</span>
+        <div class="enemy-leader-room-modes" role="group" aria-label="本局随行小怪模式">
+          <button type="button" class="enemy-leader-room-mode${isLimited ? '' : ' on'}" data-boss-pool-mode="full" aria-pressed="${!isLimited}">完整池</button>
+          <button type="button" class="enemy-leader-room-mode${isLimited ? ' on' : ''}" data-boss-pool-mode="limited" aria-pressed="${isLimited}">限用池</button>
+        </div>
+      </div>
+      <p class="enemy-leader-room-note">按当前本局分组（${escapeTxt(groupText)}）后半段普通池自动筛选；Boss 关复用当回合排期，每场仅随出其中 1 种。</p>
+      <div class="enemy-leader-room-groups">${roomPoolEntries.map(({ name, enemies }) => {
+        const names = poolNamesOf(enemies, isLimited);
+        return leaderGroup(`${name} · ${names.length}`, names, '', 'is-room-group');
+      }).join('')}</div>
+    </div>`;
+  };
+  const activeLeader = roomBoss ? EXTRA_DATA.enemies.leaders.find(leader => leader.id === roomBoss) : null;
+  const orderedLeaders = activeLeader
+    ? [activeLeader, ...EXTRA_DATA.enemies.leaders.filter(leader => leader.id !== activeLeader.id)]
+    : EXTRA_DATA.enemies.leaders;
+  const poolSummaryText = roomEnemies.size > 0
+    ? `共享随机池 · 本局 ${roomPoolUniqueCount(limited)} 种 / 共 ${totalPoolUniqueCount(limited)} 种候选`
+    : `共享随机池 · ${totalPoolUniqueCount(limited)} 种候选`;
   view.innerHTML = groups('本局优先', selected) + groups('其他敌方分组', EXTRA_DATA.enemies.training.filter(group => !selected.includes(group))) + `<div class="enemy-section">
       <div class="enemy-section-title">领袖 · Boss</div>
-      <div class="enemy-leader-grid">
-        ${EXTRA_DATA.enemies.leaders.map(l => `
-          <div class="enemy-leader-card" data-enemy="L:${l.name}" data-seltype="enemy" data-selkey="L:${l.name}">
-            <img class="enemy-leader-avatar" src="${enemyAvatarUrl(l.avatar)}" alt="${l.name}" loading="lazy" onerror="this.style.display='none'">
-            <div class="enemy-leader-name">${l.name}</div>
-          </div>`).join('')}
+      <details class="boss-pool" id="boss-random-pool"${wasOpen('boss-random-pool')}>
+        <summary id="boss-random-summary">${poolSummaryText}</summary>
+        <div class="boss-pool-body">
+          <p>按当轮抽到的特训分组替换 Boss 关普通地面或飞行槽，当前本局分组已置顶。</p>
+          <fieldset><legend>按模式看候选</legend>
+            <label><input type="radio" name="boss-pool-mode" value="full"${limited ? '' : ' checked'}>完整池 · 37 种</label>
+            <label><input type="radio" name="boss-pool-mode" id="boss-pool-limited" value="limited"${limited ? ' checked' : ''}>限用池 · 31 种</label>
+          </fieldset>
+          <p>限用池适用于联机标准／险境、单人极速与规程 1–8。</p>
+          <div id="boss-random-groups">${randomPool(limited)}</div>
+        </div>
+      </details>
+      <details class="boss-pool" id="boss-conditional-pool"${wasOpen('boss-conditional-pool')}>
+        <summary>条件出怪与机制单位</summary>
+        <div class="boss-pool-body">
+          <p>Boss 技能产生的其他单位见各横条的「关联敌人」。</p>
+          ${EXTRA_DATA.enemies.leaders.map(leader => (BOSS_CONDITIONAL_ENEMIES[leader.id] || []).map(group =>
+            leaderGroup(`${escapeTxt(leader.name)} · ${group.label}`, group.names)).join('')).join('')}
+          ${leaderGroup('盟约装置', BOSS_SHARED_BRANCH)}
+        </div>
+      </details>
+      <div class="enemy-leader-list">
+        ${orderedLeaders.map(leader => {
+          const isCurrentBoss = activeLeader && leader.id === activeLeader.id;
+          const relation = BOSS_RELATIONS[leader.id];
+          const fixed = BOSS_FIXED_ENEMIES[leader.id];
+          const shared = fixed?.core && fixed.normal.join('|') === fixed.core.join('|');
+          return `<div class="enemy-leader-row${isCurrentBoss ? ' is-room-boss' : ''}" data-leader-id="${leader.id}">
+            ${leaderButton(leader.name, leader.avatar, 'L', isCurrentBoss ? '本局领袖' : '')}
+            <div class="enemy-leader-related">
+              ${relation ? leaderGroup('关联敌人', relation.names) : ''}
+              ${fixed ? leaderGroup(shared ? '两阶段固定同场' : '常规固定同场', fixed.normal, shared ? 'both' : 'normal') : ''}
+              ${fixed?.core && !shared ? leaderGroup('隐秘核心固定同场', fixed.core, 'core') : ''}
+              ${isCurrentBoss ? roomBossRandomHtml(limited) : ''}
+            </div>
+          </div>`;
+        }).join('')}
       </div>
     </div>`;
+  const syncPoolMode = nextLimited => {
+    bossPoolLimited = Boolean(nextLimited);
+    const fullRadio = view.querySelector('[name="boss-pool-mode"][value="full"]');
+    const limRadio = view.querySelector('#boss-pool-limited');
+    if (fullRadio) fullRadio.checked = !bossPoolLimited;
+    if (limRadio) limRadio.checked = bossPoolLimited;
+    const summary = view.querySelector('#boss-random-summary');
+    if (summary) summary.textContent = roomEnemies.size > 0
+      ? `共享随机池 · 本局 ${roomPoolUniqueCount(bossPoolLimited)} 种 / 共 ${totalPoolUniqueCount(bossPoolLimited)} 种候选`
+      : `共享随机池 · ${totalPoolUniqueCount(bossPoolLimited)} 种候选`;
+    const poolGroups = view.querySelector('#boss-random-groups');
+    if (poolGroups) poolGroups.innerHTML = randomPool(bossPoolLimited);
+    const roomRandom = view.querySelector('[data-room-random]');
+    if (roomRandom) {
+      roomRandom.outerHTML = roomBossRandomHtml(bossPoolLimited);
+      bindRoomModeBtns();
+    }
+    syncSelection();
+  };
+  const bindRoomModeBtns = () => {
+    view.querySelectorAll('[data-boss-pool-mode]').forEach(btn => {
+      btn.addEventListener('click', () => syncPoolMode(btn.dataset.bossPoolMode === 'limited'));
+    });
+  };
+  bindRoomModeBtns();
+  view.querySelectorAll('[name="boss-pool-mode"]').forEach(input => {
+    input.addEventListener('change', () => syncPoolMode(input.id === 'boss-pool-limited'));
+  });
   view.querySelectorAll('.enemy-train-card').forEach(card => {
     card.addEventListener('click', event => {
       if (mobileLayout.matches || event.target.closest('[data-enemy]')) return;
       toggleSelect('enemy', card.querySelector('.enemy-train-card-head').dataset.enemy);
     });
   });
-  view.querySelectorAll('[data-enemy]').forEach(el => {
-    el.addEventListener('click', () => toggleSelect('enemy', el.dataset.enemy));
-  });
+  view.onclick = event => {
+    const item = event.target.closest('[data-enemy]');
+    if (item) toggleSelect('enemy', item.dataset.enemy);
+  };
   syncSelection();
 }
 // 档案库「机变阶段」：联合增益 + 敌人轮选
@@ -9053,6 +9323,7 @@ function detailLabel(type, key) {
   if (type === 'enemy') {
     if (key.indexOf('T:') === 0) return '敌方分组：' + key.slice(2);
     if (key.indexOf('E:') === 0) return '敌人：' + key.slice(2);
+    if (key.indexOf('R:') === 0) return '相关敌人：' + key.slice(2);
     if (key.indexOf('J:') === 0) return '联合增益：' + key.slice(2);
     if (key.indexOf('M:') === 0) {
       return '悬赏：' + (bountyRecord(+key.slice(2))?.title || key.slice(2));
@@ -9094,8 +9365,10 @@ function renderDetailPanel() {
   const crumbs = document.getElementById('dp-crumbs');
   const body = document.getElementById('dp-body');
   if (currentTab() === 'enemy' && !crumbTrail.length) {
-    crumbs.innerHTML = '<span class="dp-crumb root">敌人查询</span>' + crumbSep() + '<span class="dp-crumb cur">回合出怪预览</span>';
-    body.innerHTML = spawnPreviewHtml(roomEnemyGroups());
+    const overviewLabel = enemyOverviewTab === 'mech' ? '出怪与分配机制' : '敌人成长概览';
+    crumbs.innerHTML = '<span class="dp-crumb root">敌人查询</span>' + crumbSep() + `<span class="dp-crumb cur">${overviewLabel}</span>`;
+    body.innerHTML = enemyOverviewHtml();
+    bindEnemyOverviewTabs(body);
     return;
   }
   const last = crumbTrail[crumbTrail.length - 1];
@@ -10215,9 +10488,10 @@ function renderBanModal() {
   if (!nationEl || !mechEl) return;
   nationEl.innerHTML = nationOrder.map(opt).join('');
   mechEl.innerHTML = mechOrder.map(opt).join('');
+  renderRoomBossPicker();
   renderRoomEnemyPicker();
   const rst = document.getElementById('ban-reset-btn');
-  if (rst) rst.disabled = banCovs.size === 0 && roomEnemies.size === 0;
+  if (rst) rst.disabled = banCovs.size === 0 && roomEnemies.size === 0 && !roomBoss;
 }
 // 仅协调这三个浮层：Ban > 移动菜单 > 移动详情；较低层保留打开状态。
 const _overlayStates = {
@@ -10376,6 +10650,18 @@ document.addEventListener('focusin', event => {
   if (!overlay || !openBtn) return;
   openBtn.addEventListener('click', openBanModal);
   closeBtn.addEventListener('click', closeBanModal);
+  // 点击敌方领袖（Boss）→ 切换本局领袖（单选，再点取消）
+  overlay.addEventListener('click', e => {
+    const chip = e.target.closest('.room-boss-chip');
+    if (!chip) return;
+    const id = chip.dataset.roomBoss;
+    if (!id) return;
+    roomBoss = roomBoss === id ? '' : normalizeRoomBoss(id);
+    saveRoomBoss();
+    renderRoomBossPicker();
+    document.getElementById('ban-reset-btn').disabled = banCovs.size === 0 && roomEnemies.size === 0 && !roomBoss;
+    if (currentTab() === 'enemy') { renderEnemyView(); renderDetailPanel(); }
+  });
   // 点击敌方分组昵称 → 切换本局敌人（最多 3 个）
   overlay.addEventListener('click', e => {
     const chip = e.target.closest('.room-enemy-chip');
@@ -10394,7 +10680,7 @@ document.addEventListener('focusin', event => {
     }
     saveRoomEnemies();
     renderRoomEnemyPicker();
-    document.getElementById('ban-reset-btn').disabled = banCovs.size === 0 && roomEnemies.size === 0;
+    document.getElementById('ban-reset-btn').disabled = banCovs.size === 0 && roomEnemies.size === 0 && !roomBoss;
     if (currentTab() === 'enemy') { renderEnemyView(); renderDetailPanel(); }
   });
   // 点击遮罩空白处关闭
@@ -10417,8 +10703,10 @@ document.addEventListener('focusin', event => {
   if (rst) rst.addEventListener('click', () => {
     banCovs.clear();
     roomEnemies.clear();
+    roomBoss = '';
     saveBanState();
     saveRoomEnemies();
+    saveRoomBoss();
     renderBanModal();
     refreshBanViews();
   });
@@ -11502,12 +11790,27 @@ function leaderHpTable(labels, values) {
 }
 const LEADER_HP_MODES = ['标准模拟', '险境模拟', '绝境模拟', '终极模拟'];
 const LEADER_LEVELS = ['极速模拟', ...Array.from({length: 20}, (_, index) => `规程等级 ${index + 1}`)];
-const LEADER_EXTRA_ROWS = [['interval', '攻击间隔'], ['range', '攻击半径'], ['regen', '生命自回／秒'], ['taunt', '基础嘲讽等级'], ['lifePoints', '目标价值']];
+const LEADER_EXTRA_ROWS = [['range', '攻击半径'], ['regen', '生命自回／秒'], ['taunt', '基础嘲讽等级'], ['lifePoints', '目标价值']];
 function leaderAbilities(title, abilities) {
   return abilities?.length ? `<div class="dp-sec"><h4>${title}</h4><ul class="enemy-ability-list">${abilities.map(ability => `<li>${escapeTxt(ability)}</li>`).join('')}</ul></div>` : '';
 }
-// 评级栏顺序与游戏内一致：生命值/移动速度 · 攻击力/攻击速度 · 防御力/元素抗性 · 法术抗性/损伤抵抗
-const ENEMY_GRADE_ROWS = [['hp', '生命值'], ['spd', '移动速度'], ['atk', '攻击力'], ['aspd', '攻击速度'], ['def', '防御力'], ['eres', '元素抗性'], ['res', '法术抗性'], ['dres', '损伤抵抗']];
+const ENEMY_GRADE_ROWS = [['hp', '生命值'], ['spd', '移动速度'], ['atk', '攻击力'], ['interval', '攻击间隔'], ['def', '防御力'], ['eres', '元素抗性'], ['res', '法术抗性'], ['dres', '损伤抵抗']];
+const ENEMY_GRADE_LABELS = ['E', 'D', 'C', 'B', 'B+', 'A', 'A+', 'S', 'S+', 'SS'];
+const ENEMY_RES_THRESHOLDS = [0, 1, 10, 20, 30, 50, 60, 70, 80, 90];
+const ENEMY_GRADE_THRESHOLDS = {
+  hp: [0, 1000, 3500, 5000, 8000, 12000, 25000, 100000, 250000, 500000],
+  atk: [0, 200, 300, 500, 700, 1000, 1500, 2000, 3000, 5000],
+  def: [0, 100, 200, 500, 800, 1000, 1200, 2000, 3000, 5000],
+  spd: [0, 0.3, 0.5, 0.7, 0.9, 1, 1.2, 1.5, 1.8, 2],
+  res: ENEMY_RES_THRESHOLDS, eres: ENEMY_RES_THRESHOLDS, dres: ENEMY_RES_THRESHOLDS,
+};
+const ENEMY_INTERVAL_THRESHOLDS = [0.5, 0.8, 1, 1.2, 1.7, 2.6, 3.5, 5, 6.9, Infinity];
+function enemyGrade(key, value) {
+  if (value == null || value === '' || !Number.isFinite(Number(value))) return '';
+  const number = Number(value);
+  if (key === 'interval') return number > 0 ? ENEMY_GRADE_LABELS[ENEMY_GRADE_LABELS.length - 1 - ENEMY_INTERVAL_THRESHOLDS.findIndex(limit => number < limit)] : '';
+  return ENEMY_GRADE_LABELS[Math.max(0, ENEMY_GRADE_THRESHOLDS[key].findLastIndex(limit => number >= limit))];
+}
 const ENEMY_BY_NAME = {};
 ENEMY_DATA.forEach(e => { ENEMY_BY_NAME[e.n] = e; });
 function mutationIconUrl(icon) { return portraitAssetUrl('mutation-icons', icon); }
@@ -11521,10 +11824,12 @@ function enemyPanelNumber(value) {
   if (value == null || value === '') return '—';
   return String(value).replace(/^-?\d+(?=(?:\.\d+)?$)/, digits => digits.replace(/\B(?=(\d{3})+$)/g, ','));
 }
-function enemyGradeHtml(grades, values) {
-  return ENEMY_GRADE_ROWS.map(([k, label]) => {
-    const grade = grades[k] ? String(grades[k]) : '';
-    const num = `<span class="enemy-stat-num" data-num="${k}">${escapeTxt(enemyPanelNumber(values[k]))}</span>`;
+function enemyGradeHtml(values) {
+  return ENEMY_GRADE_ROWS.map(([key, label]) => {
+    const grade = enemyGrade(key, values[key]);
+    const number = enemyPanelNumber(values[key]);
+    const unit = key === 'interval' && number !== '—' ? ' 秒' : '';
+    const num = `<span class="enemy-stat-num" data-num="${key}">${escapeTxt(number + unit)}</span>`;
     const badge = grade ? `<span class="enemy-stat-val"><span class="enemy-stat-letter">${escapeTxt(grade.charAt(0))}</span><span class="enemy-stat-mod">${escapeTxt(grade.slice(1))}</span></span>` : '';
     return `<div class="enemy-stat"><span class="enemy-stat-label">${label}</span><span class="enemy-stat-tail">${num}${badge}</span></div>`;
   }).join('');
@@ -11536,10 +11841,10 @@ function enemyPanelHeadHtml(code, name, subtitle) {
 function enemyPanelAvatarHtml(icon, name) {
   return icon ? `<img class="enemy-dp-big-avatar" src="${enemyAvatarUrl(icon)}" alt="${escapeTxt(name)}" onerror="this.style.display='none'">` : '';
 }
-function enemyPanelStatsHtml(avatar, weight, grades, values, side = '') {
+function enemyPanelStatsHtml(avatar, weight, values, side = '') {
   return `<div class="enemy-stats-layout"><div class="enemy-stats-left">${avatar}
     <div class="enemy-weight">重量 ${escapeTxt(enemyPanelNumber(weight))}</div>${side}</div>
-    <div class="enemy-stats-right" role="group" aria-label="基础面板">${enemyGradeHtml(grades, values)}</div></div>`;
+    <div class="enemy-stats-right" role="group" aria-label="基础面板">${enemyGradeHtml(values)}</div></div>`;
 }
 function enemyLevelPanelsHtml(levels, render) {
   if (levels.length === 1) return `${levels[0].label ? `<div class="enemy-lv-row"><span class="enemy-lv-label">基础面板 · ${levels[0].label}</span></div>` : ''}${render(levels[0].values)}`;
@@ -11551,12 +11856,20 @@ function enemyLevelPanelsHtml(levels, render) {
   </div>`;
 }
 // 敌人补充面板数据（来自 PRTS wiki 全量抓取）：逐档数值 / 天赋 / 异常状态抗性
-const ENEMY_NUM_ROWS = [['int', '攻击间隔'], ['c', '攻击方式'], ['a', '行动方式']];
+const ENEMY_NUM_ROWS = [['c', '攻击方式'], ['a', '行动方式']];
 function enemyExtraOf(e) { return (e && ENEMY_EXTRA[e.n]) || null; }
 function escapeTxt(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function enemyNumGridHtml(lv, rows = ENEMY_NUM_ROWS) {
   return rows.filter(([k]) => lv[k] != null && lv[k] !== '').map(([k, label]) =>
     `<div class="enemy-stat"><span class="enemy-stat-label">${label}</span><span class="enemy-stat-val">${escapeTxt(lv[k])}</span></div>`).join('');
+}
+function enemyAdjustmentHtml(name) {
+  const adjustment = Protocol.enemyAdjustments[name];
+  if (!adjustment) return '';
+  const values = Object.fromEntries(Object.entries(adjustment).map(([key, value]) => [key, enemyPanelNumber(value)]));
+  return `<section class="dp-sec enemy-adjustment"><h4>规程调整值</h4>
+    <div class="enemy-num-grid">${enemyNumGridHtml(values, [['hp', '基础生命上限'], ['atk', '基础攻击力']])}</div>
+  </section>`;
 }
 function enemyResistHtml(x) {
   if (!x || !x.r) return '';
@@ -11574,6 +11887,32 @@ function mutationViewHtml() {
 }
 // ===== 敌人查询：本局分组与回合预览 =====
 // 特异固定显示；存储和手选名额只包含另外三个分组。
+function normalizeRoomBoss(id) {
+  return typeof id === 'string' && EXTRA_DATA.enemies.leaders.some(leader => leader.id === id) ? id : '';
+}
+let roomBoss = normalizeRoomBoss(storageGet('wsxy_room_boss', ''));
+function saveRoomBoss() {
+  roomBoss = normalizeRoomBoss(roomBoss);
+  storageSet('wsxy_room_boss', roomBoss);
+}
+function renderRoomBossPicker() {
+  const el = document.getElementById('room-boss-list');
+  if (!el) return;
+  const focusedId = el.contains(document.activeElement) ? document.activeElement.dataset.roomBoss : null;
+  el.innerHTML = EXTRA_DATA.enemies.leaders.map(leader => {
+    const on = roomBoss === leader.id;
+    return `<button type="button" class="room-boss-chip${on ? ' on' : ''}" data-room-boss="${leader.id}" aria-pressed="${on}" title="${escapeTxt(leader.name)}">
+      <img class="room-boss-avatar" src="${enemyAvatarUrl(leader.avatar)}" alt="" loading="lazy">
+      <span>${escapeTxt(leader.name)}</span>
+    </button>`;
+  }).join('');
+  if (focusedId) el.querySelector(`[data-room-boss="${CSS.escape(focusedId)}"]`)?.focus({ preventScroll: true });
+  const hint = document.getElementById('room-boss-hint');
+  if (hint) {
+    const current = EXTRA_DATA.enemies.leaders.find(leader => leader.id === roomBoss);
+    hint.textContent = current ? `已选：${current.name}（再次点击取消）` : '未选 · 可手选或截图自动识别';
+  }
+}
 function normalizeRoomEnemies(groups) {
   return new Set([...new Set(Array.isArray(groups) ? groups : [])]
     .filter(g => g !== '特异' && EXTRA_DATA.enemies.training.some(x => x.group === g))
@@ -11611,9 +11950,118 @@ function renderRoomEnemyPicker() {
   const hint = document.getElementById('room-enemy-hint');
   if (hint) hint.textContent = `手选 ${roomEnemies.size} / 3 · 特异固定显示`;
 }
-function spawnPreviewHtml(groups) {
-  if (!groups.length) return '';
-  return '<section class="spawn-preview"><div class="spawn-heading"><strong>回合出怪预览待更新</strong></div><div class="spawn-note">规程2.0的敌人池及特殊敌人变更可在敌人查询中查看；完整回合配置、数量与概率尚未核实。</div></section>';
+let enemyOverviewTab = 'curve';
+function enemySpawnMechanismHtml() {
+  return `<section class="spawn-preview spawn-curve spawn-mech" aria-labelledby="enemy-mech-title">
+    <p class="spawn-curve-meta">规程 2.0 · 回合分配与随行小怪</p>
+    <h2 id="enemy-mech-title">出怪与每回合分配机制</h2>
+    <div class="spawn-mech-grid" aria-label="核心参数速览">
+      <div class="spawn-mech-kpi"><strong>联机 3×3 + 特异 6</strong><span>8 个随机分组抽 3 组各占 3 槽，特异补足 6 槽，共 15 回合打乱</span></div>
+      <div class="spawn-mech-kpi"><strong>单人 2×4 + 特异 7</strong><span>8 个随机分组抽 2 组各占 4 槽，特异补足 7 槽，共 15 回合打乱</span></div>
+      <div class="spawn-mech-kpi"><strong>R1–7 前半 / R8–15 后半</strong><span>按回合半段分别抽对应条目；R14 常规 Boss，R15 隐秘核心</span></div>
+      <div class="spawn-mech-kpi"><strong>Boss 仅 N / NF 普通槽</strong><span>Boss 关不含精英替换槽，复用本回合分组后半段随出 1 种普通小怪</span></div>
+    </div>
+    <article class="spawn-mech-card">
+      <h3>一、整局回合分组如何分配</h3>
+      <ul>
+        <li><strong>分组构成</strong>：固定分组「特异」＋ 8 个可随机分组（飞行、频次、元素、持续、隐匿、折射、致命、复苏，抽取权重相同）。</li>
+        <li><strong>槽位分配与打乱</strong>：开局按上表生成 15 个回合槽后整体随机打乱，对局信息仅公示抽中的分组，具体哪回合出哪组隐藏。标准模拟与单人规程 1–4 仅打到 R14，极速模拟打到 R9（R9 即进 Boss 关）。</li>
+        <li><strong>前后半段分界</strong>：第 1–7 回合只抽前半段条目，第 8–15 回合只抽后半段条目。</li>
+      </ul>
+    </article>
+    <article class="spawn-mech-card">
+      <h3>二、单回合抽怪与数量换算</h3>
+      <ul>
+        <li><strong>1 主敌 + 1 普通 + 1 精英</strong>：每回合从分到的那 1 个分组与对应半段中，按权重抽 1 名主特训敌人，再从该条目附带的普通／精英列表里各随机抽 1 种随行小怪。</li>
+        <li><strong>低难度 18 项限用</strong>：联机标准／险境、单人极速与规程等级 1–8 会排除 18 个高威胁主敌键；<strong>仅过滤主敌键，不直接删除其附带小怪</strong>。联机绝境／终极与单人规程 9–20 无此限用。</li>
+        <li><strong>地面／飞行匹配</strong>：模板占位槽严格区分地面（N/E/S）与飞行（NF/EF/SF）；抽到的单位行动方式不符时，该槽直接跳过不出。</li>
+        <li><strong>战力换算数量</strong>：单波替换数量按战力公式（生命×1 ＋ 攻击×5 ＋ 防御×3 ＋ 法抗×3，含系数修正）折算后银行家舍入，限制在 <strong>1–5 只</strong>，并在原波次时间窗内均匀出怪。</li>
+      </ul>
+    </article>
+    <article class="spawn-mech-card">
+      <h3>三、Boss 关小怪怎么出</h3>
+      <ul>
+        <li><strong>固定同场敌人</strong>：写死在 Boss 模板主波次中（如假想敌：胄常规固定重装防御组长，隐秘核心固定“帝国的甲胄”），见左侧各 Boss 横条。</li>
+        <li><strong>关联／技能召唤与条件单位</strong>：由 Boss 技能召唤、关内随机分组或预置装置产生（如余音、冲击之械、淤困之茧、斩胄之剑／破胄之锤等）。</li>
+        <li><strong>共享随机随行小怪</strong>：Boss 关<strong>均只有 N（地面普通）与 NF（飞行普通）替换槽</strong>，不含精英槽。Boss 回合直接复用该回合排期分到的分组，从本局特训分组（含特异）的后半段附带普通池中随出 <strong>1 种</strong>（R14 常规与 R15 隐秘核心各自独立抽取）。在局内信息识别或选择本局 Boss 后，左侧对应 Boss 横条旁会自动列出本局可能随到的小怪。</li>
+      </ul>
+    </article>
+  </section>`;
+}
+function enemyOverviewHtml() {
+  const isMech = enemyOverviewTab === 'mech';
+  return `<div class="enemy-overview">
+    <div class="enemy-overview-bar">
+      <div class="trait-switch enemy-lv-switch enemy-overview-tabs" role="tablist" aria-label="敌人查询概览切换">
+        <button type="button" role="tab" id="enemy-ov-tab-curve" class="${isMech ? '' : 'on'}" data-enemy-overview="curve" aria-selected="${!isMech}">成长曲线</button>
+        <button type="button" role="tab" id="enemy-ov-tab-mech" class="${isMech ? 'on' : ''}" data-enemy-overview="mech" aria-selected="${isMech}">出怪机制</button>
+      </div>
+    </div>
+    <div role="tabpanel" aria-labelledby="${isMech ? 'enemy-ov-tab-mech' : 'enemy-ov-tab-curve'}">
+      ${isMech ? enemySpawnMechanismHtml() : enemyGrowthHtml()}
+    </div>
+  </div>`;
+}
+function bindEnemyOverviewTabs(container) {
+  const tabs = [...container.querySelectorAll('[data-enemy-overview]')];
+  const activate = (nextTab, moveFocus = false) => {
+    if (enemyOverviewTab === nextTab) return;
+    enemyOverviewTab = nextTab;
+    renderDetailPanel();
+    if (moveFocus) document.querySelector(`[data-enemy-overview="${nextTab}"]`)?.focus({ preventScroll: true });
+  };
+  tabs.forEach((btn, idx) => {
+    btn.addEventListener('click', () => activate(btn.dataset.enemyOverview));
+    btn.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const next = tabs[(idx + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      activate(next.dataset.enemyOverview, true);
+    });
+  });
+}
+function enemyGrowthHtml() {
+  const { rounds } = Protocol.ultimateRoundScale;
+  const { normal, hard } = Protocol.historicalRoundScale;
+  const modes = [
+    { key: 'normal', label: '险境', edition: '旧版', rounds: normal },
+    { key: 'hard', label: '绝境', edition: '旧版', rounds: hard },
+    { key: 'ultimate', label: '终极', edition: '新版', rounds },
+  ];
+  const left = 39, right = 363, top = 12, bottom = 125;
+  const xAt = index => left + (right - left) * index / (rounds.length - 1);
+  const plot = (label, stat, ticks) => {
+    const yAt = value => bottom - (bottom - top) * value / ticks.at(-1);
+    const series = mode => `<polyline class="spawn-curve-series spawn-curve-${mode.key}" points="${mode.rounds.map((values, index) => `${xAt(index)},${yAt(values[stat])}`).join(' ')}"/>`;
+    return `<figure>
+      <figcaption><strong>${label}</strong><span>累计倍率 · 第 1–${rounds.length} 回合</span></figcaption>
+      <svg class="spawn-curve-plot" viewBox="0 0 376 165" role="img" aria-label="${label}累计倍率，各回合数值见下方表格。">
+        ${ticks.map(value => `<line class="spawn-curve-grid" x1="${left}" x2="${right}" y1="${yAt(value)}" y2="${yAt(value)}"/><text x="33" y="${yAt(value) + 4}" text-anchor="end">${value}×</text>`).join('')}
+        <path class="spawn-curve-axes" d="M${left} ${top}V${bottom}H${right}"/>
+        ${modes.slice().reverse().map(series).join('')}
+        ${rounds.map((_, index) => `<text x="${xAt(index)}" y="144" text-anchor="middle">${index + 1}</text>`).join('')}
+        <text x="${(left + right) / 2}" y="162" text-anchor="middle">回合</text>
+      </svg>
+    </figure>`;
+  };
+  const multiplier = value => `×${value.toFixed(3)}`;
+  const table = (label, stat) => `<table><caption>${label}倍率</caption>
+    <thead><tr><th scope="col">回合</th>${modes.map(mode => `<th scope="col">${mode.label}<small>${mode.edition}</small></th>`).join('')}</tr></thead>
+    <tbody>${rounds.map((_, index) => `<tr><th scope="row">${index + 1}</th>${modes.map(mode => `<td>${multiplier(mode.rounds[index][stat])}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table>`;
+  return `<section class="spawn-preview spawn-curve" aria-labelledby="enemy-growth-title">
+    <p class="spawn-curve-meta">联机模拟 · 普通敌人</p>
+    <h2 id="enemy-growth-title">敌人成长概览</h2>
+    <ul class="spawn-curve-legend" aria-label="曲线图例">${modes.map(mode => `<li><svg width="22" height="8" aria-hidden="true"><path class="spawn-curve-series spawn-curve-${mode.key}" d="M1 4H21"/></svg>${mode.label}<small>${mode.edition}</small></li>`).join('')}</ul>
+    ${plot('生命上限', 0, [0, 3, 6, 9, 12])}
+    ${plot('攻击力', 1, [0, 0.5, 1, 1.5, 2, 2.5])}
+    <details>
+      <summary>查看 15 回合倍率</summary>
+      <p class="spawn-curve-meta">终极第 14 回合为最终攻势，第 15 回合为隐秘核心。</p>
+      ${table('生命上限', 0)}${table('攻击力', 1)}
+    </details>
+    <p class="spawn-note">普通关卡：实战属性 ≈ 基础面板 × 回合累计倍率（有规程调整时按调整值计，Boss 关另计）。</p>
+  </section>`;
 }
 
 function enemyDetailHtml(key) {
@@ -11653,6 +12101,23 @@ function enemyDetailHtml(key) {
     `;
   }
   if (key.indexOf('M:') === 0) return bountyDetailHtml(+key.slice(2));
+  if (key.indexOf('R:') === 0) {
+    const name = key.slice(2);
+    const enemy = RELATED_ENEMIES[name];
+    if (!enemy) return '<div class="dp-empty">未找到该相关敌人</div>';
+    const avatar = enemyPanelAvatarHtml(enemy.icon, name) || `<div class="enemy-dp-big-avatar enemy-avatar-missing">${escapeTxt(name.slice(0, 1))}</div>`;
+    return `<article class="enemy-detail">
+      ${enemyPanelHeadHtml(enemy.id, name, enemy.levels.length ? `Boss 关资料 · ${enemy.rank}` : enemy.rank)}
+      ${enemy.levels.length ? enemyLevelPanelsHtml(enemy.levels.map(values => ({ label: values.label, values })), values => {
+        const extra = enemyNumGridHtml({ ...values, range: values.range ?? '—' }, [...ENEMY_NUM_ROWS,
+          ['range', '攻击半径'], ['regen', '生命自回速度'], ['taunt', '基础嘲讽等级'], ['goal', '目标价值']]);
+        return `${enemyPanelStatsHtml(avatar, values.weight, values)}
+          <div class="dp-sec"><h4>基础数值</h4><div class="enemy-num-grid">${extra}</div></div>
+          ${enemyResistHtml(values)}`;
+      }) : ''}
+      <div class="dp-sec"><h4>机制</h4><div class="dp-text enemy-dp-desc">${escapeTxt(enemy.desc)}</div></div>
+    </article>`;
+  }
   if (key.indexOf('E:') === 0) {
     const e = ENEMY_BY_NAME[key.slice(2)];
     if (!e) {
@@ -11670,11 +12135,12 @@ function enemyDetailHtml(key) {
     return `<article class="enemy-detail">
       ${enemyPanelHeadHtml(e.id || x?.id, e.n, sub)}
       ${enemyLevelPanelsHtml(levels, values => {
-        const extra = enemyNumGridHtml({ ...values, int: values.int ? `${values.int} 秒` : '' });
-        return `${enemyPanelStatsHtml(avatar, w, e.g || {}, values)}
+        const extra = enemyNumGridHtml(values);
+        return `${enemyPanelStatsHtml(avatar, w, { ...values, interval: values.int })}
           ${extra ? `<div class="dp-sec"><h4>基础数值</h4><div class="enemy-num-grid">${extra}</div></div>` : ''}
           ${values.tal ? `<div class="dp-sec"><h4>天赋</h4><div class="dp-text enemy-talent">${escapeTxt(values.tal).replace(/\n/g, '<br>')}</div></div>` : ''}`;
       })}
+      ${enemyAdjustmentHtml(e.n)}
       ${x && x.protocolNote ? `<div class="dp-sec"><h4>规程 2.0</h4><div class="dp-text">${escapeTxt(x.protocolNote)}</div></div>` : ''}
       ${enemyResistHtml(x)}
       ${desc ? `<div class="dp-sec"><h4>描述</h4><div class="dp-text enemy-dp-desc">${desc}</div></div>` : ''}
@@ -11687,18 +12153,14 @@ function enemyDetailHtml(key) {
   if (!l) return '<div class="dp-empty">未找到该敌人</div>';
   const panel = Protocol.leaderPanels[l.id];
   const notes = Protocol.leaderNotes[l.id];
-  const source = `https://prts.wiki/w/${encodeURIComponent(l.name)}?oldid=${panel.revision}`;
-  const s = l.stats || {};
   const avatar = enemyPanelAvatarHtml(l.avatar, l.name);
   const levels = [{ label: 'Lv.0', values: panel.base }];
   if (panel.other) levels.push({ label: 'Lv.1 · 其他关卡', values: panel.other });
   if (panel.core) levels.push({ label: '隐秘核心', values: panel.core });
-  const grades = { hp: s.生命值, spd: s.移动速度, atk: s.攻击力, aspd: s.攻击速度, def: s.防御力, eres: s.元素抗性, res: s.法术抗性, dres: s.损伤抵抗 };
   return `<article class="enemy-detail">
     ${enemyPanelHeadHtml(l.id, l.name, ['领袖 · Boss', ...(l.type || [])].join(' · '))}
-    ${enemyLevelPanelsHtml(levels, values => `${enemyPanelStatsHtml(avatar, l.weight, grades, values)}
-      <div class="dp-sec"><h4>基础数值</h4><div class="enemy-num-grid">${enemyNumGridHtml({ ...values, interval: `${enemyPanelNumber(values.interval)} 秒`, range: enemyPanelNumber(values.range), regen: 0 }, LEADER_EXTRA_ROWS)}</div></div>`)}
-    <p class="enemy-dp-note">单体档案原值，未叠加规程难度修正。<a href="${source}" target="_blank" rel="noopener noreferrer">PRTS 单体档案</a></p>
+    ${enemyLevelPanelsHtml(levels, values => `${enemyPanelStatsHtml(avatar, l.weight, values)}
+      <div class="dp-sec"><h4>基础数值</h4><div class="enemy-num-grid">${enemyNumGridHtml({ ...values, range: enemyPanelNumber(values.range), regen: 0 }, LEADER_EXTRA_ROWS)}</div></div>`)}
     <div class="dp-sec"><h4>简介</h4><div class="dp-text">${escapeTxt(notes.desc || l.desc)}</div></div>
     ${leaderAbilities('规程模式特例', notes.protocol)}
     ${enemyResistHtml({ r: panel.resists })}
@@ -11707,7 +12169,6 @@ function enemyDetailHtml(key) {
     <div class="dp-sec"><h4>各模拟难度生命值</h4>
       ${leaderHpTable(LEADER_HP_MODES, panel.hp)}
       <details class="leader-fold"><summary>极速模拟与规程等级 1–20</summary>${leaderHpTable(LEADER_LEVELS, panel.levelHp)}</details>
-      <div class="enemy-dp-note">规程 2.0 实战生命值。<a href="${Protocol.leaderHpSource}" target="_blank" rel="noopener noreferrer">PRTS 规程敌方资料</a></div>
     </div>
   </article>`;
 }
@@ -11895,7 +12356,7 @@ function setMobileNav(open) {
   _setOverlay('nav', open);
 }
 function mobileDetailLabel() {
-  return ({ enemy: '回合出怪预览', bounty: '悬赏详情' })[currentTab()] || '查看详情';
+  return ({ enemy: '成长与出怪机制', bounty: '悬赏详情' })[currentTab()] || '查看详情';
 }
 function syncMobileNav() {
   const tab = document.body.matches('.hp-show, .hp-reading') ? null : currentTab();

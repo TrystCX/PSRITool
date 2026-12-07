@@ -73,6 +73,8 @@ strong { color: #f4f7f5; font-weight: 650; }
 .viewer button:hover { border-color: var(--accent); color: var(--accent); }
 .viewer-stage { overflow: auto; max-height: calc(100dvh - 150px); padding: 20px; overscroll-behavior: contain; }
 .viewer-stage img { display: block; width: 100%; height: auto; max-width: none; }
+.viewer:has(.viewer-source:not([hidden])) { width: min(808px, calc(100% - 20px)); }
+.viewer-source { padding: 8px 20px 14px; border-top: 1px solid var(--line); }
 .viewer-stage.is-zoomed img { width: max(1100px, 100%); }
 @media (min-width: 769px) {
   .toc summary { pointer-events: none; }

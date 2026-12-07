@@ -54,6 +54,45 @@ const Protocol = (() => {
     { id: 'protocol-m08', name: '回归地图 M08', code: 'act3autochess_m08' }
   ];
   const leaderHpSource = 'https://prts.wiki/w/卫戍协议·规程/PRTS盟约记录/敌方资料?oldid=456703#领袖';
+  const enemyAdjustmentSource = 'https://prts.wiki/index.php?oldid=456789#更新记录';
+  const enemyAdjustments = {
+    '灼藤': { atk: 400 },
+    '元核孽生者': { atk: 400 },
+    '萨卡兹子裔责罚者': { atk: 900 },
+    '萨卡兹子裔惩戒者': { atk: 1100 },
+    '萨卡兹子裔集恨者': { atk: 800 },
+    '萨卡兹子裔集怒者': { atk: 950 },
+    '神勇的帕拉杜利斯': { hp: 28000, atk: 1200 },
+  };
+  const ultimateRoundScale = {
+    version: '2026-12-02',
+    source: 'https://github.com/sganggs/Stronghold-Protocol/blob/8c3c6696019b86a3c2340ff0382a557762913ea2/tools/versions/act3autochess-v3_1_1.mjs',
+    rounds: [
+      [1.200000, 1.100000], [1.440000, 1.210000], [1.555200, 1.210000],
+      [1.866240, 1.331000], [2.239488, 1.331000], [2.687386, 1.464100],
+      [3.224863, 1.464100], [3.482852, 1.464100], [4.353565, 1.464100],
+      [5.441956, 1.610510], [6.530347, 1.771561], [7.836416, 1.771561],
+      [9.011879, 1.948717], [10.363661, 2.143589], [11.192754, 2.143589],
+    ],
+  };
+  const historicalRoundScale = {
+    before: '2026-12-02',
+    source: 'https://github.com/sganggs/Stronghold-Protocol/blob/8c3c6696019b86a3c2340ff0382a557762913ea2/tools/versions/act3autochess-v3_1.mjs',
+    normal: [
+      [0.800000, 0.800000], [0.960000, 0.880000], [0.960000, 0.880000],
+      [1.152000, 0.968000], [1.244160, 0.968000], [1.343693, 0.968000],
+      [1.451188, 0.968000], [1.741426, 0.977680], [2.089711, 1.104778],
+      [2.256888, 1.104778], [2.708266, 1.248400], [3.249919, 1.410692],
+      [3.899902, 1.438905], [3.899902, 1.438905], [4.211895, 1.438905],
+    ],
+    hard: [
+      [1.200000, 1.100000], [1.440000, 1.210000], [1.440000, 1.210000],
+      [1.728000, 1.331000], [2.246400, 1.331000], [2.695680, 1.464100],
+      [3.234816, 1.610510], [3.234816, 1.610510], [4.205261, 1.610510],
+      [5.466839, 1.610510], [6.560207, 1.771561], [7.872248, 1.771561],
+      [8.659473, 1.948717], [9.525420, 2.143589], [10.287454, 2.143589],
+    ],
+  };
   const leaderPanels = {
     SP08: {
       revision: 456020, base: { hp: 600000, atk: 650, def: 1000, res: 25, range: 8, spd: 0.1, interval: 4, eres: 0, dres: 0, taunt: 0, lifePoints: 2 },
@@ -174,7 +213,7 @@ const Protocol = (() => {
         '不可阻挡，持续召唤「余音」；自身低于半血后召唤加快。普攻是范围法术三连击，优先选取相应形态的「余音」。',
         '【裂管之奏】对相应形态的「余音」发动三连击，溅射周围干员并附加凋亡损伤。',
       ],
-      core: ['假想敌：弦与管同时登场。「余音」的形态称谓在 Wiki 简述和详细机制中不一致，此处不以简称区分。'],
+      core: ['假想敌：弦与管同时登场。'],
     },
     SVK: {
       desc: '混入灾后伊比利亚的深海教会成员。昆图斯按自己的信念改写律法，追求个体的完美，却没能理解海洋。',
@@ -223,7 +262,7 @@ const Protocol = (() => {
         '【淤困捕食】在两侧干员脚下召唤淤困之茧；被缚干员不能攻击、阻挡或开启技能。',
       ],
       core: [
-        '普攻附带中毒，【淤困捕食】覆盖更多目标，阶段闪避提高到 80%。Wiki 对普攻确切目标数、闪避持续时间标注存疑。',
+        '普攻附带中毒，【淤困捕食】覆盖更多目标，阶段闪避提高到 80%。',
         '【悲惨之雨】酸雨覆盖一侧场地，降低该侧干员攻速并持续造成真实伤害。',
       ],
     },
@@ -251,7 +290,7 @@ const Protocol = (() => {
   };
 
   function apply(data, extra, enemyData, enemyExtra) {
-    data.covenants['炎'] = '激活所需人数 3 【炎】干员攻击力 +(23+0.9×层数)% <在场6名不同【炎】干员>战斗开始时，【炎】干员每次攻击时造成攻击力20%的随机元素损伤；全场敌人元素损伤恢复速度增加 (80+1.5×层数)% <数据补充>内部参数 ep_break_recover_speed_max：40→30，具体含义未确认';
+    data.covenants['炎'] = '激活所需人数 3 【炎】干员攻击力 +(23+0.9×层数)% <在场6名不同【炎】干员>战斗开始时，【炎】干员每次攻击时造成攻击力20%的随机元素损伤；全场敌人元素损伤恢复速度增加 (80+1.5×层数)%';
     data.covenants['萨尔贡'] = data.covenants['萨尔贡'].replace('(800+4×层数)', '(1200+8×层数)');
     data.covenants['谢拉格'] = '激活所需人数 3 【谢拉格】干员伤害提升至125%，对寒冷和冻结敌人额外提升至 (135+1×层数)% <每叠加100层>获得一件谢拉格不融冰 <在场6名不同【谢拉格】干员>战场上每25秒吹过一阵寒风使场上的敌人寒冷一定时间（受层数影响）';
     data.covenants['叙拉古'] = '激活所需人数 3 【叙拉古】干员部署后攻击速度 +(25+0.8×层数)，持续 (32+0.4×层数) 秒 <在场6名不同【叙拉古】干员>【叙拉古】干员部署后进入等时长的隐匿状态；在隐匿状态下和脱离隐匿10秒内对敌人攻击时有3%的概率造成一定真实伤害（受层数影响）并恐惧3秒';
@@ -276,12 +315,13 @@ const Protocol = (() => {
     const critical = extra.enemies.training.find(group => group.group === '致命');
     critical.members = critical.members.filter(name => name !== '神勇的帕拉杜利斯').map(name => name === '无畏掷弹兵' ? '联合政府军犬pro' : name);
     enemyData.forEach(enemy => { if (['无畏掷弹兵', '神勇的帕拉杜利斯'].includes(enemy.n)) enemy.groups = enemy.groups.filter(group => group !== '致命'); });
-    enemyData.push({ n: '联合政府军犬pro', id: '', groups: ['致命'], desc: '规程2.0致命敌人池新增单位。当前来源未提供完整面板。', ab: [], g: {}, icon: '' });
+    enemyData.push({ n: '联合政府军犬pro', id: 'R19', lv: '普通', race: '感染生物', atk: '近战', dmg: '物理', w: 0, groups: ['致命'], desc: '由玻利瓦尔联合政府采购、经哥伦比亚训练的特种猎犬。', ab: [], icon: '' });
+    enemyExtra['联合政府军犬pro'] = { r: [], lv: [{ n: 0, hp: 3500, atk: 380, def: 100, res: 20, spd: 1.9, int: 1.4, eres: 0, dres: 0, c: '近战', a: '地面' }] };
     const removedEnemy = '“左手”泰特斯·白杨';
     for (const group of extra.enemies.training) group.members = group.members.filter(name => name !== removedEnemy);
     const removedEnemyIndex = enemyData.findIndex(enemy => enemy.n === removedEnemy);
     if (removedEnemyIndex >= 0) enemyData.splice(removedEnemyIndex, 1);
-    const notes = { '马特奥的近卫': '附带普通敌人：联合政府军犬pro。', '注能魂灵法骸': 'isInFirstHalf=False。', '粹影魂灵法骸': '随机权重0。', '假想敌：影役': '附带普通敌人：宿主士兵。', '假想敌：丛生': '附带普通敌人：联合政府军犬pro；附带精英：狂暴凶豕兽。' };
+    const notes = { '马特奥的近卫': '附带普通敌人：联合政府军犬pro。', '注能魂灵法骸': '仅在后半段（第 8–15 回合）出现。', '粹影魂灵法骸': '不会在常规分组中被随机抽到。', '假想敌：影役': '附带普通敌人：宿主士兵。', '假想敌：丛生': '附带普通敌人：联合政府军犬pro；附带精英：狂暴凶豕兽。' };
     for (const [name, note] of Object.entries(notes)) if (enemyExtra[name]) enemyExtra[name].protocolNote = note;
   }
   function applyTraits(normalTraits, triggers) {
@@ -291,5 +331,216 @@ const Protocol = (() => {
       triggers[name] = tags.length ? tags.join('、') : '常驻';
     }
   }
-  return { source, traits, bonds, maps, leaderHpSource, leaderPanels, leaderNotes, apply, applyTraits };
+  return { source, traits, bonds, maps, enemyAdjustmentSource, enemyAdjustments, leaderHpSource, leaderPanels, leaderNotes, ultimateRoundScale, historicalRoundScale, apply, applyTraits };
 })();
+
+const BOSS_RELATIONS = {
+  SP12: {"revision": 456653, "names": ["“碎铳之簧”"]},
+  SP16: {"revision": 435997, "names": ["假想敌：弦", "“余音”"]},
+  ALS: {"revision": 443921, "names": ["未装配刀片", "防护背心", "冲击式施术单元"]},
+  SP28: {"revision": 451396, "names": ["冲击之械", "量变之械"]},
+  SP29: {"revision": 451095, "names": ["淤困之茧"]},
+  JU: {"revision": 446336, "names": ["后兽"]},
+};
+
+const BOSS_FIXED_ENEMIES = {
+  SP08: {"normal": ["重装防御组长"], "core": ["“帝国的甲胄”"]},
+  SP12: {"normal": ["愧悔魂灵圣杯"], "core": ["假想敌：淤困"]},
+  SP16: {"normal": ["堂皇"], "core": ["假想敌：再生"]},
+  SVK: {"normal": ["复核洋流使者"]},
+  ALS: {"normal": ["“萨科塔昂首”"]},
+  SAM: {"normal": ["冰爆源石虫", "游击队盾卫"]},
+  SP28: {"normal": ["乌萨斯突击者队长"], "core": ["乌萨斯突击者队长"]},
+  SP29: {"normal": ["恶尘源石虫"], "core": ["假想敌：丛生"]},
+  SP31: {"normal": ["纤核漂游者"], "core": ["假想敌：淤困"]},
+  JU: {"normal": ["山海众秘使"]},
+};
+
+const BOSS_RANDOM_POOL = [
+  {"name": "特异", "enemies": [["宿主士兵", true], ["Dor-1号失败品", true], ["宿主重装士兵", true], ["访问团新兵", true], ["老练囚犯", true], ["萨卡兹枯朽辟路前锋", true], ["Dor-α号失败品", false], ["萨卡兹刀兵", false]]},
+  {"name": "飞行", "enemies": [["妖怪", true], ["妖怪MKII", true]]},
+  {"name": "频次", "enemies": [["深池逐火战士", true], ["磨砻", true], ["俗心", true]]},
+  {"name": "元素", "enemies": [["骨海漂流体", true], ["潜水员", true], ["底海滑动者", true], ["萨卡兹王庭军战士", true], ["卷心籽", false]]},
+  {"name": "持续", "enemies": [["异光体掠食者", false], ["萨卡兹枯朽战士组长", true], ["萨卡兹枯朽战士", false]]},
+  {"name": "隐匿", "enemies": [["访问团新兵", true], ["萨卡兹枯朽辟路前锋", true], ["潜伏者", true], ["业余竞演者", false], ["宿主士兵", true]]},
+  {"name": "折射", "enemies": [["深池侦察队长", true], ["深池侦察犬", false], ["假想敌：镜波", true]]},
+  {"name": "致命", "enemies": [["速射轻弩手", true], ["巫王乐团圆号手", true], ["访问团老兵", true], ["雪怪小队", true], ["寻路者狙击手", true], ["联合政府军犬pro", true], ["魂灵涡流", true]]},
+  {"name": "复苏", "enemies": [["萨卡兹子裔战士组长", true], ["萨卡兹子裔工匠组长", true], ["异光体掠食者", true], ["变异沙地兽α", true], ["新生血裔", true]]},
+];
+
+const BOSS_CONDITIONAL_ENEMIES = {
+  SP08: [{ label: '隐秘核心 · 关内分组', names: ['“斩胄之剑”', '“破胄之锤”'] }, { label: 'Boss 弹体', names: ['刺胄之弹'] }],
+  SP12: [{ label: '隐秘核心 · 关内分组', names: ['“碎铳之簧”'] }],
+  SP16: [{ label: '隐秘核心 · 关内分组', names: ['假想敌：弦'] }, { label: '隐秘核心 · 联机关内分组；单人固定', names: ['“余音”'] }],
+  SVK: [{ label: '预置装置', names: ['赘生甲壳'] }],
+};
+
+const BOSS_SHARED_BRANCH = ["“炎佑”", "“不眠雪山”"];
+
+const RELATED_ENEMIES = {
+  "“斩胄之剑”": {
+    "id": "SP09", "rank": "精英", "icon": "头像_敌人_“斩胄之剑”.png", "revision": 435510, "desc": "法术抗性高，可持续攻击附近单位；起飞轰炸时失去无敌。",
+    levels: [
+      {"label": "Lv.0", "hp": 240000, "atk": 300, "def": 400, "res": 80, "range": 1.6, "weight": 5, "spd": 0.5, "interval": 6.0, "eres": 0, "dres": 0, "taunt": 1, "goal": 0, "c": "近战 远程", "a": "飞行", "regen": 0, "r": ["沉默", "沉睡", "浮空", "恐惧", "诱导"]},
+    ],
+  },
+  "“破胄之锤”": {
+    "id": "SP10", "rank": "精英", "icon": "头像_敌人_“破胄之锤”.png", "revision": 435431, "desc": "防御力高，可持续攻击附近单位；起飞轰炸时失去无敌。",
+    levels: [
+      {"label": "Lv.0", "hp": 250000, "atk": 350, "def": 3500, "res": 10, "range": 1.6, "weight": 5, "spd": 0.5, "interval": 8.0, "eres": 0, "dres": 0, "taunt": 1, "goal": 0, "c": "近战 远程", "a": "飞行", "regen": 0, "r": ["沉默", "沉睡", "浮空", "恐惧", "诱导"]},
+    ],
+  },
+  "“炎佑”": {
+    "id": "SP07", "rank": "精英", "icon": "头像_敌人_“炎佑”.png", "revision": 455715, "desc": "周期性喷射火焰的盟约装置。",
+    levels: [
+      {"label": "Lv.0 · 卫戍协议", "hp": 12000, "atk": 600, "def": 200, "res": 0, "range": 2.0, "weight": 10, "spd": 1.0, "interval": 2.5, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "远程", "a": "飞行", "regen": 0, "r": []},
+    ],
+  },
+  "“不眠雪山”": {
+    "id": "SP19", "rank": "精英", "icon": "头像_敌人_“不眠雪山”.png", "revision": 456123, "desc": "随谢拉格层数增强，战斗中切换形态。",
+    levels: [
+      {"label": "Lv.0", "hp": 33000, "atk": 1500, "def": 600, "res": 30, "range": 2.4, "weight": 5, "spd": 0.4, "interval": 3.0, "eres": 0, "dres": 0, "taunt": 0, "goal": 0, "c": "远程", "a": "地面", "regen": 0, "r": ["冻结"]},
+    ],
+  },
+  "刺胄之弹": {
+    "id": "SP11", "rank": "普通", "icon": "头像_敌人_刺胄之弹.png", "revision": 451776, "desc": "假想敌：胄发射的可攻击弹体。",
+    levels: [
+      {"label": "Lv.0", "hp": 8, "atk": 0, "def": 0, "res": 0, "range": null, "weight": 2, "spd": 0.5, "interval": 1.0, "eres": 0, "dres": 0, "taunt": 1, "goal": 0, "c": "不攻击", "a": "飞行", "regen": 0, "r": ["沉默", "晕眩", "沉睡", "冻结", "浮空", "战栗", "恐惧", "麻痹", "诱导"]},
+    ],
+  },
+  "赘生甲壳": {
+    "id": null, "rank": "关卡装置", "icon": null, "revision": 446210, "desc": "昆图斯关预置装置，可被复核洋流使者吞噬。",
+    levels: [
+    ],
+  },
+  "重装防御组长": {
+    "id": "9", "rank": "精英", "icon": "头像_敌人_重装防御组长.png", "revision": 437080, "desc": "重型近战单位，防御力高。",
+    levels: [
+      {"label": "Lv.0", "hp": 10000, "atk": 600, "def": 1000, "res": 0, "range": null, "weight": 3, "spd": 0.75, "interval": 2.6, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "近战", "a": "地面", "regen": 0, "r": []},
+      {"label": "Lv.1", "hp": 15000, "atk": 700, "def": 850, "res": 0, "range": null, "weight": 3, "spd": 0.75, "interval": 2.6, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "近战", "a": "地面", "regen": 0, "r": []},
+    ],
+  },
+  "愧悔魂灵圣杯": {
+    "id": "ABS6", "rank": "精英", "icon": "头像_敌人_愧悔魂灵圣杯.png", "revision": 448599, "desc": "飞行单位，可替附近的敌方地面单位分摊部分伤害。",
+    levels: [
+      {"label": "Lv.0", "hp": 100000, "atk": 0, "def": 0, "res": 30, "range": 1.7, "weight": 7, "spd": 0.5, "interval": 4.0, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "不攻击", "a": "飞行", "regen": 0, "r": ["沉默", "晕眩", "沉睡", "冻结", "浮空", "战栗"]},
+    ],
+  },
+  "堂皇": {
+    "id": "AN30", "rank": "精英", "icon": "头像_敌人_堂皇.png", "revision": 441962, "desc": "使附近其他敌人暂时隐匿；被击倒时生成一个铁灯盘。",
+    levels: [
+      {"label": "Lv.0", "hp": 18000, "atk": 700, "def": 1050, "res": 20, "range": 2.0, "weight": 3, "spd": 0.7, "interval": 3.0, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "近战", "a": "地面", "regen": 0, "r": []},
+    ],
+  },
+  "复核洋流使者": {
+    "id": "SM42", "rank": "精英", "icon": "头像_敌人_复核洋流使者.png", "revision": 435838, "desc": "吞噬赘生甲壳后，攻击力与生命上限大幅提高。",
+    levels: [
+      {"label": "Lv.0", "hp": 13200, "atk": 1050, "def": 660, "res": 45, "range": null, "weight": 4, "spd": 1.0, "interval": 3.0, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "近战", "a": "地面", "regen": 0, "r": []},
+    ],
+  },
+  "“萨科塔昂首”": {
+    "id": "MT6", "rank": "精英", "icon": "头像_敌人_“萨科塔昂首”.png", "revision": 435436, "desc": "生命首次低于一半时短暂陷入恐惧；可通过祈祷邀约降低全场我方攻速。",
+    levels: [
+      {"label": "Lv.0", "hp": 80000, "atk": 0, "def": 50, "res": 30, "range": null, "weight": 5, "spd": 0.4, "interval": 1.0, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "不攻击", "a": "飞行", "regen": 0, "r": []},
+    ],
+  },
+  "冰爆源石虫": {
+    "id": "B9", "rank": "普通", "icon": "头像_敌人_冰爆源石虫.png", "revision": 435593, "desc": "被击倒时对周围我方单位造成物理伤害并施加寒冷。",
+    levels: [
+      {"label": "Lv.0", "hp": 3250, "atk": 300, "def": 0, "res": 0, "range": null, "weight": 0, "spd": 1.0, "interval": 1.7, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "近战", "a": "地面", "regen": 0, "r": []},
+    ],
+  },
+  "游击队盾卫": {
+    "id": "SP0", "rank": "精英", "icon": "头像_敌人_游击队盾卫.png", "revision": 436969, "desc": "更容易被选为攻击目标，为其他敌人提供掩护。",
+    levels: [
+      {"label": "Lv.0", "hp": 15000, "atk": 700, "def": 1300, "res": 60, "range": null, "weight": 4, "spd": 0.7, "interval": 3.8, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "近战", "a": "地面", "regen": 0, "r": ["沉默"]},
+    ],
+  },
+  "“帝国的甲胄”": {
+    "id": "VSK1", "rank": "精英", "icon": "头像_敌人_“帝国的甲胄”.png", "revision": 435323, "desc": "登场时以当前生命值最高的我方单位为中心轰炸；远程攻击数次后发动三段蓄力攻击。",
+    levels: [
+      {"label": "Lv.0", "hp": 30000, "atk": 1020, "def": 1800, "res": 5, "range": 1.5, "weight": 6, "spd": 0.5, "interval": 5.0, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "近战 远程", "a": "地面", "regen": 0, "r": []},
+    ],
+  },
+  "乌萨斯突击者队长": {
+    "id": "U10", "rank": "精英", "icon": "头像_敌人_乌萨斯突击者队长.png", "revision": 436747, "desc": "至少需要 2 点阻挡数才能拦下。",
+    levels: [
+      {"label": "Lv.0", "hp": 10000, "atk": 700, "def": 500, "res": 50, "range": null, "weight": 2, "spd": 1.5, "interval": 2.2, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "近战", "a": "地面", "regen": 0, "r": []},
+    ],
+  },
+  "恶尘源石虫": {
+    "id": "B13", "rank": "普通", "icon": "头像_敌人_恶尘源石虫.png", "revision": 435748, "desc": "被击倒时爆炸，并留下源石污染区。",
+    levels: [
+      {"label": "Lv.0", "hp": 6000, "atk": 300, "def": 100, "res": 10, "range": null, "weight": 2, "spd": 1.0, "interval": 4.0, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "近战", "a": "地面", "regen": 0, "r": []},
+    ],
+  },
+  "纤核漂游者": {
+    "id": "SM36", "rank": "普通", "icon": "头像_敌人_纤核漂游者.png", "revision": 451031, "desc": "优先攻击高台单位，攻击附带神经损伤。",
+    levels: [
+      {"label": "Lv.0", "hp": 5100, "atk": 300, "def": 80, "res": 30, "range": 2.5, "weight": 2, "spd": 0.7, "interval": 3.5, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "远程", "a": "飞行", "regen": 0, "r": []},
+    ],
+  },
+  "“碎铳之簧”": {
+    "id": "SP13", "rank": "精英", "icon": "头像_敌人_“碎铳之簧”.png", "revision": 441719, "desc": "有护盾时大幅减伤，始终不可阻挡。有法术、元素和频次三种护盾形态。",
+    levels: [
+      {"label": "Lv.0 · 法术护盾", "hp": 2500000, "atk": 600, "def": 1100, "res": 60, "range": 2.0, "weight": 3, "spd": 0.3, "interval": 4.5, "eres": 0, "dres": 0, "taunt": 0, "goal": 0, "c": "远程", "a": "地面", "regen": 0, "r": ["冻结"]},
+      {"label": "Lv.0 · 元素护盾", "hp": 2500000, "atk": 600, "def": 1100, "res": 60, "range": 2.0, "weight": 3, "spd": 0.3, "interval": 4.5, "eres": 0, "dres": 0, "taunt": 0, "goal": 0, "c": "远程", "a": "地面", "regen": 0, "r": ["冻结"]},
+      {"label": "Lv.0 · 频次护盾", "hp": 2500000, "atk": 600, "def": 1100, "res": 60, "range": 2.0, "weight": 3, "spd": 0.3, "interval": 4.5, "eres": 0, "dres": 0, "taunt": 0, "goal": 0, "c": "远程", "a": "地面", "regen": 0, "r": ["冻结"]},
+    ],
+  },
+  "假想敌：弦": {
+    "id": "SP17", "rank": "精英", "icon": "头像_敌人_假想敌：弦.png", "revision": 436001, "desc": "优先攻击“裂管之音”。",
+    levels: [
+      {"label": "Lv.0", "hp": 85000, "atk": 120, "def": 700, "res": 50, "range": null, "weight": 7, "spd": 1.0, "interval": 5.0, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "远程", "a": "地面", "regen": 0, "r": ["沉默", "晕眩", "沉睡", "冻结", "浮空", "恐惧"]},
+      {"label": "Lv.1", "hp": 85000, "atk": 120, "def": 700, "res": 50, "range": null, "weight": 7, "spd": 1, "interval": 5, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "远程", "a": "地面", "regen": 0, "r": ["沉默", "晕眩", "沉睡", "冻结", "浮空", "恐惧"]},
+    ],
+  },
+  "“余音”": {
+    "id": "SP18", "rank": "普通", "icon": "头像_敌人_“余音”.png", "revision": 441726, "desc": "受击时对周围造成法术伤害和凋亡损伤，累计受击一定次数后切换形态。",
+    levels: [
+      {"label": "Lv.0", "hp": 10, "atk": 200, "def": 0, "res": 0, "range": null, "weight": 2, "spd": 0.8, "interval": 4.0, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "近战", "a": "地面", "regen": 0, "r": []},
+    ],
+  },
+  "未装配刀片": {
+    "id": "LUD26", "rank": "普通", "icon": "头像_敌人_未装配刀片.png", "revision": 436720, "desc": "敌我双方均可拾取，持有者攻击力提高。",
+    levels: [
+      {"label": "Lv.0", "hp": 100, "atk": 100, "def": 0, "res": 0, "range": null, "weight": 0, "spd": 0.0, "interval": 10.0, "eres": 0, "dres": 0, "taunt": 0, "goal": 0, "c": "不攻击", "a": "飞行", "regen": 0, "r": []},
+    ],
+  },
+  "防护背心": {
+    "id": "LUD27", "rank": "普通", "icon": "头像_敌人_防护背心.png", "revision": 435778, "desc": "敌我双方均可拾取，为持有者提供防护。",
+    levels: [
+      {"label": "Lv.0", "hp": 100, "atk": 100, "def": 0, "res": 0, "range": null, "weight": 0, "spd": 0.0, "interval": 10.0, "eres": 0, "dres": 0, "taunt": 0, "goal": 0, "c": "不攻击", "a": "飞行", "regen": 0, "r": []},
+    ],
+  },
+  "冲击式施术单元": {
+    "id": "LUD28", "rank": "普通", "icon": "头像_敌人_冲击式施术单元.png", "revision": 435673, "desc": "敌我双方均可拾取，持有者获得法术伤害能力。",
+    levels: [
+      {"label": "Lv.0", "hp": 100, "atk": 100, "def": 0, "res": 0, "range": null, "weight": 0, "spd": 0.0, "interval": 10.0, "eres": 0, "dres": 0, "taunt": 0, "goal": 0, "c": "不攻击", "a": "飞行", "regen": 0, "r": []},
+    ],
+  },
+  "冲击之械": {
+    "id": "SP26", "rank": "精英", "icon": "头像_敌人_冲击之械.png", "revision": 450637, "desc": "存在时，假想敌：械受到对应方向的伤害降低。",
+    levels: [
+      {"label": "Lv.0", "hp": 120000, "atk": 800, "def": 1400, "res": 20, "range": null, "weight": 8, "spd": 0.2, "interval": 1.0, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "不攻击", "a": "飞行", "regen": 0, "r": ["晕眩", "沉睡", "冻结", "恐惧", "麻痹", "诱导", "缚地"]},
+    ],
+  },
+  "量变之械": {
+    "id": "SP27", "rank": "普通", "icon": "头像_敌人_量变之械.png", "revision": 450611, "desc": "首次攻击伤害翻倍。",
+    levels: [
+      {"label": "Lv.0", "hp": 4500, "atk": 570, "def": 600, "res": 30, "range": null, "weight": 2, "spd": 0.4, "interval": 2.5, "eres": 0, "dres": 0, "taunt": 0, "goal": 1, "c": "近战", "a": "地面", "regen": 0, "r": []},
+    ],
+  },
+  "淤困之茧": {
+    "id": "SP30", "rank": "普通", "icon": null, "revision": 450648, "desc": "更容易被选为攻击目标；束缚同地块干员，使其无法攻击、阻挡或开启技能。",
+    levels: [
+      {"label": "Lv.0", "hp": 20000, "atk": 0, "def": 0, "res": 0, "range": null, "weight": 0, "spd": 0.0, "interval": 1.0, "eres": 0, "dres": 0, "taunt": 1, "goal": 1, "c": "不攻击", "a": "地面", "regen": 0, "r": ["晕眩", "沉睡", "冻结", "浮空", "恐惧", "麻痹", "诱导", "传送"]},
+    ],
+  },
+  "后兽": {
+    "id": "HOU", "rank": "领袖", "icon": "头像_敌人_后兽.png", "revision": 441733, "desc": "第一形态不可被攻击；矩兽被击倒或退场，或经过一定时间后，后兽进入第二形态并激活场上的古雕伥。",
+    levels: [
+      {"label": "Lv.0", "hp": 1000000, "atk": 800, "def": 100, "res": 10, "range": null, "weight": 10, "spd": 0.1, "interval": 6.0, "eres": 0, "dres": 0, "taunt": 0, "goal": 50, "c": "不攻击", "a": "地面", "regen": 0, "r": ["沉默", "晕眩", "沉睡", "冻结", "浮空", "战栗", "恐惧", "麻痹", "诱导"]},
+    ],
+  },
+};
